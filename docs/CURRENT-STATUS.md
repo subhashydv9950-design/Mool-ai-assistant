@@ -2,7 +2,7 @@
 
 Last audited: 2026-12-02
 Branch: main
-Latest source changes: provider-neutral multi-mode routing registry and per-mode provider configuration added; CI result pending verification.
+Latest source changes: browser text-chat adapter added for the configured MOOL API; CI result pending verification.
 
 ## Implemented in the repository
 
@@ -43,6 +43,14 @@ Latest source changes: provider-neutral multi-mode routing registry and per-mode
 - Subscription, payment verification, admin, marketplace, agents, and production observability.
 - Full browser end-to-end testing and accessibility audit.
 - Live-site HTTP/runtime verification and deployed asset-to-commit identity.
+
+## Frontend API connection
+
+- `config.js` is a public, credential-free browser configuration file. Set `window.MOOL_CONFIG.apiBaseUrl` to the deployed API base URL (HTTPS required for remote hosts); leave it empty to keep local-only behavior.
+- The browser sends the selected MOOL mode and text conversation history to `POST /v1/chat/completions`; provider model IDs and API keys remain server-side.
+- Configure the API server `ALLOWED_ORIGINS` to include the exact published Pages origin and any local development origin. Do not use a wildcard for a production API.
+- File uploads and link-content retrieval are deliberately blocked in the composer until secure server-side upload and retrieval are implemented.
+- The adapter is non-streaming and depends on a deployed, reachable API. No production endpoint or live provider response has been verified.
 
 ## Backend API foundation
 
