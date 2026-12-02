@@ -128,6 +128,8 @@ test("invalid messages and unapproved origins are rejected", async () => {
 
 test("provider URL validation requires HTTPS and rejects embedded credentials", () => {
   assert.equal(getProviderEndpoint("https://api.example/v1").toString(), "https://api.example/v1/chat/completions");
+  assert.equal(getProviderEndpoint("http://localhost:8080/v1"), "http://localhost:8080/v1/chat/completions");
   assert.throws(() => getProviderEndpoint("http://api.example/v1"));
+  assert.throws(() => getProviderEndpoint("ftp://localhost/v1"));
   assert.throws(() => getProviderEndpoint("https://user:pass@api.example/v1"));
 });
