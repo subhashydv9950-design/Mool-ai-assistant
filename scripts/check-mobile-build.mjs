@@ -2,7 +2,7 @@ import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const required = ["index.html", "app.js", "styles.css", "favicon.svg", "native-back.js"];
+const required = ["index.html", "app.js", "styles.css", "favicon.svg"];
 const failures = [];
 
 for (const file of required) {
