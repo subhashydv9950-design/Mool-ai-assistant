@@ -47,4 +47,7 @@ assert(js.includes("function getApiEndpoint()")&&js.includes("function requestAs
 assert(js.includes("body:JSON.stringify({mode,messages:requestMessages})"),"Frontend must send MOOL mode and chat messages to the API");
 assert(js.includes('role:m.role==="assistant"?"assistant":"user"'),"Conversation role restoration missing");
 assert(js.includes("File uploads and link reading are not connected yet"),"Unsupported attachments must not be silently sent or ignored");
+assert(readFileSync("scripts/prepare-mobile.mjs","utf8").includes('"config.js"'),"Mobile preparation must copy the public API config");
+assert(readFileSync("scripts/check-mobile-build.mjs","utf8").includes('"config.js"'),"Mobile asset verification must include public API config");
+assert(css.includes(".message.assistant"),"Assistant replies need a distinct message style");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
