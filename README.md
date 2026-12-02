@@ -36,7 +36,7 @@ npm install
 npm run check
 npm test
 npm run build
-npm run mobile:prepare
+npm run mobile:prepare\n\n# Start the local API foundation (provider remains unconfigured until env is set)\nnpm run api:start
 
 # Generate the native Android project once
 npm run android:add
@@ -48,7 +48,7 @@ npm run android:open
 A local static preview can be started with any static file server (for example, `npx serve .`). A development server script will be added when frontend build tooling is selected.
 ```
 
-## Secrets
+## API foundation\n\nThe first server-side API slice is in `server/api.mjs`. It exposes `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions`. It uses server-only `AI_PROVIDER_BASE_URL`, `AI_PROVIDER_API_KEY`, and `AI_PROVIDER_MODEL` settings. With no provider configured, chat deliberately returns `503 provider_not_configured`; it does not generate placeholder answers. The API has initial origin, request-size, message-validation, per-IP rate-limit, timeout, and sanitized-error controls. Authentication, durable quotas, provider routing, streaming, deployment, and production hardening are not implemented yet.\n\n## Secrets
 
 Copy `.env.example` to `.env.local` when local configuration is needed. Never commit real API keys, payment secrets, database credentials, signing keys, or private tokens. Browser-exposed environment variables are public and must never contain secrets.
 
