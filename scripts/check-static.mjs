@@ -40,5 +40,11 @@ assert(js.includes('navigator.share')&&js.includes('navigator.clipboard?.writeTe
 assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.value=prompts[name]'),"Feature navigation does not activate a usable composer task");
 assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
 assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
-assert(/20261203-capnative2/.test(html),"Frontend cache version was not refreshed");
+assert(html.includes("20261204-api1"),"Frontend cache version was not refreshed");
+const config=readFileSync("config.js","utf8");
+assert(config.includes("window.MOOL_CONFIG")&&config.includes("apiBaseUrl"),"Public API configuration file missing");
+assert(js.includes("function getApiEndpoint()")&&js.includes("function requestAssistantReply(chat,mode)"),"Frontend API client adapter missing");
+assert(js.includes("body:JSON.stringify({mode,messages:requestMessages})"),"Frontend must send MOOL mode and chat messages to the API");
+assert(js.includes("role:m.role===\\"assistant\\"?\\"assistant\\":\\"user\\""),"Conversation role restoration missing");
+assert(js.includes("File uploads and link reading are not connected yet"),"Unsupported attachments must not be silently sent or ignored");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
