@@ -53,4 +53,6 @@ assert(js.includes("File uploads and link reading are not connected yet"),"Unsup
 assert(readFileSync("scripts/prepare-mobile.mjs","utf8").includes('"config.js"'),"Mobile preparation must copy the public API config");
 assert(readFileSync("scripts/check-mobile-build.mjs","utf8").includes('"config.js"'),"Mobile asset verification must include public API config");
 assert(css.includes(".message.assistant"),"Assistant replies need a distinct message style");
+assert(html.includes('class="skip-link" href="#home"')&&css.includes(":where(a,button,input,textarea,select,summary,[tabindex]):focus-visible"),"Keyboard skip link and visible focus styles missing");
+assert(css.includes("--space-1:4px")&&css.includes("--radius-xl:20px")&&css.includes("--focus-ring:"),"Shared design tokens missing");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
