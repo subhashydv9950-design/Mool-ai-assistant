@@ -133,3 +133,15 @@ test("provider URL validation requires HTTPS and rejects embedded credentials", 
   assert.throws(() => getProviderEndpoint("ftp://localhost/v1"));
   assert.throws(() => getProviderEndpoint("https://user:pass@api.example/v1"));
 });
+
+test("chat endpoint rejects non-JSON content types", async () => {
+  await withServer({ env: baseEnv }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "text/plain" },
+      body: "not json"
+    });
+    assert.equal(response.status, 415);
+    assert.equal((await response.json()).error.code, "unsupported_media_type");
+  });
+});
