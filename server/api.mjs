@@ -113,11 +113,11 @@ export function createApiServer({
       bucket = { startedAt: now, count: 0 };
       buckets.set(key, bucket);
     }
-    bucket.count += 1;
-    if (bucket.count > MAX_REQUESTS_PER_WINDOW) {
+    if (bucket.count >= MAX_REQUESTS_PER_WINDOW) {
       json(res, 429, { error: { code: "rate_limited", message: "Too many requests; try again shortly" } }, cors);
       return;
     }
+    bucket.count += 1;
     if (buckets.size > MAX_RATE_BUCKETS) {
       for (const [address, item] of buckets) {
         if (now - item.startedAt >= WINDOW_MS) buckets.delete(address);
