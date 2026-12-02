@@ -2,7 +2,7 @@
 
 Last audited: 2026-12-02
 Branch: main
-Latest source changes: server-side MOOL text-mode registry added; CI result pending verification.
+Latest source changes: provider-neutral multi-mode routing registry and per-mode provider configuration added; CI result pending verification.
 
 ## Implemented in the repository
 
@@ -22,16 +22,16 @@ Latest source changes: server-side MOOL text-mode registry added; CI result pend
 - Android-only Capacitor App plugin bridge source; the preparation script bundles it into generated `www/` assets for the Android WebView.
 - Android Back plugin automatic handler is disabled so the app's custom Back handler can own the event.
 - Initial Node.js HTTP API with health, model discovery, and OpenAI-compatible chat-completions routes.
-- Server-side MOOL model registry for Auto, Quick, Balanced, Deep and Code; only configured modes are discoverable.
+- Server-side MOOL model registry for Auto, Quick, Balanced, Deep and Code; only configured modes are discoverable.\n- Each text mode can route to its own OpenAI-compatible provider endpoint and server-side API key, or use shared provider credentials.
 - API validates messages, applies origin allowlisting, request-size limits, per-IP throttling, upstream timeout, and sanitized provider errors.
-- Provider URL, API key and model IDs are server-side environment settings; client-supplied raw model IDs are ignored.
+- Provider URLs, API keys and model IDs are server-side environment settings; client-supplied raw model IDs are ignored. Provider URLs are validated and remote endpoints require HTTPS.
 - Explicit error responses are used when provider/mode configuration is missing; no fake AI answers are generated.
 
 ## Not implemented or not verified
 
 - Production AI provider credentials/deployment and live model responses.
 - Client chat-to-backend integration; the current composer still stores messages locally and does not call the API.
-- Provider-specific adapters beyond the initial OpenAI-compatible HTTP contract.
+- Native provider-specific adapters beyond the initial OpenAI-compatible HTTP contract.
 - Actual model ID availability and pricing verification against official provider documentation.
 - MOOL Vision image-input handling.
 - Authentication, authorization, cloud chat sync, and database.
@@ -50,7 +50,7 @@ Latest source changes: server-side MOOL text-mode registry added; CI result pend
 - Routes: `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions`.
 - Start locally with `npm run api:start`; development watch mode: `npm run api:dev`.
 - Configure `AI_PROVIDER_BASE_URL`, `AI_PROVIDER_API_KEY`, and `AI_PROVIDER_MODEL` for Auto on the server.
-- Optional text-mode mappings: `MOOL_MODEL_QUICK`, `MOOL_MODEL_BALANCED`, `MOOL_MODEL_DEEP`, and `MOOL_MODEL_CODE`.
+- Optional text-mode model mappings: `MOOL_MODEL_QUICK`, `MOOL_MODEL_BALANCED`, `MOOL_MODEL_DEEP`, and `MOOL_MODEL_CODE`. Each mode can override shared provider settings with its own `MOOL_*_PROVIDER_BASE_URL` and `MOOL_*_PROVIDER_API_KEY` variables.
 - Non-Auto modes do not silently fall back to Auto. Vision requests are explicitly rejected until image payload support is implemented.
 - This is an initial development gateway, not a production deployment. Authentication, durable quotas, usage metering, streaming, production provider adapters and deployment hardening remain necessary.
 
