@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { getProviderEndpoint, listConfiguredModes, resolveMode } from "./model-engine.mjs";
 
 const MAX_BODY_BYTES = 32 * 1024;
+const MAX_PROVIDER_RESPONSE_BYTES = 1024 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 20;
 const MAX_RATE_BUCKETS = 5_000;
@@ -76,6 +77,32 @@ function readBody(req) {
       if (!settled) reject(error);
     });
   });
+}
+
+async function readProviderJson(response) {
+  const contentType = String(response.headers.get("content-type") || "").toLowerCase();
+  if (!contentType.includes("application/json")) {
+    throw Object.assign(new Error("Provider returned a non-JSON response"), { code: "invalid_provider_response" });
+  }
+  const reader = response.body?.getReader();
+  if (!reader) throw Object.assign(new Error("Provider response body is missing"), { code: "invalid_provider_response" });
+  const chunks = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_PROVIDER_RESPONSE_BYTES) {
+      await reader.cancel().catch(() => {});
+      throw Object.assign(new Error("Provider response is too large"), { code: "provider_response_too_large" });
+    }
+    chunks.push(Buffer.from(value));
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw Object.assign(new Error("Provider returned invalid JSON"), { code: "invalid_provider_response" });
+  }
 }
 
 function validMessages(messages) {
@@ -193,6 +220,11 @@ export function createApiServer({
     }
 
     const controller = new AbortController();
+    const abortUpstream = () => controller.abort();
+    req.once("aborted", abortUpstream);
+    res.once("close", () => {
+      if (!res.writableEnded) abortUpstream();
+    });
     const timeout = setTimeout(() => controller.abort(), 30_000);
     try {
       const upstream = await fetchImpl(endpoint, {
@@ -201,6 +233,7 @@ export function createApiServer({
           "content-type": "application/json",
           authorization: `Bearer ${selection.config.apiKey}`
         },
+        redirect: "error",
         body: JSON.stringify({
           model: selection.config.model,
           messages: body.messages,
@@ -209,10 +242,11 @@ export function createApiServer({
         signal: controller.signal
       });
       if (!upstream.ok) {
+        await upstream.body?.cancel().catch(() => {});
         json(res, 502, { error: { code: "provider_error", message: "The AI provider could not complete this request" } }, cors);
         return;
       }
-      const result = await upstream.json();
+      const result = await readProviderJson(upstream);
       const content = result?.choices?.[0]?.message?.content;
       if (typeof content !== "string") {
         json(res, 502, { error: { code: "invalid_provider_response", message: "The AI provider returned an unsupported response" } }, cors);
@@ -225,14 +259,20 @@ export function createApiServer({
         choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }]
       }, cors);
     } catch (error) {
-      json(res, 502, {
-        error: {
-          code: error.name === "AbortError" ? "provider_timeout" : "provider_unavailable",
-          message: error.name === "AbortError" ? "The AI provider request timed out" : "The AI provider is temporarily unavailable"
-        }
-      }, cors);
+      if (!res.destroyed && !res.writableEnded) {
+        const code = error.name === "AbortError" ? "provider_timeout"
+          : error.code === "provider_response_too_large" ? "provider_response_too_large"
+            : error.code === "invalid_provider_response" ? "invalid_provider_response"
+              : "provider_unavailable";
+        const message = code === "provider_timeout" ? "The AI provider request timed out"
+          : code === "provider_response_too_large" ? "The AI provider response exceeded the allowed size"
+            : code === "invalid_provider_response" ? "The AI provider returned an unsupported response"
+              : "The AI provider is temporarily unavailable";
+        json(res, 502, { error: { code, message } }, cors);
+      }
     } finally {
       clearTimeout(timeout);
+      req.removeListener("aborted", abortUpstream);
     }
   });
   server.headersTimeout = 10_000;
