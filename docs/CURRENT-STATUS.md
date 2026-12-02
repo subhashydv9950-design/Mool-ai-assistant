@@ -15,7 +15,7 @@ Latest source changes: mobile asset verification gate added; CI result pending f
 - Browser history navigation for Home/chat routes, Back/Forward restoration, and history-aware transient overlays.
 - Unsent text, selected links, tool, and mode drafts persist in the current browser tab session and restore after reload.
 - Master feature catalogue, 20-part roadmap, Android navigation contract, and engineering status record.
-- Node.js static checks and repository contract tests.
+- Node.js static checks, repository contract tests, and API gateway security/contract tests.
 - Static CI prepares Capacitor web assets and verifies copied files plus the bundled native Back bridge on every main push and pull request.
 - GitHub Actions workflows for static quality and a manually triggered Android debug build.
 - Capacitor 8 dependencies, configuration, Android preparation script, and npm commands.
@@ -24,7 +24,7 @@ Latest source changes: mobile asset verification gate added; CI result pending f
 
 ## Not implemented or not verified
 
-- Real AI backend, provider gateway, and live model responses.
+- Production AI provider credentials/deployment and live model responses; a first server-side API gateway foundation now exists, but no live provider is configured.
 - User authentication, cloud chat sync, and database.
 - Secure file storage and document processing.
 - Live web research, image generation, video generation, voice services, and other provider-backed tools.
@@ -35,7 +35,7 @@ Latest source changes: mobile asset verification gate added; CI result pending f
 - Full browser end-to-end testing and accessibility audit.
 - Live-site HTTP/runtime verification and deployed asset-to-commit identity.
 
-## Navigation contract
+## Backend API foundation\n\n- Added `server/api.mjs`, a dependency-free Node.js HTTP API with `/health`, `/v1/models`, and an OpenAI-compatible `/v1/chat/completions` endpoint.\n- Provider URL, API key, and model are read only from server environment variables; the browser cannot override the provider model.\n- Added origin allowlisting, bounded request/message validation, per-IP request throttling, a 30-second upstream timeout, non-cacheable responses, and sanitized provider errors.\n- If provider configuration is absent, chat returns an explicit `503 provider_not_configured`; it never fabricates an AI answer.\n- Added `npm run api:start` and `npm run api:dev`, plus automated API contract/security tests.\n- This is an initial gateway slice, not production deployment: authentication, durable distributed rate limiting, usage metering, model routing, streaming, and provider-specific compatibility remain future work.\n\n## Navigation contract
 
 - Back priority: close the topmost transient overlay first; otherwise navigate one route back; at the root, show a safe exit confirmation before invoking native exit.
 - Android Home and Recent Apps remain OS-controlled and must not be intercepted.
@@ -52,7 +52,7 @@ To run it: open the repository's Actions tab, select **MOOL AI Android debug bui
 
 ## Latest verification boundary
 
-- The mobile asset verification change is committed on `main`; query GitHub Actions for the latest head before treating the new gate as passed.
+- The mobile asset verification gate and initial API gateway are committed on `main`; query GitHub Actions for the latest head before treating CI as passed.
 - GitHub Actions runs queried for this commit with event `push`: none returned.
 - Combined commit status queried for this commit: no status checks returned.
 - The mobile asset checker and CI configuration were added, but their first GitHub Actions execution is still pending.
