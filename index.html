@@ -27,9 +27,14 @@
         <a class="nav-link" href="#history"><span class="nav-icon">◷</span>History</a>
         <a class="nav-link" href="#projects"><span class="nav-icon">▱</span>Projects</a>
       </nav>
-      <div class="sidebar-section">
-        <div class="sidebar-label">YOUR WORKSPACE <button class="tiny-icon" aria-label="Add project">＋</button></div>
-        <div class="sidebar-empty" id="projects">Your projects will appear here.</div>
+      <div class="sidebar-section history-section" id="history">
+        <div class="sidebar-label">RECENT CHATS <span class="history-count" id="historyCount">0</span></div>
+        <label class="history-search"><span>⌕</span><input id="historySearch" type="search" placeholder="Search chats" aria-label="Search recent chats"></label>
+        <div class="history-list" id="historyList"><p class="sidebar-empty">Your recent chats will appear here.</p></div>
+      </div>
+      <div class="sidebar-section projects-section">
+        <div class="sidebar-label">PROJECTS <button class="tiny-icon" id="addProjectButton" aria-label="Add project">＋</button></div>
+        <div class="sidebar-empty" id="projects">Organise chats into projects soon.</div>
       </div>
       <div class="sidebar-bottom">
         <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Settings</a>
@@ -40,7 +45,7 @@
     <main class="main-panel" id="home">
       <header class="topbar">
         <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open sidebar">☰</button>
-        <div class="topbar-title">MOOL AI <span class="topbar-divider">/</span> <span>New chat</span></div>
+        <div class="topbar-title">MOOL AI <span class="topbar-divider">/</span> <span id="activeChatTitle">New chat</span></div>
         <div class="topbar-actions"><button class="quiet-btn" id="shareButton">↗ <span>Share</span></button><button class="avatar mini-avatar" aria-label="Account">S</button></div>
       </header>
 
@@ -92,12 +97,12 @@
       <section class="discover-section" id="discover">
         <div class="discover-heading"><div><span class="section-kicker">GO FURTHER</span><h2>Explore what you can do</h2></div><a href="#all-tools">All tools <span>→</span></a></div>
         <div class="tool-list" id="all-tools">
-          <a class="feature-card" href="#chat"><span class="feature-icon violet">✧</span><span><b>Chat & think</b><small>Brainstorm, learn and solve</small></span><span class="feature-arrow">↗</span></a>
-          <a class="feature-card" href="#research"><span class="feature-icon blue">⌕</span><span><b>Research</b><small>Explore topics and sources</small></span><span class="feature-arrow">↗</span></a>
-          <a class="feature-card" href="#writing"><span class="feature-icon peach">✎</span><span><b>Writing</b><small>Create and refine content</small></span><span class="feature-arrow">↗</span></a>
-          <a class="feature-card" href="#create"><span class="feature-icon pink">▧</span><span><b>Image & video</b><small>Visual ideas and media tools</small></span><span class="feature-arrow">↗</span></a>
-          <a class="feature-card" href="#documents"><span class="feature-icon green">▤</span><span><b>Documents</b><small>Read, summarise and organise</small></span><span class="feature-arrow">↗</span></a>
-          <a class="feature-card" href="#coding"><span class="feature-icon cyan">⌘</span><span><b>Code</b><small>Build, debug and review</small></span><span class="feature-arrow">↗</span></a>
+          <a class="feature-card" href="#home"><span class="feature-icon violet">✧</span><span><b>Chat & think</b><small>Brainstorm, learn and solve</small></span><span class="feature-arrow">↗</span></a>
+          <a class="feature-card" href="#home"><span class="feature-icon blue">⌕</span><span><b>Research</b><small>Explore topics and sources</small></span><span class="feature-arrow">↗</span></a>
+          <a class="feature-card" href="#home"><span class="feature-icon peach">✎</span><span><b>Writing</b><small>Create and refine content</small></span><span class="feature-arrow">↗</span></a>
+          <a class="feature-card" href="#home"><span class="feature-icon pink">▧</span><span><b>Image & video</b><small>Visual ideas and media tools</small></span><span class="feature-arrow">↗</span></a>
+          <a class="feature-card" href="#home"><span class="feature-icon green">▤</span><span><b>Documents</b><small>Read, summarise and organise</small></span><span class="feature-arrow">↗</span></a>
+          <a class="feature-card" href="#home"><span class="feature-icon cyan">⌘</span><span><b>Code</b><small>Build, debug and review</small></span><span class="feature-arrow">↗</span></a>
         </div>
       </section>
       <footer class="footer">MOOL AI can make mistakes. Check important information. <a href="#settings">Privacy & settings</a></footer>
