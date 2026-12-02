@@ -44,6 +44,8 @@ assert(html.includes("20261204-api1"),"Frontend cache version was not refreshed"
 const config=readFileSync("config.js","utf8");
 assert(config.includes("window.MOOL_CONFIG")&&config.includes("apiBaseUrl"),"Public API configuration file missing");
 assert(js.includes("function getApiEndpoint()")&&js.includes("function requestAssistantReply(chat,mode)"),"Frontend API client adapter missing");
+assert(js.includes("function buildRequestMessages(chat,mode)")&&js.includes("MAX_API_REQUEST_BYTES=28*1024")&&js.includes("MAX_API_MESSAGES=40")&&js.includes("MAX_API_MESSAGE_CHARS=12000"),"Frontend API payload limits missing");
+assert(html.includes('maxlength="12000"'),"Composer must cap individual messages to the API character limit");
 assert(js.includes("body:JSON.stringify({mode,messages:requestMessages})"),"Frontend must send MOOL mode and chat messages to the API");
 assert(js.includes('role:m.role==="assistant"?"assistant":"user"'),"Conversation role restoration missing");
 assert(js.includes("File uploads and link reading are not connected yet"),"Unsupported attachments must not be silently sent or ignored");
