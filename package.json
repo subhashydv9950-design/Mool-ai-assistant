@@ -16,8 +16,8 @@
     "android:sync": "npm run mobile:prepare && cap sync android",
     "android:open": "cap open android",
     "check:mobile": "node scripts/check-mobile-build.mjs",
-    "api:start": "node server/api.mjs",
-    "api:dev": "node --watch server/api.mjs"
+    "api:start": "node --env-file-if-exists=.env server/api.mjs",
+    "api:dev": "node --env-file-if-exists=.env --watch server/api.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
