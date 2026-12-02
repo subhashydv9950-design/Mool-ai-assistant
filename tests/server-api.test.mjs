@@ -155,3 +155,31 @@ test("HTTP server applies bounded header, request and keep-alive timeouts", () =
   assert.equal(server.maxHeadersCount, 100);
   server.close();
 });
+
+
+test("rate limiter keeps its bucket store bounded under unique-client churn", async () => {
+  let now = 1_000;
+  const { createRateLimiter } = await import("../server/api.mjs");
+  const limiter = createRateLimiter({ clock: () => now, maxBuckets: 3, maxRequests: 2, windowMs: 60_000 });
+  assert.equal(limiter.consume("client-a"), false);
+  assert.equal(limiter.consume("client-a"), false);
+  assert.equal(limiter.consume("client-a"), true);
+  limiter.consume("client-b");
+  limiter.consume("client-c");
+  limiter.consume("client-d");
+  assert.equal(limiter.size, 3);
+  now += 60_001;
+  limiter.consume("client-e");
+  assert.equal(limiter.size, 1);
+});
+
+test("chat endpoint rejects JSONP-like media types", async () => {
+  await withServer({ env: baseEnv }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/jsonp" },
+      body: "{}"
+    });
+    assert.equal(response.status, 415);
+  });
+});
