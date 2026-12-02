@@ -45,6 +45,6 @@ const config=readFileSync("config.js","utf8");
 assert(config.includes("window.MOOL_CONFIG")&&config.includes("apiBaseUrl"),"Public API configuration file missing");
 assert(js.includes("function getApiEndpoint()")&&js.includes("function requestAssistantReply(chat,mode)"),"Frontend API client adapter missing");
 assert(js.includes("body:JSON.stringify({mode,messages:requestMessages})"),"Frontend must send MOOL mode and chat messages to the API");
-assert(js.includes("role:m.role===\\"assistant\\"?\\"assistant\\":\\"user\\""),"Conversation role restoration missing");
+assert(js.includes('role:m.role==="assistant"?"assistant":"user"'),"Conversation role restoration missing");
 assert(js.includes("File uploads and link reading are not connected yet"),"Unsupported attachments must not be silently sent or ignored");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
