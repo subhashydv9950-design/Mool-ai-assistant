@@ -1,4 +1,6 @@
-const $ = (selector) => document.querySelector(selector);
+"use strict";
+
+const $ = (selector, root = document) => root.querySelector(selector);
 const promptInput = $("#promptInput");
 const responseMessage = $("#responseMessage");
 const conversation = $("#conversation");
@@ -7,70 +9,114 @@ const suggestions = $("#suggestions");
 const sidebar = $("#sidebar");
 const sidebarScrim = $("#sidebarScrim");
 const toast = $("#toast");
+
 const STORAGE_KEY = "mool-ai-chat-history-v1";
+const MAX_CHATS = 40;
 let chats = [];
 let activeChatId = null;
-let toastTimer;
+let toastTimer = null;
 
 function safeReadChats() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed.filter((chat) => chat && typeof chat.id === "string" && Array.isArray(chat.messages)) : [];
+    const value = localStorage.getItem(STORAGE_KEY);
+    const parsed = value ? JSON.parse(value) : [];
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed
+      .filter((chat) => chat && typeof chat.id === "string" && Array.isArray(chat.messages))
+      .map((chat) => {
+        const messages = chat.messages
+          .filter((message) => message && typeof message.text === "string")
+          .map((message) => ({
+            text: message.text.slice(0, 20000),
+            createdAt: Number(message.createdAt) || Date.now(),
+            mode: typeof message.mode === "string" ? message.mode : "auto"
+          }));
+        const firstText = messages[0]?.text || "Untitled chat";
+        return {
+          id: chat.id,
+          title: typeof chat.title === "string" && chat.title.trim()
+            ? chat.title.slice(0, 60)
+            : makeTitle(firstText),
+          updatedAt: Number(chat.updatedAt) || Date.now(),
+          messages
+        };
+      })
+      .filter((chat) => chat.messages.length > 0)
+      .sort((a, b) => b.updatedAt - a.updatedAt)
+      .slice(0, MAX_CHATS);
   } catch {
     return [];
   }
 }
+
 function persistChats() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats.slice(0, 40)));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats.slice(0, MAX_CHATS)));
     return true;
   } catch {
-    responseMessage.textContent = "Browser storage is unavailable. This conversation may not remain after you close the page.";
+    responseMessage.textContent =
+      "This browser could not save chat history. Your current chat may be lost when this page closes.";
     return false;
   }
 }
+
+function makeTitle(text) {
+  const clean = text.trim().replace(/\s+/g, " ");
+  return clean.length > 42 ? clean.slice(0, 39) + "…" : clean || "New chat";
+}
+
+function makeId() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return "chat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
-function makeId() {
-  return window.crypto && typeof window.crypto.randomUUID === "function"
-    ? window.crypto.randomUUID()
-    : `chat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-}
-function selectedModeName() {
-  const select = $("#modelSelect");
-  return select.options[select.selectedIndex].text;
-}
-function renderMessage(role, text) {
+
+function renderMessage(text) {
   const message = document.createElement("div");
-  message.className = `message ${role}`;
+  message.className = "message user";
   message.textContent = text;
   conversation.append(message);
-  return message;
 }
+
 function renderChat(chat) {
   conversation.replaceChildren();
-  if (!chat || !chat.messages.length) {
-    welcome.hidden = false;
-    suggestions.hidden = false;
-    $("#activeChatTitle").textContent = "New chat";
+
+  const hasMessages = Boolean(chat && chat.messages.length);
+  welcome.hidden = hasMessages;
+  suggestions.hidden = hasMessages;
+  $("#activeChatTitle").textContent = hasMessages ? chat.title : "New chat";
+
+  if (!hasMessages) {
+    responseMessage.textContent =
+      "Prototype mode: messages can be saved in this browser, but live AI responses are not connected yet.";
     return;
   }
-  welcome.hidden = true;
-  suggestions.hidden = true;
-  $("#activeChatTitle").textContent = chat.title;
-  chat.messages.forEach((item) => renderMessage("user", item.text));
-  renderMessage("assistant", "MOOL AI's secure model service is not connected yet. Your message is saved in this browser only; no AI response has been generated.");
+
+  chat.messages.forEach((message) => renderMessage(message.text));
+  const lastMessage = chat.messages[chat.messages.length - 1];
+  if (lastMessage?.mode) $("#modelSelect").value = lastMessage.mode;
+  responseMessage.textContent =
+    "This is a locally saved conversation. MOOL AI has not generated a reply because the secure AI backend is not connected.";
 }
+
 function renderHistory() {
   const list = $("#historyList");
-  const query = $("#historySearch").value.trim().toLowerCase();
-  const filtered = chats.filter((chat) => chat.title.toLowerCase().includes(query));
+  const search = $("#historySearch");
+  const query = search.value.trim().toLocaleLowerCase();
+  const filtered = chats.filter((chat) => chat.title.toLocaleLowerCase().includes(query));
+
   $("#historyCount").textContent = String(chats.length);
   list.replaceChildren();
+
   if (!filtered.length) {
     const empty = document.createElement("p");
     empty.className = "history-empty";
@@ -78,15 +124,20 @@ function renderHistory() {
     list.append(empty);
     return;
   }
-  filtered.slice(0, 40).forEach((chat) => {
+
+  filtered.forEach((chat) => {
     const row = document.createElement("div");
     row.className = "history-row";
+
     const open = document.createElement("button");
     open.type = "button";
-    open.className = `history-item${chat.id === activeChatId ? " active" : ""}`;
-    open.setAttribute("aria-label", `Open chat: ${chat.title}`);
+    open.className = "history-item" + (chat.id === activeChatId ? " active" : "");
+    open.setAttribute("aria-label", "Open chat: " + chat.title);
+
     const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
     icon.textContent = "◷";
+
     const title = document.createElement("span");
     title.textContent = chat.title;
     open.append(icon, title);
@@ -96,11 +147,12 @@ function renderHistory() {
       renderHistory();
       closeSidebar();
     });
+
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "history-delete";
     remove.textContent = "×";
-    remove.setAttribute("aria-label", `Delete chat: ${chat.title}`);
+    remove.setAttribute("aria-label", "Delete chat: " + chat.title);
     remove.addEventListener("click", () => {
       chats = chats.filter((item) => item.id !== chat.id);
       if (activeChatId === chat.id) {
@@ -109,15 +161,18 @@ function renderHistory() {
       }
       persistChats();
       renderHistory();
+      showToast("Chat deleted from this browser.");
     });
+
     row.append(open, remove);
     list.append(row);
   });
 }
+
 function createChat(firstMessage) {
   const chat = {
     id: makeId(),
-    title: firstMessage.length > 42 ? `${firstMessage.slice(0, 39)}…` : firstMessage,
+    title: makeTitle(firstMessage),
     updatedAt: Date.now(),
     messages: []
   };
@@ -125,6 +180,7 @@ function createChat(firstMessage) {
   activeChatId = chat.id;
   return chat;
 }
+
 function submitPrompt() {
   const prompt = promptInput.value.trim();
   if (!prompt) {
@@ -132,109 +188,139 @@ function submitPrompt() {
     responseMessage.textContent = "Type a message to get started.";
     return;
   }
+
   let chat = chats.find((item) => item.id === activeChatId);
   if (!chat) chat = createChat(prompt);
-  chat.messages.push({ text: prompt, createdAt: Date.now(), mode: $("#modelSelect").value });
+
+  chat.messages.push({
+    text: prompt,
+    createdAt: Date.now(),
+    mode: $("#modelSelect").value
+  });
+  if (chat.messages.length === 1) chat.title = makeTitle(prompt);
   chat.updatedAt = Date.now();
-  chats.sort((a, b) => b.updatedAt - a.updatedAt);
-  persistChats();
+
+  chats = [chat, ...chats.filter((item) => item.id !== chat.id)]
+    .slice(0, MAX_CHATS);
+
+  const saved = persistChats();
   renderChat(chat);
   renderHistory();
+
   promptInput.value = "";
-  promptInput.style.height = "auto";
-  responseMessage.textContent = `${selectedModeName()} selected. Live AI responses are not enabled until the backend is connected.`;
+  resizeComposer();
+  responseMessage.textContent = saved
+    ? "Message saved in this browser. AI replies are not available until the secure backend is connected."
+    : "Message is visible for this session, but browser storage failed and it may not be saved.";
 }
+
+function resizeComposer() {
+  promptInput.style.height = "auto";
+  promptInput.style.height = Math.min(promptInput.scrollHeight, 190) + "px";
+}
+
 function startNewChat() {
   activeChatId = null;
   renderChat(null);
   promptInput.value = "";
-  promptInput.style.height = "auto";
-  responseMessage.textContent = "Start a new conversation. Chat history is stored locally in this browser.";
+  resizeComposer();
   promptInput.focus();
   renderHistory();
   closeSidebar();
 }
+
 function openSidebar() {
   sidebar.classList.add("open");
   sidebarScrim.classList.add("show");
   $("#menuToggle").setAttribute("aria-expanded", "true");
 }
+
 function closeSidebar() {
   sidebar.classList.remove("open");
   sidebarScrim.classList.remove("show");
   $("#menuToggle").setAttribute("aria-expanded", "false");
 }
 
-chats = safeReadChats().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+function showComingSoon(name) {
+  showToast(name + " is planned but is not available in this build yet.");
+}
+
+chats = safeReadChats();
 renderHistory();
+renderChat(null);
+
 $("#sendButton").addEventListener("click", submitPrompt);
-promptInput.addEventListener("input", () => {
-  promptInput.style.height = "auto";
-  promptInput.style.height = `${Math.min(promptInput.scrollHeight, 190)}px`;
-});
+promptInput.addEventListener("input", resizeComposer);
 promptInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     submitPrompt();
   }
 });
+
 $("#newChatButton").addEventListener("click", startNewChat);
 $("#menuToggle").addEventListener("click", openSidebar);
 $("#closeSidebar").addEventListener("click", closeSidebar);
 sidebarScrim.addEventListener("click", closeSidebar);
 $("#historySearch").addEventListener("input", renderHistory);
+
 document.querySelectorAll(".sidebar .nav-link").forEach((link) => {
   link.addEventListener("click", (event) => {
     const target = link.getAttribute("href");
     if (link.dataset.comingSoon === "settings" || target === "#projects") {
       event.preventDefault();
-      showToast(link.dataset.comingSoon === "settings" ? "Account settings will be added in the account phase." : "Project workspaces are planned for a later phase.");
+      showComingSoon(link.dataset.comingSoon === "settings" ? "Settings" : "Projects");
     }
     closeSidebar();
   });
 });
+
 document.querySelectorAll(".suggestion").forEach((button) => {
   button.addEventListener("click", () => {
     promptInput.value = button.dataset.prompt || "";
     promptInput.focus();
-    promptInput.dispatchEvent(new Event("input"));
+    resizeComposer();
   });
 });
+
 $("#attachButton").addEventListener("click", () => $("#fileInput").click());
 $("#fileInput").addEventListener("change", (event) => {
   const file = event.target.files && event.target.files[0];
   if (file) {
-    responseMessage.textContent = `Selected: ${file.name}. Secure file upload is not available yet.`;
+    responseMessage.textContent =
+      "Selected " + file.name + ". This prototype does not upload or process files yet.";
   }
 });
-$("#toolsButton").addEventListener("click", () => {
-  showToast("Tool integrations will appear here when their services are connected.");
-});
+
+$("#toolsButton").addEventListener("click", () => showComingSoon("Tool integrations"));
+$("#addProjectButton").addEventListener("click", () => showComingSoon("Project workspaces"));
+$("#shareButton").addEventListener("click", () => showComingSoon("Secure chat sharing"));
+
 $("#modelSelect").addEventListener("change", (event) => {
   const descriptions = {
-    auto: "Auto will choose the best eligible model for your task.",
-    quick: "Quick is intended for fast, everyday requests.",
-    balanced: "Balanced is intended for general work and analysis.",
-    deep: "Deep Reasoning is intended for complex, multi-step tasks.",
-    code: "Code is intended for programming and debugging.",
-    vision: "Vision is intended for image and visual understanding."
+    auto: "MOOL Auto is intended to choose a suitable model for the task.",
+    quick: "MOOL Quick is intended for fast everyday requests.",
+    balanced: "MOOL Balanced is intended for general work and analysis.",
+    deep: "MOOL Deep Reasoning is intended for complex multi-step tasks.",
+    code: "MOOL Code is intended for programming and debugging.",
+    vision: "MOOL Vision is intended for image understanding."
   };
-  responseMessage.textContent = descriptions[event.target.value] + " These are interface modes; provider models are not connected yet.";
+  responseMessage.textContent =
+    descriptions[event.target.value] + " These are UI modes only; provider models are not connected.";
 });
-$("#shareButton").addEventListener("click", () => {
-  showToast("Secure conversation sharing will be available after accounts and cloud storage are implemented.");
-});
-$("#addProjectButton").addEventListener("click", () => showToast("Project workspaces are planned for a later phase."));
+
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
-    promptInput.focus();
+    startNewChat();
   }
   if (event.key === "Escape") closeSidebar();
 });
+
 document.querySelectorAll(".feature-card").forEach((card) => {
   card.addEventListener("click", (event) => {
     event.preventDefault();
-    showToast(`${card.querySelector("b").textContent} will be enabled in its feature phase.`);
+    const title = card.querySelector("b")?.textContent || "This tool";
+    showComingSoon(title);
   });
 });
