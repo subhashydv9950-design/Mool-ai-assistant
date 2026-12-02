@@ -18,9 +18,9 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-top">
         <a class="brand" href="#home" aria-label="MOOL AI home"><span class="brand-mark">m</span><span>mool<span class="brand-ai">.ai</span></span></a>
-        <button class="icon-btn collapse-btn" id="closeSidebar" aria-label="Close sidebar">×</button>
+        <button class="icon-btn collapse-btn" id="closeSidebar" type="button" aria-label="Close sidebar">×</button>
       </div>
-      <button class="new-chat" id="newChatButton"><span class="plus">＋</span><span>New chat</span><kbd>⌘ K</kbd></button>
+      <button class="new-chat" id="newChatButton" type="button"><span class="plus">＋</span><span>New chat</span><kbd>⌘ / Ctrl K</kbd></button>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Home</a>
         <a class="nav-link" href="#discover"><span class="nav-icon">✳</span>Explore tools</a>
@@ -33,7 +33,7 @@
         <div class="history-list" id="historyList"><p class="sidebar-empty">Your recent chats will appear here.</p></div>
       </div>
       <div class="sidebar-section projects-section">
-        <div class="sidebar-label">PROJECTS <button class="tiny-icon" id="addProjectButton" aria-label="Add project">＋</button></div>
+        <div class="sidebar-label">PROJECTS <button class="tiny-icon" id="addProjectButton" type="button" aria-label="Add project (not available yet)">＋</button></div>
         <div class="sidebar-empty" id="projects">Organise chats into projects soon.</div>
       </div>
       <div class="sidebar-bottom">
@@ -44,9 +44,9 @@
 
     <main class="main-panel" id="home">
       <header class="topbar">
-        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open sidebar">☰</button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">☰</button>
         <div class="topbar-title">MOOL AI <span class="topbar-divider">/</span> <span id="activeChatTitle">New chat</span></div>
-        <div class="topbar-actions"><button class="quiet-btn" id="shareButton">↗ <span>Share</span></button><button class="avatar mini-avatar" aria-label="Account">S</button></div>
+        <div class="topbar-actions"><button class="quiet-btn" id="shareButton" type="button">↗ <span>Share</span></button><button class="avatar mini-avatar" type="button" aria-label="Account">S</button></div>
       </header>
 
       <section class="chat-stage" aria-label="AI conversation">
@@ -64,9 +64,9 @@
             <textarea id="promptInput" rows="1" aria-label="Message MOOL AI" placeholder="Message MOOL AI"></textarea>
             <div class="composer-bottom">
               <div class="composer-tools">
-                <button class="tool-control" id="attachButton" type="button" aria-label="Attach a file">＋ <span>Attach</span></button>
+                <button class="tool-control" id="attachButton" type="button" aria-label="Choose a file (upload is not available yet)">＋ <span>Attach</span></button>
                 <input id="fileInput" type="file" hidden>
-                <button class="tool-control" id="toolsButton" type="button">✳ <span>Tools</span></button>
+                <button class="tool-control" id="toolsButton" type="button" aria-label="Explore tools (not available yet)">✳ <span>Tools</span></button>
                 <div class="model-picker">
                   <span class="model-spark">✦</span>
                   <select id="modelSelect" aria-label="Choose AI mode">
@@ -80,7 +80,7 @@
                   <span class="select-caret">⌄</span>
                 </div>
               </div>
-              <button class="send-btn" id="sendButton" type="button" aria-label="Send message">↑</button>
+              <button class="send-btn" id="sendButton" type="button" aria-label="Save message locally">↑</button>
             </div>
           </div>
           <div class="composer-note" id="responseMessage">Choose a mode or leave it on Auto. AI responses will be enabled when the secure backend is connected.</div>
