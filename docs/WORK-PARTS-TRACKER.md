@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-02
 Branch: `main`
-Last inspected main head: updated by this Part 01C workflow commit
+Last inspected main head: `14478459bb36a25d518701197a10aba885c8f1f0` (Part 01C tracker commit)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -18,12 +18,12 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 
 ## Progress snapshot
 
-- **Current active part:** Part 01B — CI verification of the audited source; Part 01C Docker smoke test is now included in the CI workflow.
+- **Current active part:** Part 01B — CI verification and failure diagnosis; Part 01C Docker smoke test is included in the CI workflow and awaits a successful run.
 - **Completed:** Part 01A — source-level audit fixes and verification-boundary documentation (source reviewed and fixes committed; this is not the same as passing runtime tests).
 - **Pending:** Part 01B through Part 20, as itemized below.
-- **Latest known main commit before this tracker:** `988be36d4ea7fdf3876058bdd62c9fb40d5f834c`.
-- **CI status:** No Actions run or combined status was returned for that head at the last check. Tests are not marked passed.
-- **Docker:** Build/runtime smoke test not run.
+- **Latest inspected main head:** `14478459bb36a25d518701197a10aba885c8f1f0`.
+- **CI status:** Run `46937679984` on that head failed at `Check JavaScript syntax and static integrity` (`npm run check`); subsequent steps were skipped. A fresh quality run `46937767980` on workflow commit `548288174a1877483b409e05ee6bdb5f73575c5e` was in progress at the last inspection. No tests are marked passed yet.
+- **Docker:** The Docker build/smoke-test step is present but has not yet been reached in the observed run.
 - **Android:** Debug APK build and physical-device navigation tests not run.
 - **Pages:** Live deployment/runtime and deployed-asset-to-commit identity not verified.
 - **AI:** No production API endpoint/provider credentials configured; no live AI response verified.
@@ -48,6 +48,8 @@ Status: **In progress**
 - [ ] Confirm the workflow ran against the current `main` head.
 - [ ] Inspect every job and test output; fix failures before proceeding.
 - [ ] Record run URL, head SHA, and final conclusion here.
+
+Latest evidence: [failed run 46937679984](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937679984) on `14478459bb36a25d518701197a10aba885c8f1f0`; failure occurred in the static integrity check before tests/build/container steps. [Follow-up run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980) on `548288174a1877483b409e05ee6bdb5f73575c5e` was still running. The connector exposes job/step conclusions but not the failing command's log output, so the exact assertion/error remains to be retrieved from the Actions run page.
 
 The push that updates this workflow should trigger the quality workflow automatically. The available connection can read Actions runs but does not expose a workflow-dispatch write action.
 
@@ -175,7 +177,8 @@ Status: **Pending**
 | Date | Part | Work/result | Commit / evidence |
 |---|---|---|---|
 | 2026-12-02 | 01A | Source-level audit fixes and verification boundary documented | `988be36d4ea7fdf3876058bdd62c9fb40d5f834c` |
-| 2026-12-02 | 01C | Added Docker build and API container smoke-test gate to static quality workflow; awaiting push-triggered CI evidence. | Workflow commit: see `.github/workflows/static-quality.yml`; runtime result pending |
+| 2026-12-02 | 01C | Added Docker build and API container smoke-test gate to static quality workflow; awaiting successful run. | Workflow commit `548288174a1877483b409e05ee6bdb5f73575c5e` |
+| 2026-12-02 | 01B | Detected CI failure on tracker commit: `npm run check` failed before tests; follow-up run on workflow commit was in progress. | [Run 46937679984](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937679984); [follow-up 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980) |
 
 ## Update template for every session
 
