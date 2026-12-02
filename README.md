@@ -87,6 +87,7 @@ node scripts/check-static.mjs
 The maintained product scope and delivery plan live in:
 
 - [Final Master Feature Catalogue](docs/MASTER-FEATURE-CATALOGUE.md) — all 24 capability categories and acceptance rules.
+- [Architecture Baseline](docs/ARCHITECTURE.md) — current repository reality, target services and security boundaries.
 - [20-Part Development Roadmap](docs/DEVELOPMENT-ROADMAP.md) — implementation sequence, modules, dependencies and acceptance criteria.
 - [Current Engineering Status](docs/CURRENT-STATUS.md) — implemented, partial, unimplemented and unverified work.
 - [Android and Web Navigation Specification](docs/ANDROID-NAVIGATION-SPEC.md) — one-step Back behavior and native Home/Recent Apps expectations.
