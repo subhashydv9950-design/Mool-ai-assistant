@@ -23,7 +23,7 @@ Branch: main
 - User authentication, cloud chat sync and database.
 - Secure file storage and document processing.
 - Live web research, image generation, video generation, voice services and other provider-backed tools.
-- Capacitor Android shell, native dependency setup and physical-device integration are not yet configured. A guarded Android-only Back event adapter is now present in the web client; it activates only if the Capacitor App plugin is exposed at runtime.
+- Capacitor 8 package/configuration groundwork is being added; the generated Android shell and native runtime integration are not yet created or device-tested.
 - Android native package, signing and release.
 - Subscription, UPI payment verification and credit ledger.
 - Admin, marketplace, agents and production observability.
@@ -31,7 +31,7 @@ Branch: main
 - Live-site HTTP/runtime verification and deployed asset-to-commit identity remain unverified.
 
 ## Navigation limitations
-- The client now contains a guarded Capacitor App-plugin Back adapter: it closes the topmost overlay, steps back from nested routes, and asks before exiting at the root. It is inactive in ordinary browsers and requires a generated Capacitor Android shell/plugin to run.
+- A provisional guarded Back adapter exists in the client. Its plugin bridge must be wired through the Capacitor runtime module and verified in the generated Android shell before it is considered functional.
 - Android Home and Recent Apps remain OS-controlled and must not be intercepted.
 - Browser security does not allow restoring file picker selections after reload; selected local files must be reselected.
 - Draft text, selected links, tool and mode are stored in sessionStorage for the current tab session only; they are not cloud-synced.
@@ -50,3 +50,9 @@ The last fully verified source commit before the current native Back adapter upd
 - Browser E2E and physical Android validation remain pending.
 
 \n## Native Android Back adapter (integration preparation)\n- Added an Android-runtime-only adapter for the Capacitor App plugin `backButton` event.\n- Back priority: close the topmost overlay; otherwise navigate one route back; at the root, ask for confirmation before calling the native exit method.\n- The adapter does not register in ordinary browsers and does not intercept Android Home or Recent Apps.\n- This is not yet a runnable Android app: Capacitor packages, `capacitor.config.*`, generated `android/` project and physical-device validation remain pending.\n
+## Capacitor Android setup groundwork
+- Added Capacitor 8 core, Android and App plugin dependencies plus the Capacitor CLI.
+- Added `capacitor.config.json` with app ID `com.moolai.assistant`, app name `MOOL AI` and generated `www/` web directory.
+- Added a deterministic preparation script and npm commands for Android platform add, sync and open.
+- Generated `android/` and `www/` directories are ignored; Android source is generated locally by the Capacitor CLI.
+- The native plugin bridge, Android project generation, Gradle build and physical-device Back/Home/Recents tests remain pending.
