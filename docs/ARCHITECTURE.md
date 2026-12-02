@@ -71,7 +71,7 @@ This is a logical target, not a claim that these services currently exist.
 
 Technology choices remain subject to compatibility, cost, operational simplicity and security review. Do not add large frameworks before a working vertical slice needs them.
 
-## 5. Proposed repository evolution
+## 5. First API implementation slice\nThe initial backend entry point is `server/api.mjs`, implemented with Node's built-in HTTP server to avoid adding a framework before deployment requirements are settled. It provides health/model discovery routes and an OpenAI-compatible non-streaming chat route. Provider credentials and the model identifier are read only from server environment variables. The endpoint validates message roles/content, limits request size and per-IP request frequency, applies an origin allowlist, uses an upstream timeout, and returns sanitized errors. Without all provider settings, chat responds with an explicit 503 instead of a mock completion.\n\nThis API is a development foundation. It is not yet production-ready: authentication, distributed rate limiting, persistent usage metering, provider-specific adapters, model-mode routing, streaming, request tracing, deployment hardening, and load testing remain required. Do not expose this server directly to public traffic until those controls and a deployment review are complete.\n\n## 6. Proposed repository evolution
 Add these directories only as their corresponding implementation begins:
 ```text
 apps/
@@ -96,7 +96,7 @@ tests/
 
 Avoid moving the current root web files until the hosting/deployment path has been migrated and verified. GitHub Pages currently expects a static entry point; a directory move can break the live site if Pages configuration is not updated.
 
-## 6. Security boundaries
+## 7. Security boundaries
 - Browser code contains public configuration only.
 - Provider API keys, database credentials, payment secrets and signing keys are server-side secrets.
 - Authenticate and authorize every private resource on the server.
@@ -107,13 +107,13 @@ Avoid moving the current root web files until the hosting/deployment path has be
 - Store only necessary personal data and provide export/deletion paths.
 - Do not trust a client-side credit balance; maintain a server-side append-only ledger.
 
-## 7. Environments
+## 8. Environments
 - Local: developer machine with non-production data and placeholder environment variables.
 - CI: ephemeral test environment; no production secrets by default.
 - Preview: isolated deployment for review where supported.
 - Production: protected secrets, monitoring, backups and controlled releases.
 
-## 8. Release gates
+## 9. Release gates
 A release requires:
 - reproducible install/build;
 - static and unit tests;
@@ -124,7 +124,7 @@ A release requires:
 - successful deployment and smoke test;
 - rollback plan and release notes.
 
-## 9. Open architecture decisions
+## 10. Open architecture decisions
 - Final web framework and migration timing.
 - Hosting target for backend services.
 - Authentication and OTP provider.
