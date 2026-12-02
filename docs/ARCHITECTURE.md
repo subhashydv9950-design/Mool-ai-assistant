@@ -83,7 +83,7 @@ The initial backend entry point is `server/api.mjs`, implemented with Node's bui
 
 The model registry in `server/model-engine.mjs` resolves Auto, Quick, Balanced, Deep and Code to server-side provider settings. Each mode can use an independent OpenAI-compatible provider URL and API key, or inherit shared provider connection settings. Model IDs remain server-side. Unsupported modes and unconfigured modes fail explicitly; no silent model substitution occurs. Vision is not enabled until image input validation and a vision adapter exist.
 
-Initial controls include an origin allowlist, request size/message validation, in-memory per-IP throttling, upstream timeout, provider URL validation, and sanitized upstream errors. These are development safeguards, not a production security certification.
+Initial controls include an origin allowlist, request size/message validation, bounded HTTP timeouts and header count, bounded in-memory per-IP throttling, a 1 MiB provider-response cap, redirect rejection, upstream timeout, provider URL validation, and sanitized upstream errors. These are development safeguards, not a production security certification.
 
 A minimal Node 22 container build is provided by `Dockerfile`; it runs as the unprivileged Node user and exposes `/health` for container health checks. Production work still required: authentication, distributed rate limiting, persistent usage metering, provider-specific adapters, model capability checks, mode entitlement enforcement, streaming, retries/fallback policy, request tracing, deployment hardening, and load testing. Do not expose this server directly to public traffic until those controls and a deployment review are complete.
 
