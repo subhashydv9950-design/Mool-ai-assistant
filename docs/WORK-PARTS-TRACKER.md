@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `96beba75522f67b79dca1dc4279b9aac4c1b78fc` (Part 03 navigation matrix documentation)
+Last inspected main head: `ff986dafbb5723d29c086b0a8c47387349d48f01` (Part 03A share formatting regression fix)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -21,8 +21,8 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 - **Current active part:** Part 02B — responsive screen inventory and layout audit.
 - **Completed:** Parts 01A, 01B, and 01C. Part 02A source implementation and CI verification passed in quality run #238 on `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
 - **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A desktop/mobile visual QA; Parts 02B–20.
-- **Latest inspected main head:** `96beba75522f67b79dca1dc4279b9aac4c1b78fc`.
-- **CI status:** Latest Part 02B source and regression assertions passed all quality jobs in [run 46952643694](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46952643694) on `3d226c63f163b6db136feb2bc20858fd7592c5c2`. This does not replace browser/device visual QA.
+- **Latest inspected main head:** `ff986dafbb5723d29c086b0a8c47387349d48f01`.
+- **CI status:** Part 02B passed all quality jobs in [run 46952643694](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46952643694) on `3d226c63f163b6db136feb2bc20858fd7592c5c2`. Part 03A source fixes at `ff986dafbb5723d29c086b0a8c47387349d48f01` are awaiting a matching push workflow run; the earlier quality run does not verify these new changes.
 - **Docker:** CI build and smoke test passed in run #236; no public backend deployment was performed.
 - **Android:** Debug APK build and physical-device navigation tests not run.
 - **Pages:** Deployment run #268 succeeded on `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`. Pages run #273 for `b380e975` was cancelled; do not count it as a successful deployment. The live HTTPS page cannot be independently fetched by available network access, so browser smoke checks remain pending.
@@ -94,6 +94,7 @@ Status: **Source and CI verified; visual QA pending**
 ### Part 03 — Navigation and Android system behavior
 Status: **Pending — source audit matrix documented; execution not yet verified**
 - Added `docs/NAVIGATION-VERIFICATION-MATRIX.md` with 12 browser and 6 Android scenarios and explicit pass criteria.
+- Fixed conversation sharing to use real newline characters (rather than literal backslash-n text); added a static regression assertion and refreshed the app script cache key. Commits: `65f25f126c16700f91e9f1169be630ab12f58f40`, `3db223c9289f0d44e72742a8cf897e6362bbd631`, `ff986dafbb5723d29c086b0a8c47387349d48f01`. Latest matching CI run not yet available.
 - Verify browser Back/Forward, route history, overlay priority, drafts, and deep-link refresh.
 - Generate/sync Android shell and verify Capacitor App bridge.
 - Test Android Back one-step behavior, root exit confirmation, Home/Recents OS behavior, gesture and three-button navigation.
@@ -228,3 +229,6 @@ Status: **In progress — source inventory completed; visual verification pendin
 
 
 | 2026-12-03 | 03A (preparation) | Inspected browser history/overlay state, session draft restore, and Capacitor Android Back bridge. Added a 18-case verification matrix. No browser/device test is claimed; execution remains pending. | `docs/NAVIGATION-VERIFICATION-MATRIX.md` — `96beba75522f67b79dca1dc4279b9aac4c1b78fc` |
+
+
+| 2026-12-03 | 03A | Source audit found a share-text formatting defect: conversations were joined with literal `\\n` text. Corrected to real line breaks, added a static regression guard, and refreshed `app.js` cache version. Latest commit `ff986dafbb5723d29c086b0a8c47387349d48f01`; matching CI run not yet visible. | `app.js`, `scripts/check-static.mjs`, `index.html` |
