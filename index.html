@@ -125,6 +125,12 @@
   </section>
 </main>
 </div>
+<dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="settings-dialog-head"><div><span class="settings-kicker">WORKSPACE</span><h2 id="settingsTitle">Settings</h2></div><button class="icon-button" id="closeSettingsButton" type="button" aria-label="Close settings">×</button></div>
+  <p class="settings-description">Manage this browser's local MOOL AI workspace.</p>
+  <div class="settings-row"><span><b>Chat history</b><small>Saved only in this browser on this device.</small></span><button class="settings-danger" id="clearHistoryButton" type="button">Clear history</button></div>
+  <p class="settings-footnote">AI services, accounts and cloud sync are not connected yet.</p>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
