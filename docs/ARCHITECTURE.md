@@ -85,7 +85,7 @@ The model registry in `server/model-engine.mjs` resolves Auto, Quick, Balanced, 
 
 Initial controls include an origin allowlist, request size/message validation, in-memory per-IP throttling, upstream timeout, provider URL validation, and sanitized upstream errors. These are development safeguards, not a production security certification.
 
-Production work still required: authentication, distributed rate limiting, persistent usage metering, provider-specific adapters, model capability checks, mode entitlement enforcement, streaming, retries/fallback policy, request tracing, deployment hardening, and load testing. Do not expose this server directly to public traffic until those controls and a deployment review are complete.
+A minimal Node 22 container build is provided by `Dockerfile`; it runs as the unprivileged Node user and exposes `/health` for container health checks. Production work still required: authentication, distributed rate limiting, persistent usage metering, provider-specific adapters, model capability checks, mode entitlement enforcement, streaming, retries/fallback policy, request tracing, deployment hardening, and load testing. Do not expose this server directly to public traffic until those controls and a deployment review are complete.
 
 ## 6. Proposed repository evolution
 
