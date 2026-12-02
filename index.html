@@ -3,68 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101014">
+<meta name="theme-color" content="#11110f">
 <meta name="description" content="MOOL AI — one intelligent workspace to think, research, create and build.">
 <title>MOOL AI — Intelligence, thoughtfully designed</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261202-attachplus2">
-<script src="./app.js?v=20261202-attachplus2" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=20261202-foundation1">
+<script src="./app.js?v=20261202-foundation1" defer></script>
 </head>
 <body>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
   <div class="sidebar-head">
     <a class="brand" href="#home" aria-label="MOOL AI home"><span class="brand-symbol">m<span>✦</span></span><span>mool<span class="brand-ai">.ai</span></span></a>
-    <button class="icon-button close-sidebar" id="closeSidebar" type="button" aria-label="Close sidebar">×</button>
+    <button class="icon-button close-sidebar" id="closeSidebar" type="button" aria-label="Close navigation">×</button>
   </div>
-  <button class="new-chat" id="newChatButton" type="button"><span class="plus">＋</span> New chat <kbd>Ctrl K</kbd></button>
-  <div class="nav-group">
+  <button class="new-chat sidebar-new-chat" id="newChatButton" type="button"><span class="plus">＋</span><span>New chat</span><kbd>Ctrl K</kbd></button>
+  <section class="nav-section">
     <div class="nav-caption">WORKSPACE</div>
     <nav class="nav-list" aria-label="Workspace">
-      <a class="nav-item selected" href="#home"><span class="nav-glyph">⌂</span> Chat <span class="nav-indicator"></span></a>
+      <a class="nav-item selected" href="#home"><span class="nav-glyph">⌂</span> Chat</a>
       <a class="nav-item" href="#history"><span class="nav-glyph">◷</span> History</a>
       <a class="nav-item" href="#home" data-feature="Projects"><span class="nav-glyph">▦</span> Projects</a>
     </nav>
-  </div>
-  <div class="tool-library" aria-label="MOOL feature library">
-    <div class="nav-caption library-heading">TOOL LIBRARY <span>8</span></div>
-    <details class="nav-group tool-category" open>
-      <summary class="nav-caption"><span>CREATE</span><span class="category-chevron">⌄</span></summary>
-      <nav class="nav-list" aria-label="Create tools">
+  </section>
+  <section class="tool-library" aria-label="Feature library">
+    <div class="nav-caption library-heading">TOOL LIBRARY</div>
+    <details class="tool-category" open>
+      <summary>CREATE <span>⌄</span></summary>
+      <nav class="nav-list" aria-label="Create features">
         <a class="nav-item" href="#home" data-feature="Image studio"><span class="tool-glyph image">✧</span> Image studio</a>
         <a class="nav-item" href="#home" data-feature="Video studio"><span class="tool-glyph video">▣</span> Video studio</a>
         <a class="nav-item" href="#home" data-feature="Documents"><span class="tool-glyph docs">▤</span> Documents</a>
       </nav>
     </details>
-    <details class="nav-group tool-category">
-      <summary class="nav-caption"><span>DISCOVER</span><span class="category-chevron">⌄</span></summary>
-      <nav class="nav-list" aria-label="Research tools">
+    <details class="tool-category">
+      <summary>DISCOVER <span>⌄</span></summary>
+      <nav class="nav-list" aria-label="Research features">
         <a class="nav-item" href="#home" data-feature="Deep Research"><span class="tool-glyph research">⌕</span> Deep research</a>
       </nav>
     </details>
-    <details class="nav-group tool-category">
-      <summary class="nav-caption"><span>BUILD & ANALYZE</span><span class="category-chevron">⌄</span></summary>
-      <nav class="nav-list" aria-label="Build and analysis tools">
+    <details class="tool-category">
+      <summary>BUILD & ANALYZE <span>⌄</span></summary>
+      <nav class="nav-list" aria-label="Build features">
         <a class="nav-item" href="#home" data-feature="Code studio"><span class="tool-glyph code">⌘</span> Code studio</a>
         <a class="nav-item" href="#home" data-feature="Data analysis"><span class="tool-glyph data">▥</span> Data analysis</a>
       </nav>
     </details>
-    <details class="nav-group tool-category">
-      <summary class="nav-caption"><span>LEARN & CONNECT</span><span class="category-chevron">⌄</span></summary>
-      <nav class="nav-list" aria-label="Learning and voice tools">
+    <details class="tool-category">
+      <summary>LEARN & CONNECT <span>⌄</span></summary>
+      <nav class="nav-list" aria-label="Learning features">
         <a class="nav-item" href="#home" data-feature="Learning"><span class="tool-glyph learn">◇</span> Learning</a>
         <a class="nav-item" href="#home" data-feature="Voice"><span class="tool-glyph voice">◖</span> Voice</a>
       </nav>
     </details>
-  </div>
-  <div class="history-block" id="history">
-    <div class="nav-caption">RECENT CHATS <span id="historyCount">0</span></div>
+  </section>
+  <section class="history-block" id="history">
+    <div class="history-heading"><span class="nav-caption">RECENT CHATS</span><span id="historyCount">0</span></div>
     <label class="history-search"><span>⌕</span><input id="historySearch" type="search" placeholder="Search chats" aria-label="Search chats"></label>
     <div class="history-list" id="historyList"><p class="history-empty">Your chats will appear here.</p></div>
-  </div>
+  </section>
   <div class="sidebar-bottom">
     <a class="nav-item settings-link" href="#home" data-coming-soon="settings"><span class="nav-glyph">⚙</span> Settings</a>
     <div class="profile-row"><span class="profile-avatar">S</span><span class="profile-text"><b>My workspace</b><small>Free plan</small></span><span class="profile-menu">•••</span></div>
@@ -75,52 +75,53 @@
   <header class="topbar">
     <div class="topbar-start">
       <button class="icon-button menu-button" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
-      <div class="mobile-brand"><span class="brand-symbol">m<span>✦</span></span><b>mool<span>.ai</span></b></div>
+      <a class="mobile-brand" href="#home"><span class="brand-symbol">m<span>✦</span></span><b>mool<span>.ai</span></b></a>
       <div class="workspace-path"><span class="status-pulse"></span><span>Personal workspace</span><i>/</i><b id="activeChatTitle">New chat</b></div>
     </div>
     <div class="topbar-end">
+      <button class="top-new-chat" id="topNewChatButton" type="button"><span>＋</span> <b>New chat</b></button>
       <div class="model-badge"><span>✦</span><select id="modelSelect" aria-label="Choose AI mode"><option value="auto">MOOL Auto</option><option value="quick">Quick</option><option value="balanced">Balanced</option><option value="deep">Deep reasoning</option><option value="code">Code</option><option value="vision">Vision</option></select><span class="chevron">⌄</span></div>
       <button class="share-button" id="shareButton" type="button"><span>↗</span> Share</button>
-      <button class="profile-avatar small-avatar" type="button" aria-label="Workspace profile">S</button>
     </div>
   </header>
   <section class="chat-layout" aria-label="MOOL AI conversation">
     <div class="welcome" id="welcome">
       <div class="welcome-emblem"><div class="emblem-core">✳</div><i class="ring ring-a"></i><i class="ring ring-b"></i><i class="emblem-star star-a">✦</i><i class="emblem-star star-b">·</i></div>
       <div class="eyebrow"><span></span> THE INTELLIGENCE WORKSPACE <span></span></div>
-      <h1>A little more<br class="mobile-break"> <em>brilliance.</em> Every day.</h1>
+      <h1>A little more<br><em>brilliance.</em> Every day.</h1>
       <p class="welcome-copy">An intelligent space for your ideas, research and work — thoughtfully brought together.</p>
     </div>
     <div class="conversation" id="conversation" aria-live="polite"></div>
     <div class="composer-zone">
       <div class="composer" id="composer">
-        <div class="attachment-tray" id="attachmentTray" aria-label="Selected files" hidden></div>
+        <div class="attachment-tray" id="attachmentTray" aria-label="Selected attachments" hidden></div>
         <textarea id="promptInput" rows="1" aria-label="Message MOOL AI" placeholder="Message MOOL AI…"></textarea>
-        <div class="tools-menu" id="toolsMenu" aria-label="MOOL tools" hidden>
-          <button class="quick-tool" data-prompt="Research this topic and compare reliable sources"><span class="quick-icon research-icon">⌕</span><span><b>Research</b><small>Find trusted answers</small></span></button>
-          <button class="quick-tool" data-prompt="Help me write and improve a document"><span class="quick-icon write-icon">▤</span><span><b>Write</b><small>Docs and content</small></span></button>
-          <button class="quick-tool" data-prompt="Help me create a beautiful visual concept"><span class="quick-icon create-icon">✧</span><span><b>Create</b><small>Images and ideas</small></span></button>
-          <button class="quick-tool" data-prompt="Help me plan and build a software project"><span class="quick-icon code-icon">⌘</span><span><b>Build</b><small>Code and apps</small></span></button>
+        <div class="composer-menus">
+          <div class="tools-menu" id="toolsMenu" aria-label="MOOL tools" hidden>
+            <button class="tool-option" type="button" data-tool="Research" data-prompt="Research this topic and compare reliable sources"><span class="tool-option-icon research-icon">⌕</span><span><b>Research</b><small>Trusted sources and insights</small></span></button>
+            <button class="tool-option" type="button" data-tool="Write" data-prompt="Help me write and improve a document"><span class="tool-option-icon write-icon">▤</span><span><b>Write</b><small>Documents and content</small></span></button>
+            <button class="tool-option" type="button" data-tool="Create" data-prompt="Help me create a beautiful visual concept"><span class="tool-option-icon create-icon">✧</span><span><b>Create</b><small>Images and ideas</small></span></button>
+            <button class="tool-option" type="button" data-tool="Build" data-prompt="Help me plan and build a software project"><span class="tool-option-icon build-icon">⌘</span><span><b>Build</b><small>Code and applications</small></span></button>
+          </div>
+          <div class="attach-menu" id="attachMenu" hidden>
+            <button type="button" id="chooseFilesButton"><span>▤</span><span><b>Files, photos & videos</b><small>Documents, images, audio and video</small></span></button>
+            <button type="button" id="addLinkButton"><span>↗</span><span><b>Add a link</b><small>Website, video or document URL</small></span></button>
+          </div>
         </div>
+        <input id="fileInput" type="file" multiple hidden aria-label="Choose any files, photos, audio or videos">
         <div class="composer-footer">
           <div class="composer-left">
-            <button class="composer-action attach-action" id="attachButton" type="button" aria-label="Attach files or links" aria-expanded="false"><span>＋</span><b>Attach</b></button>
-            <input id="fileInput" type="file" multiple hidden aria-label="Choose files, images, videos and documents">
-            <div class="attach-menu" id="attachMenu" hidden>
-              <button type="button" id="chooseFilesButton"><span>▤</span> Files, photos &amp; videos</button>
-              <button type="button" id="addLinkButton"><span>↗</span> Add a link</button>
-            </div>
-            <button class="composer-action" id="toolsButton" type="button" aria-label="Open tools"><span>✧</span><b>Tools</b></button>
-            <span class="composer-divider"></span>
-            <span class="mode-label">MODE</span>
-            <span class="mode-value" id="modeLabel">Auto</span>
+            <button class="composer-action attach-action" id="attachButton" type="button" aria-label="Attach files or links" aria-controls="attachMenu" aria-expanded="false"><span>＋</span><b>Attach</b></button>
+            <button class="composer-action" id="toolsButton" type="button" aria-label="Open tools" aria-controls="toolsMenu" aria-expanded="false"><span>✧</span><b>Tools</b></button>
+            <span class="composer-divider"></span><span class="mode-label">MODE</span><span class="mode-value" id="modeLabel">Auto</span>
           </div>
-          <div class="composer-right"><span class="enter-hint">↵ to send</span><button class="send-button" id="sendButton" type="button" aria-label="Save message locally">↑</button></div>
+          <div class="composer-right"><span class="enter-hint">↵ to send</span><button class="send-button" id="sendButton" type="button" aria-label="Send message">↑</button></div>
         </div>
       </div>
       <p class="composer-status" id="responseMessage">MOOL is ready. Connect the secure AI engine to start live conversations.</p>
     </div>
     <div class="bottom-note">MOOL AI can make mistakes. Check important information.</div>
+    <div id="suggestions" hidden></div>
   </section>
 </main>
 </div>
