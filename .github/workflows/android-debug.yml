@@ -23,6 +23,8 @@ jobs:
           java-version: "21"
       - name: Install JavaScript dependencies
         run: npm install --no-audit --no-fund
+      - name: Run repository quality checks
+        run: npm test && npm run check
       - name: Prepare web assets
         run: npm run mobile:prepare
       - name: Generate Android project
