@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-02
 Branch: `main`
-Last verified source head before this tracker: `988be36d4ea7fdf3876058bdd62c9fb40d5f834c`
+Last inspected main head: `2d071125eb0249234b83040e6260a2dfa775602d` (tracker commit)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -175,7 +175,7 @@ Status: **Pending**
 | Date | Part | Work/result | Commit / evidence |
 |---|---|---|---|
 | 2026-12-02 | 01A | Source-level audit fixes and verification boundary documented | `988be36d4ea7fdf3876058bdd62c9fb40d5f834c` |
-| 2026-12-02 | 01B | Pending: CI run not available yet | Workflow has manual dispatch; no run/status returned |
+| 2026-12-02 | 01B | Rechecked latest main head, CI runs, Android workflow, mobile asset scripts and roadmap; corrected documentation inconsistencies. Workflow dispatch is not exposed in this session; Pages fetch attempt inconclusive. | `2d071125eb0249234b83040e6260a2dfa775602d`; no Actions run for prior audited head |
 
 ## Update template for every session
 
