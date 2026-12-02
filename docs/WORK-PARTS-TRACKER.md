@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `b07d97617815d1d8592b693ba2fea06d76a85503` (latest verified before this tracker update)
+Last inspected main head: `9b72e03939315ebdd0dd967d3015859a5fa20989` (repository contract test correction)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -49,9 +49,9 @@ Status: **In progress**
 - [ ] Inspect every job and test output; fix failures before proceeding.
 - [ ] Record run URL, head SHA, and final conclusion here.
 
-Latest evidence: [run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980) on `548288174a1877483b409e05ee6bdb5f73575c5e` failed in `npm run check`. Retrieved job logs and identified the exact stale assertion: the checker expected `appPlugin.addListener` in `app.js`, although the plugin listener lives in `native-back.js`; it also checked platform gating in the wrong file. Updated `scripts/check-static.mjs` to verify the app-side handler and the native bridge separately. Correction commit: `1a3a00f5f2b127f709b3588031273dfefa315bac`. A manually dispatched run must confirm the fix; the user reported starting it on 2026-12-03, but no run is currently visible for the latest main head.
+Latest evidence: [run 46948932671](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46948932671), run number #232 on `083ae5007d9ae6f525197bf30fccd3c7ad53993b`, passed `npm run check` but failed in `npm test`. Retrieved the full job log: 29/31 tests passed. Two repository-contract assertions were stale: (1) the frontend's actual disclosure is now `Live AI is not connected`, not the old exact phrase; (2) the Capacitor bridge uses optional chaining `getPlatform?.()`, while the test required a non-optional call. Updated `tests/repository-contract.test.mjs` to assert the current safe behavior and actual bridge syntax. Fix commit: `9b72e03939315ebdd0dd967d3015859a5fa20989`. Static checks and 29 unaffected tests passed in run #232; the corrected test suite has not yet been run by CI.
 
-The available GitHub connection can read Actions runs and update repository files, but it does not expose a workflow-dispatch write action. The user reported starting the workflow, but GitHub currently returns no `workflow_dispatch` or `push` run for the latest main head. The workflow definition itself includes `workflow_dispatch`; the remaining blocker is triggering/observing a run, not a source-code change. Workflow page: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/workflows/static-quality.yml
+The GitHub connection can inspect run details and update files. A push-triggered run for the correction commit is not yet visible; do not mark Part 01B or 01C complete until the new head's workflow passes. Workflow page: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/workflows/static-quality.yml
 
 ### Part 01C — Container verification
 Status: **CI-automated; awaiting run result**
@@ -179,7 +179,7 @@ Status: **Pending**
 | 2026-12-02 | 01A | Source-level audit fixes and verification boundary documented | `988be36d4ea7fdf3876058bdd62c9fb40d5f834c` |
 | 2026-12-02 | 01C | Added Docker build and API container smoke-test gate to static quality workflow; awaiting successful run. | Workflow commit `548288174a1877483b409e05ee6bdb5f73575c5e` |
 | 2026-12-02 | 01B | CI failure traced to stale static assertions that did not match the separated Capacitor bridge architecture; corrected the checker. | [Run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980); fix `1a3a00f5f2b127f709b3588031273dfefa315bac` |
-| 2026-12-03 | 01B | Corrected static integrity checks to inspect app handler and Capacitor plugin bridge in their actual source files; awaiting a manually dispatched quality run. | `1a3a00f5f2b127f709b3588031273dfefa315bac` |
+| 2026-12-03 | 01B | Run #232 passed static checks but exposed two stale contract-test assertions; corrected the live-AI disclosure and optional-chaining bridge expectations. Awaiting CI on the correction commit. | [Run #232](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46948932671); fix `9b72e03939315ebdd0dd967d3015859a5fa20989` |
 
 ## Update template for every session
 
