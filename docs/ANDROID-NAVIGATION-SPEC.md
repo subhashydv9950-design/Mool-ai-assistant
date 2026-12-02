@@ -85,4 +85,4 @@ The navigation controller should expose a single source of truth for:
 - Add automated browser tests and a physical-device checklist before marking this part complete.
 
 ## Status
-Not implemented yet. This document is the acceptance contract for Development Part 03.
+Partially implemented on web: browser history tracks Home/chat routes and transient overlays; Back/Forward restores routes; route transitions replace transient-overlay entries with the destination route; saved chat routes fall back to Home if the chat no longer exists; unsent text/link/tool/mode drafts restore within the same tab session. Local file picker selections cannot be restored after reload due to browser security. Native Android Back integration, OS Home/Recent Apps device validation and the full acceptance matrix remain pending. This document remains the acceptance contract for Development Part 03.
