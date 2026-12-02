@@ -30,3 +30,34 @@ jobs:
         run: npm run mobile:prepare && npm run check:mobile
       - name: Verify production static build
         run: npm run build
+      - name: Build and smoke-test the API container
+        run: |
+          docker build --tag mool-ai-api:ci .
+          docker run --detach --name mool-ai-api-ci --publish 127.0.0.1:3300:3000 mool-ai-api:ci
+          trap 'docker rm --force mool-ai-api-ci >/dev/null 2>&1 || true' EXIT
+          node --input-type=module <<'NODE'
+          const base = "http://127.0.0.1:3300";
+          let health;
+          for (let attempt = 0; attempt < 20; attempt += 1) {
+            try {
+              health = await fetch(base + "/health");
+              if (health.ok) break;
+            } catch {}
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+          }
+          if (!health?.ok) throw new Error("Container health endpoint did not become ready");
+          const healthBody = await health.json();
+          if (healthBody.status !== "ok" || healthBody.service !== "mool-ai-api") {
+            throw new Error("Unexpected container health response");
+          }
+          const response = await fetch(base + "/v1/chat/completions", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ messages: [{ role: "user", content: "CI smoke test" }] })
+          });
+          const body = await response.json();
+          if (response.status !== 503 || body?.error?.code !== "mode_not_configured") {
+            throw new Error("Unconfigured provider must return an explicit 503 mode_not_configured response");
+          }
+          process.stdout.write("Docker smoke test passed: /health is ready and unconfigured AI requests fail explicitly.\\n");
+          NODE
