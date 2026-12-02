@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}
 .settings-link{min-height:35px}
 .profile-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 5px 2px}
 .profile-avatar{display:grid;width:34px;height:34px;place-items:center;border:1px solid #d7c18d;border-radius:11px;background:linear-gradient(145deg,#f0dfb9,#b18c52);color:#302719;font-weight:700}
-.profile-text{display:grid;gap:3px}.profile-text b{color:#eee8db;font-size:11px}.profile-text small{color:#958a76;font-size:10px}.profile-menu{margin-left:auto;color:#8c806d}
+.profile-text{display:grid;gap:3px}.profile-text b{color:#eee8db;font-size:11px}.profile-text small{color:#958a76;font-size:10px}.profile-menu{margin-left:auto;color:#8c806d;background:transparent;border:0;padding:4px 2px;font:inherit;cursor:pointer;border-radius:6px}.profile-menu:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
 .sidebar-backdrop{display:none}
 .main-panel{display:flex;flex:1;flex-direction:column;min-width:0;height:100%;overflow:hidden}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex:0 0 70px;height:70px;padding:env(safe-area-inset-top) clamp(20px,3.5vw,54px) 0;border-bottom:1px solid #ffffff10;background:#14130fdf}
