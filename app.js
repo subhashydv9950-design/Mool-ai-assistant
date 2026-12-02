@@ -39,15 +39,7 @@ function handleNativeAndroidBack(event,appPlugin){
  }
  if(window.confirm("Exit MOOL AI?"))appPlugin.exitApp?.();
 }
-function registerNativeAndroidBack(){
- const capacitor=window.Capacitor,appPlugin=capacitor?.Plugins?.App;
- if(capacitor?.getPlatform?.()!=="android"||typeof appPlugin?.addListener!=="function")return false;
- try{
-  const registration=appPlugin.addListener("backButton",event=>handleNativeAndroidBack(event,appPlugin));
-  if(registration?.catch)registration.catch(()=>showToast("Android Back integration could not be registered."));
-  return true;
- }catch{return false}
-}
+window.MOOLNativeBack={handle:handleNativeAndroidBack};
 if(!history.state?.[NAV_KEY])writeNavigationState({route:{name:"home",chatId:null},overlays:[]});
 window.addEventListener("popstate",()=>{syncNavigationUI();restoreRouteFromHistory()});
 function safeHttpUrl(value){try{const url=new URL(String(value||""));return["http:","https:"].includes(url.protocol)?url.href:""}catch{return""}}
@@ -64,7 +56,7 @@ function resizeComposer(){promptInput.style.height="auto";promptInput.style.heig
 function startNewChat(){navigateRoute({name:"home",chatId:null});activeChatId=null;resetDraft();renderChat(null);renderHistory();closeSidebar();promptInput.focus()}
 function submitPrompt(){const text=promptInput.value.trim();if(!text&&!selectedFiles.length&&!selectedLinks.length){promptInput.focus();responseMessage.textContent="Write a message or attach a file/link first.";return}let chat=chats.find(item=>item.id===activeChatId);if(!chat)chat=createChat();const attachments=[...selectedFiles.map(file=>({name:file.name,size:file.size,type:file.type,url:""})),...selectedLinks.map(url=>({name:new URL(url).hostname,size:0,type:"link",url}))];chat.messages.push({text,createdAt:Date.now(),mode:$("#modelSelect").value,tool:selectedTool,attachments});if(chat.messages.length===1)chat.title=makeTitle(text||attachments[0]?.name||"New chat");chat.updatedAt=Date.now();chats=[chat,...chats.filter(item=>item.id!==chat.id)].slice(0,MAX_CHATS);navigateRoute({name:"chat",chatId:chat.id});const saved=saveChats();renderChat(chat);renderHistory();resetDraft();responseMessage.textContent=saved?"Message and attachment details saved locally. Live AI processing needs the secure backend.":"Message shown for this session, but browser storage failed."}
 function toggleMenu(which){const isTools=which==="tools";const target=isTools?toolsMenu:attachMenu;const other=isTools?attachMenu:toolsMenu;const button=isTools?toolsButton:attachButton;const otherButton=isTools?attachButton:toolsButton;const opening=target.hidden;if(opening){if(!other.hidden){other.hidden=true;otherButton.setAttribute("aria-expanded","false");const nav=getNavigationState();writeNavigationState({...nav,overlays:nav.overlays.filter(item=>item!==(isTools?"attach":"tools"))})}setOverlay(which,true);target.hidden=false;button.setAttribute("aria-expanded","true")}else closeMenus()}
-chats=readChats();syncNavigationUI();restoreRouteFromHistory();restoreDraft();registerNativeAndroidBack();
+chats=readChats();syncNavigationUI();restoreRouteFromHistory();restoreDraft();
 $("#newChatButton").addEventListener("click",startNewChat);
 $("#topNewChatButton").addEventListener("click",startNewChat);
 $("#sendButton").addEventListener("click",submitPrompt);
