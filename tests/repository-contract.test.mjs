@@ -88,11 +88,14 @@ test("Capacitor Android project setup is reproducible and keeps generated output
   const ignore = readFileSync(new URL("../.gitignore", import.meta.url), "utf8");
   assert.equal(cap.appId, "com.moolai.assistant");
   assert.equal(cap.appName, "MOOL AI");
-  assert.equal(cap.webDir, "www");\n  assert.equal(cap.plugins.App.disableBackButtonHandler, true);
+  assert.equal(cap.webDir, "www");
+  assert.equal(cap.plugins.App.disableBackButtonHandler, true);
   assert.match(pkg.dependencies["@capacitor/android"], /^\^8\./);
   assert.match(pkg.dependencies["@capacitor/app"], /^\^8\./);
   assert.match(pkg.devDependencies["@capacitor/cli"], /^\^8\./);
   assert.match(pkg.scripts["android:add"], /mobile:prepare.*cap add android/);
-  assert.match(prep, /bundle:\\s*true/);\n  assert.match(prep, /native-back\\.js/);\n  assert.match(ignore, /android\//);
+  assert.match(prep, /bundle:\s*true/);
+  assert.match(prep, /native-back\\.js/);
+  assert.match(ignore, /android\//);
   assert.match(ignore, /www\//);
 });
