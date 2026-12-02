@@ -11,7 +11,7 @@ const envExample = read("../.env.example");
 
 test("the frontend clearly discloses that live AI is not connected", () => {
   assert.match(html, /Connect the secure AI engine to start live conversations/);
-  assert.match(app, /Live AI responses are not connected yet/);
+  assert.match(app, /Live AI is not connected/);
 });
 
 test("attachment URLs are restricted to HTTP and HTTPS", () => {
@@ -76,7 +76,7 @@ test("native Android Back uses the official bundled Capacitor plugin bridge", ()
   assert.match(app, /appPlugin\.exitApp/);
   assert.match(bridge, /import\(["']@capacitor\/core["']\)/);
   assert.match(bridge, /import\(["']@capacitor\/app["']\)/);
-  assert.match(bridge, /Capacitor\.getPlatform\(\)\s*===\s*["']android["']/);
+  assert.match(bridge, /getPlatform\?\.\(\)\s*===\s*["']android["']/);
   assert.match(bridge, /App\.addListener\(["']backButton["']/);
   assert.match(bridge, /handler\(event, App\)/);
 });
