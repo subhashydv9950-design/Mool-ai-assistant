@@ -96,6 +96,12 @@
       <div class="composer" id="composer">
         <div class="attachment-tray" id="attachmentTray" aria-label="Selected files" hidden></div>
         <textarea id="promptInput" rows="1" aria-label="Message MOOL AI" placeholder="Message MOOL AI…"></textarea>
+        <div class="tools-menu" id="toolsMenu" aria-label="MOOL tools" hidden>
+          <button class="quick-tool" data-prompt="Research this topic and compare reliable sources"><span class="quick-icon research-icon">⌕</span><span><b>Research</b><small>Find trusted answers</small></span></button>
+          <button class="quick-tool" data-prompt="Help me write and improve a document"><span class="quick-icon write-icon">▤</span><span><b>Write</b><small>Docs and content</small></span></button>
+          <button class="quick-tool" data-prompt="Help me create a beautiful visual concept"><span class="quick-icon create-icon">✧</span><span><b>Create</b><small>Images and ideas</small></span></button>
+          <button class="quick-tool" data-prompt="Help me plan and build a software project"><span class="quick-icon code-icon">⌘</span><span><b>Build</b><small>Code and apps</small></span></button>
+        </div>
         <div class="composer-footer">
           <div class="composer-left">
             <button class="composer-action attach-action" id="attachButton" type="button" aria-label="Attach a file"><span>＋</span><b>Attach</b></button>
@@ -109,12 +115,6 @@
         </div>
       </div>
       <p class="composer-status" id="responseMessage">MOOL is ready. Connect the secure AI engine to start live conversations.</p>
-    </div>
-    <div class="quick-tools" id="suggestions" aria-label="Start with a tool">
-      <button class="quick-tool" data-prompt="Research this topic and compare reliable sources"><span class="quick-icon research-icon">⌕</span><span><b>Research</b><small>Find trusted answers</small></span><i>↗</i></button>
-      <button class="quick-tool" data-prompt="Help me create a beautiful visual concept"><span class="quick-icon create-icon">✧</span><span><b>Create</b><small>Images and ideas</small></span><i>↗</i></button>
-      <button class="quick-tool" data-prompt="Help me write and improve a document"><span class="quick-icon write-icon">▤</span><span><b>Write</b><small>Docs and content</small></span><i>↗</i></button>
-      <button class="quick-tool" data-prompt="Help me plan and build a software project"><span class="quick-icon code-icon">⌘</span><span><b>Build</b><small>Code and apps</small></span><i>↗</i></button>
     </div>
     <div class="bottom-note">MOOL AI can make mistakes. Check important information.</div>
   </section>
