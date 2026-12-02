@@ -17,7 +17,7 @@ Build in 20 main parts. Each part is divided into small independently testable m
 - Capacitor preparation now copies the public API config into Android web assets; native build/device behavior still requires verification.
 - GitHub Actions workflow and static/API tests exist, but no successful run/status was returned for the latest source head at this audit.
 - Live GitHub Pages runtime, deployed API, provider responses, Android APK and physical-device behavior are not verified.
-- Latest known main commit at this baseline update: 2ea49fd298d8f206f6cd9e3e6a09146a688c390f.
+- Latest known main commit at this baseline update: 2d071125eb0249234b83040e6260a2dfa775602d.
 
 ## Part 01 — Repository and engineering foundation
 Modules:
