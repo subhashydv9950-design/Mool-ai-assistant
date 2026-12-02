@@ -153,7 +153,6 @@ test("HTTP server applies bounded header, request and keep-alive timeouts", () =
   assert.equal(server.requestTimeout, 15_000);
   assert.equal(server.keepAliveTimeout, 5_000);
   assert.equal(server.maxHeadersCount, 100);
-  server.close();
 });
 
 
