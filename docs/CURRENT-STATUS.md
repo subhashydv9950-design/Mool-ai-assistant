@@ -30,7 +30,7 @@ Latest source changes: provider-neutral multi-mode routing registry and per-mode
 ## Not implemented or not verified
 
 - Production AI provider credentials/deployment and live model responses.
-- Client chat-to-backend integration; the current composer still stores messages locally and does not call the API.
+- Browser chat-to-backend adapter now calls the configured API for text-only conversations; real responses still require a deployed API URL, matching CORS allowlist, and configured provider credentials. File uploads and link reading remain disconnected.
 - Native provider-specific adapters beyond the initial OpenAI-compatible HTTP contract.
 - Actual model ID availability and pricing verification against official provider documentation.
 - MOOL Vision image-input handling.
@@ -72,6 +72,6 @@ To run it: open the repository's Actions tab, select **MOOL AI Android debug bui
 ## Latest verification boundary
 
 - API gateway and model-mode tests have been added to the repository test suite.
-- The latest GitHub Actions push run and combined commit status have not yet returned a run/status for the current head.
+- The latest GitHub Actions push run and combined commit status have not yet returned a run/status for the audited source head.
 - Do not treat the new tests or mobile asset gate as passed until CI reports success.
 - No claim is made that the latest Pages deployment, live website runtime, Android Gradle build, APK artifact, or physical-device behavior has passed.
