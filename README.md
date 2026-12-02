@@ -76,7 +76,7 @@ The current in-process IP throttle is per-instance and resets on restart. This c
 
 The server entry point is `server/api.mjs`. It exposes `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions`. Configure server-only `AI_PROVIDER_BASE_URL`, `AI_PROVIDER_API_KEY`, and `AI_PROVIDER_MODEL` settings for Auto. Optional Quick, Balanced, Deep and Code modes use their own model mappings and can override shared provider settings. With no provider configured, the API returns an explicit error; it never generates placeholder answers.
 
-The API has initial origin, request-size, message-validation, per-IP rate-limit, timeout, and sanitized-error controls. This is a development foundation, not a production deployment. Authentication, durable quotas, streaming, deployment hardening and production observability remain outstanding. Vision remains unavailable until image input is implemented.
+The API has initial origin, request-size, message-validation, bounded per-IP rate-limit storage, bounded HTTP timeouts, a 1 MiB provider-response limit, strict JSON response validation, redirect rejection, and sanitized-error controls. The browser bounds chat requests to 40 recent messages and 28 KiB. This is a development foundation, not a production deployment. Authentication, durable quotas, streaming, deployment hardening and production observability remain outstanding. Vision remains unavailable until image input is implemented.
 
 ## Secrets
 
