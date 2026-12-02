@@ -38,6 +38,7 @@ assert(html.includes('id="settingsDialog"')&&html.includes('id="clearHistoryButt
 assert(js.includes("function openSettings()")&&js.includes("dialog.showModal()")&&js.includes("dialog.close()"),"Settings open/close actions missing");
 assert(js.includes('event.preventDefault();openSettings()'),"Settings link must transition without racing a pending Back event");
 assert(js.includes('navigator.share')&&js.includes('navigator.clipboard?.writeText'),"Conversation share action has no working share/copy path");
+assert(js.includes('.join("\\n\\n")')&&js.includes('"MOOL AI conversation: "+chat.title+"\\n\\n"+transcript'),"Shared conversation text must contain real line breaks, not literal backslash-n sequences");
 assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.value=prompts[name]'),"Feature navigation does not activate a usable composer task");
 assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
 assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
