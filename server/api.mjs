@@ -9,7 +9,7 @@ const MAX_REQUESTS_PER_WINDOW = 20;
 const MAX_RATE_BUCKETS = 5_000;
 
 export function createRateLimiter({ clock = () => Date.now(), windowMs = WINDOW_MS, maxRequests = MAX_REQUESTS_PER_WINDOW, maxBuckets = MAX_RATE_BUCKETS } = {}) {
-  const rateLimiter = createRateLimiter({ clock });
+  const buckets = new Map();
   return {
     consume(key) {
       const now = clock();
@@ -98,7 +98,7 @@ export function createApiServer({
 } = {}) {
   const origins = new Set((env.ALLOWED_ORIGINS || "http://localhost:5173,http://127.0.0.1:5173")
     .split(",").map((value) => value.trim()).filter(Boolean));
-  const buckets = new Map();
+  const rateLimiter = createRateLimiter({ clock });
 
   const server = http.createServer({ maxHeaderSize: 16 * 1024 }, async (req, res) => {
     const origin = req.headers.origin;
