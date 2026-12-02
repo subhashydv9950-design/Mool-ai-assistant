@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `b380e975b0542c5cb5b332bd9ef0f4a280a3758e` (Part 02A accessibility and design-token changes)
+Last inspected main head: `d367645814ef09a58b01cad9aa92fbc6cabd2ee1` (Part 02A tracker update; Part 02B responsive UI audit underway)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -18,14 +18,14 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 
 ## Progress snapshot
 
-- **Current active part:** Part 02A — design tokens and keyboard-accessibility foundations.
-- **Completed:** Parts 01A, 01B, and 01C. Quality run #236 passed on commit `48249e0e7006a3cc0b6c2836bb6acf4869063012`. Pages deployment run #268 succeeded on `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`; run #269 has completed its build/deploy jobs but the run-level status still reports in progress.
-- **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A CI verification; Parts 02B–20.
-- **Latest inspected main head:** `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
+- **Current active part:** Part 02B — responsive screen inventory and layout audit.
+- **Completed:** Parts 01A, 01B, and 01C. Part 02A source implementation and CI verification passed in quality run #238 on `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
+- **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A desktop/mobile visual QA; Parts 02B–20.
+- **Latest inspected main head:** `d367645814ef09a58b01cad9aa92fbc6cabd2ee1`.
 - **CI status:** [Quality run #236](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46950761450) passed on `48249e0e7006a3cc0b6c2836bb6acf4869063012`. For the current Part 02A head, quality run #238 is queued: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46951294369.
 - **Docker:** CI build and smoke test passed in run #236; no public backend deployment was performed.
 - **Android:** Debug APK build and physical-device navigation tests not run.
-- **Pages:** Deployment run #268 succeeded on `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`. Run #269 is still marked in progress, although its build/deploy/report jobs show completed successfully. Current-head Pages run #273 is queued: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46951292576. The live HTTPS page cannot be independently fetched by available web/network access, so browser smoke checks remain pending.
+- **Pages:** Deployment run #268 succeeded on `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`. Pages run #273 for `b380e975` was cancelled; do not count it as a successful deployment. The live HTTPS page cannot be independently fetched by available network access, so browser smoke checks remain pending.
 - **AI:** No production API endpoint/provider credentials configured; no live AI response verified.
 
 ## Part 01 — Repository and engineering foundation
@@ -81,14 +81,15 @@ Status: **In progress — Part 02A**
 - Acceptance: visual QA at target breakpoints with no clipping, overlap, or unintended scrolling.
 
 #### Part 02A — Shared tokens and keyboard-accessibility foundation
-Status: **Implemented in source; CI verification pending**
+Status: **Source and CI verified; visual QA pending**
 - Added reusable spacing, radius, focus-ring, panel-shadow, and motion tokens to `styles.css`.
 - Added a consistent `:focus-visible` treatment for links, buttons, fields, selects, summaries, and focusable elements.
 - Added a keyboard skip link to the main workspace and refreshed the stylesheet cache key.
 - Added repository contract tests and static integrity assertions for these accessibility foundations.
 - Changed files: `styles.css`, `index.html`, `tests/repository-contract.test.mjs`, `scripts/check-static.mjs`.
 - Implementation commits: `204a600d9da7150fa20f44f486de1888047e1a47`, `a8f099d939ed128a137307cf8f76f1907820fc9f`, `370cdf0ba0bf0a8ed2625cb560e0d28ec75c4407`, `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
-- Current-head CI run #238 is queued; do not mark Part 02A complete until it passes. Visual browser QA remains outstanding.
+- [x] Quality run #238 completed successfully; quality job conclusion `success`.
+- [ ] Desktop/mobile browser visual QA remains outstanding; keep this sub-part open until checked at target breakpoints.
 
 ### Part 03 — Navigation and Android system behavior
 Status: **Pending**
@@ -201,3 +202,13 @@ Status: **Pending**
 - Results:
 - Blockers:
 - Next part:
+
+
+#### Part 02B — Responsive screen inventory and layout audit
+Status: **In progress — source inventory completed; visual verification pending**
+- Audited the current HTML structure: one primary chat/workspace screen, sidebar navigation and recent-chat area, tool/attachment menus, settings dialog, and toast status region.
+- Identified responsive CSS breakpoints at 1500px, 1050px, 720px, 380px, plus short-screen mobile and reduced-motion handling.
+- Existing layout intentionally locks page-level scrolling and uses an internal recent-chat scroll region; mobile sidebar becomes an off-canvas overlay.
+- No CSS/layout changes made during this inventory pass; avoid speculative changes before viewport verification.
+- [ ] Verify at narrow phone (320–380px), common phone (390–430px), tablet (768px), and desktop (1280px+): topbar controls, composer wrapping, sidebar, menus, dialog, focus visibility, and no clipped/overlapping controls.
+- [ ] Decide and implement only evidence-backed responsive corrections, then add regression checks.
