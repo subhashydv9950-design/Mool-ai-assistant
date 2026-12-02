@@ -69,7 +69,7 @@ export function createApiServer({
     .split(",").map((value) => value.trim()).filter(Boolean));
   const buckets = new Map();
 
-  return http.createServer(async (req, res) => {
+  const server = http.createServer({ maxHeaderSize: 16 * 1024 }, async (req, res) => {
     const origin = req.headers.origin;
     if (origin && !origins.has(origin)) {
       json(res, 403, { error: { code: "origin_not_allowed", message: "Origin not allowed" } });
@@ -217,6 +217,11 @@ export function createApiServer({
       clearTimeout(timeout);
     }
   });
+  server.headersTimeout = 10_000;
+  server.requestTimeout = 15_000;
+  server.keepAliveTimeout = 5_000;
+  server.maxHeadersCount = 100;
+  return server;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
