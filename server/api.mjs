@@ -108,6 +108,11 @@ export function createApiServer({
       return;
     }
 
+    if (!String(req.headers["content-type"] || "").toLowerCase().startsWith("application/json")) {
+      json(res, 415, { error: { code: "unsupported_media_type", message: "Content-Type must be application/json" } }, cors);
+      return;
+    }
+
     const now = clock();
     const key = req.socket.remoteAddress || "unknown";
     let bucket = buckets.get(key);
@@ -139,11 +144,6 @@ export function createApiServer({
 
     if (!validMessages(body?.messages)) {
       json(res, 400, { error: { code: "invalid_messages", message: "Provide 1–40 valid chat messages" } }, cors);
-      return;
-    }
-
-    if (!String(req.headers["content-type"] || "").toLowerCase().startsWith("application/json")) {
-      json(res, 415, { error: { code: "unsupported_media_type", message: "Content-Type must be application/json" } }, cors);
       return;
     }
 
@@ -222,12 +222,12 @@ export function createApiServer({
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const port = Number(process.env.PORT || 3000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    process.stderr.write("PORT must be an integer between 1 and 65535\\n");
+    process.stderr.write("PORT must be an integer between 1 and 65535\n");
     process.exit(1);
   }
   const server = createApiServer();
   server.listen(port, "0.0.0.0", () => {
-    process.stdout.write(`MOOL AI API listening on port ${port}\\n`);
+    process.stdout.write(`MOOL AI API listening on port ${port}\n`);
   });
   const shutdown = () => server.close(() => process.exit(0));
   process.on("SIGTERM", shutdown);
