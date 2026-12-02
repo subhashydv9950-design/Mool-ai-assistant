@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261202-system2">
-<script src="./app.js?v=20261202-system2" defer></script>
+<link rel="stylesheet" href="./styles.css?v=20261202-attachments1">
+<script src="./app.js?v=20261202-attachments1" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -94,11 +94,12 @@
     <div class="conversation" id="conversation" aria-live="polite"></div>
     <div class="composer-zone">
       <div class="composer" id="composer">
+        <div class="attachment-tray" id="attachmentTray" aria-label="Selected files" hidden></div>
         <textarea id="promptInput" rows="1" aria-label="Message MOOL AI" placeholder="Message MOOL AI…"></textarea>
         <div class="composer-footer">
           <div class="composer-left">
             <button class="composer-action attach-action" id="attachButton" type="button" aria-label="Attach a file"><span>＋</span><b>Attach</b></button>
-            <input id="fileInput" type="file" hidden>
+            <input id="fileInput" type="file" multiple hidden aria-label="Choose files">
             <button class="composer-action" id="toolsButton" type="button" aria-label="Open tools"><span>✧</span><b>Tools</b></button>
             <span class="composer-divider"></span>
             <span class="mode-label">MODE</span>
