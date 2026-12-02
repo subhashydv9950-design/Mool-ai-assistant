@@ -135,3 +135,14 @@ test("keyboard users can skip navigation and see focus on controls", () => {
   assert.match(css, /\.skip-link:focus\{transform:translateY\(0\)\}/);
   assert.match(css, /--focus-ring:/);
 });
+
+test("responsive layout declares supported breakpoints and accessibility fallbacks", () => {
+  const css = read("../styles.css");
+  assert.match(html, /name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/);
+  assert.match(css, /@media\(max-width:1050px\)/);
+  assert.match(css, /@media\(max-width:720px\)/);
+  assert.match(css, /@media\(max-width:380px\)/);
+  assert.match(css, /@media\(max-height:700px\) and \(max-width:720px\)/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(css, /\.sidebar\.open\{transform:translateX\(0\)\}/);
+});
