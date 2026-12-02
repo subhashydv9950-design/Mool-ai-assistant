@@ -1,8 +1,6 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 import App from './App'
-
-afterEach(() => cleanup())
 
 describe('MOOL AI foundation workspace', () => {
   it('renders the command center and makes no claim that AI execution is live', () => {
