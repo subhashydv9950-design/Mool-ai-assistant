@@ -2,7 +2,7 @@
 
 Last audited: 2026-12-02
 Branch: main
-Latest source changes: initial server-side MOOL text-mode registry added; CI result pending for the current main head.
+Latest source changes: server-side MOOL text-mode registry added; CI result pending verification.
 
 ## Implemented in the repository
 
@@ -19,23 +19,42 @@ Latest source changes: initial server-side MOOL text-mode registry added; CI res
 - Static CI prepares Capacitor web assets and verifies copied files plus the bundled native Back bridge on every main push and pull request.
 - GitHub Actions workflows for static quality and a manually triggered Android debug build.
 - Capacitor 8 dependencies, configuration, Android preparation script, and npm commands.
-- Android-only Capacitor App plugin bridge source; the preparation script bundles it into the generated `www/` assets for the Android WebView.
+- Android-only Capacitor App plugin bridge source; the preparation script bundles it into generated `www/` assets for the Android WebView.
 - Android Back plugin automatic handler is disabled so the app's custom Back handler can own the event.
+- Initial Node.js HTTP API with health, model discovery, and OpenAI-compatible chat-completions routes.
+- Server-side MOOL model registry for Auto, Quick, Balanced, Deep and Code; only configured modes are discoverable.
+- API validates messages, applies origin allowlisting, request-size limits, per-IP throttling, upstream timeout, and sanitized provider errors.
+- Provider URL, API key and model IDs are server-side environment settings; client-supplied raw model IDs are ignored.
+- Explicit error responses are used when provider/mode configuration is missing; no fake AI answers are generated.
 
 ## Not implemented or not verified
 
-- Production AI provider credentials/deployment and live model responses; a first server-side API gateway foundation now exists, but no live provider is configured.
-- User authentication, cloud chat sync, and database.
+- Production AI provider credentials/deployment and live model responses.
+- Client chat-to-backend integration; the current composer still stores messages locally and does not call the API.
+- Provider-specific adapters beyond the initial OpenAI-compatible HTTP contract.
+- Actual model ID availability and pricing verification against official provider documentation.
+- MOOL Vision image-input handling.
+- Authentication, authorization, cloud chat sync, and database.
+- Durable distributed rate limiting, usage metering, credit ledger, streaming, retries and fallback routing.
 - Secure file storage and document processing.
 - Live web research, image generation, video generation, voice services, and other provider-backed tools.
 - Generated native `android/` project, successful Gradle APK build, signing, and release.
 - Physical Android device validation of Back, Home, Recents, gesture navigation, and three-button navigation.
-- Subscription, payment verification, and credit ledger.
-- Admin, marketplace, agents, and production observability.
+- Subscription, payment verification, admin, marketplace, agents, and production observability.
 - Full browser end-to-end testing and accessibility audit.
 - Live-site HTTP/runtime verification and deployed asset-to-commit identity.
 
-## Backend API foundation\n\n- Added `server/api.mjs`, a dependency-free Node.js HTTP API with `/health`, `/v1/models`, and an OpenAI-compatible `/v1/chat/completions` endpoint.\n- Provider URL, API key, and model are read only from server environment variables; the browser cannot override the provider model.\n- Added origin allowlisting, bounded request/message validation, per-IP request throttling, a 30-second upstream timeout, non-cacheable responses, and sanitized provider errors.\n- If provider configuration is absent, chat returns an explicit `503 provider_not_configured`; it never fabricates an AI answer.\n- Added `npm run api:start` and `npm run api:dev`, plus automated API contract/security tests.\n- Added server-side model mapping for Auto, Quick, Balanced, Deep and Code; only configured modes appear in `/v1/models`. Non-Auto modes do not silently fall back. Vision is explicitly rejected until image-input support exists.\n- This remains an initial gateway slice, not production deployment: authentication, durable distributed rate limiting, usage metering, streaming, and provider-specific compatibility remain future work.\n\n## Navigation contract
+## Backend API foundation
+
+- Entry point: `server/api.mjs`.
+- Routes: `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions`.
+- Start locally with `npm run api:start`; development watch mode: `npm run api:dev`.
+- Configure `AI_PROVIDER_BASE_URL`, `AI_PROVIDER_API_KEY`, and `AI_PROVIDER_MODEL` for Auto on the server.
+- Optional text-mode mappings: `MOOL_MODEL_QUICK`, `MOOL_MODEL_BALANCED`, `MOOL_MODEL_DEEP`, and `MOOL_MODEL_CODE`.
+- Non-Auto modes do not silently fall back to Auto. Vision requests are explicitly rejected until image payload support is implemented.
+- This is an initial development gateway, not a production deployment. Authentication, durable quotas, usage metering, streaming, production provider adapters and deployment hardening remain necessary.
+
+## Navigation contract
 
 - Back priority: close the topmost transient overlay first; otherwise navigate one route back; at the root, show a safe exit confirmation before invoking native exit.
 - Android Home and Recent Apps remain OS-controlled and must not be intercepted.
@@ -52,8 +71,7 @@ To run it: open the repository's Actions tab, select **MOOL AI Android debug bui
 
 ## Latest verification boundary
 
-- The mobile asset verification gate, initial API gateway and server-side text-mode registry are committed on `main`; query GitHub Actions for the latest head before treating CI as passed.
-- GitHub Actions runs queried for this commit with event `push`: none returned.
-- Combined commit status queried for this commit: no status checks returned.
-- The mobile asset checker and CI configuration were added, but their first GitHub Actions execution is still pending.
+- API gateway and model-mode tests have been added to the repository test suite.
+- The latest GitHub Actions push run and combined commit status have not yet returned a run/status for the current head.
+- Do not treat the new tests or mobile asset gate as passed until CI reports success.
 - No claim is made that the latest Pages deployment, live website runtime, Android Gradle build, APK artifact, or physical-device behavior has passed.
