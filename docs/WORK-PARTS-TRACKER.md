@@ -49,9 +49,9 @@ Status: **In progress**
 - [ ] Inspect every job and test output; fix failures before proceeding.
 - [ ] Record run URL, head SHA, and final conclusion here.
 
-Latest evidence: [run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980) on `548288174a1877483b409e05ee6bdb5f73575c5e` failed in `npm run check`. Retrieved job logs and identified the exact stale assertion: the checker expected `appPlugin.addListener` in `app.js`, although the plugin listener lives in `native-back.js`; it also checked platform gating in the wrong file. Updated `scripts/check-static.mjs` to verify the app-side handler and the native bridge separately. Correction commit: `1a3a00f5f2b127f709b3588031273dfefa315bac`. The next push-triggered run must confirm the fix.
+Latest evidence: [run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980) on `548288174a1877483b409e05ee6bdb5f73575c5e` failed in `npm run check`. Retrieved job logs and identified the exact stale assertion: the checker expected `appPlugin.addListener` in `app.js`, although the plugin listener lives in `native-back.js`; it also checked platform gating in the wrong file. Updated `scripts/check-static.mjs` to verify the app-side handler and the native bridge separately. Correction commit: `1a3a00f5f2b127f709b3588031273dfefa315bac`. A manually dispatched run must confirm the fix; the connector does not expose the dispatch write action.
 
-The push that updates this workflow should trigger the quality workflow automatically. The available connection can read Actions runs but does not expose a workflow-dispatch write action.
+The available GitHub connection can read Actions runs and update repository files, but it does not expose a workflow-dispatch write action. The connector-created correction commits have not produced a visible push-triggered run, so manually start the workflow from Actions → `MOOL AI quality gates` → Run workflow. Workflow page: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/workflows/static-quality.yml
 
 ### Part 01C — Container verification
 Status: **CI-automated; awaiting run result**
@@ -179,7 +179,7 @@ Status: **Pending**
 | 2026-12-02 | 01A | Source-level audit fixes and verification boundary documented | `988be36d4ea7fdf3876058bdd62c9fb40d5f834c` |
 | 2026-12-02 | 01C | Added Docker build and API container smoke-test gate to static quality workflow; awaiting successful run. | Workflow commit `548288174a1877483b409e05ee6bdb5f73575c5e` |
 | 2026-12-02 | 01B | CI failure traced to stale static assertions that did not match the separated Capacitor bridge architecture; corrected the checker. | [Run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980); fix `1a3a00f5f2b127f709b3588031273dfefa315bac` |
-| 2026-12-03 | 01B | Corrected static integrity checks to inspect app handler and Capacitor plugin bridge in their actual source files; awaiting a fresh quality run. | `1a3a00f5f2b127f709b3588031273dfefa315bac` |
+| 2026-12-03 | 01B | Corrected static integrity checks to inspect app handler and Capacitor plugin bridge in their actual source files; awaiting a manually dispatched quality run. | `1a3a00f5f2b127f709b3588031273dfefa315bac` |
 
 ## Update template for every session
 
