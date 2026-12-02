@@ -1,36 +1,54 @@
-# MOOL AI Assistant
+# MOOL AI
 
-A planned all-in-one AI workspace for Web and Android: assistant, research, creation, learning, business, social media, data intelligence, developer tools, agents and automation.
+MOOL AI is a modular, provider-neutral AI command platform planned for web and Android.
 
-## Approved product scope
+**Engineering status:** Repository recovery and foundation implementation are in progress. Existing product notes are being revalidated. No live AI, authentication, billing, persistent user data, or production-scale capacity is claimed until implemented and independently tested.
 
-The complete approved scope is documented in:
-- docs/MASTER_FEATURE_CATALOGUE.md — all approved product features and delivery phases.
-- docs/TECHNICAL_ARCHITECTURE.md — proposed architecture, security boundaries and infrastructure.
-- docs/FILE_BY_FILE_BUILD_PLAN.md — ordered file structure, migration and implementation sequence.
-- docs/TESTING_AND_RELEASE.md — verification and release gates.
-- docs/SECURITY_AND_PRIVACY.md — security and privacy baseline.
+## Product principles
 
-## Current repository status
+- One Universal AI Command Center with specialist modules behind it.
+- Modular architecture, typed contracts, clear service boundaries, and shared components.
+- Provider-neutral AI gateway; all provider credentials stay server-side.
+- Security, privacy, accessibility, observability, and testing are built in from the start.
+- No feature is complete based on a visual placeholder.
+- Capacity claims require repeatable load tests, measured service limits, and documented infrastructure.
 
-This repository is still an early React + TypeScript + Vite frontend foundation. The current dashboard includes UI placeholders. Live AI chat, authentication, database persistence, research, generation, agents, billing and Android packaging are not yet verified as implemented. The approved catalogue is the product target, not a completion claim.
+## Planned architecture
 
-## Current local commands
+- `apps/web`: responsive React + TypeScript client.
+- `apps/mobile`: Android packaging target, planned with Capacitor.
+- `services/api`: authenticated application API.
+- `services/ai-gateway`: model/provider routing boundary.
+- `packages/`: shared contracts, validation, UI, and utilities.
+- `database/`: versioned schema and migrations.
+- `docs/`: product, architecture, security, billing, and release decisions.
 
-    npm install
-    npm run dev
-    npm run build
+## Current phase
 
-## Architecture direction
+Phase 00 — repository foundation and architecture baseline. The first implementation slice establishes the web client, quality gates, documentation, and safe configuration boundaries. Backend services and feature integrations follow in dependency order.
 
-Retain React + TypeScript + Vite for the web foundation. Move toward a workspace monorepo with a Fastify/TypeScript API, managed PostgreSQL, private object storage, durable job queue, provider-neutral AI gateway and Capacitor Android app. Confirm hosting, vendors, pricing, data residency and provider terms before adding credentials or paid services.
+## Local development
 
-## Engineering rules
-- No provider or payment secrets in frontend code or Git history.
-- No fake AI responses or UI-only features labelled as live.
-- Every module requires typed contracts, authorization, error states and tests.
-- Long-running tasks need persisted state, limits, retry and audit.
-- Destructive, paid or external write actions require explicit approval.
-- A green CI build is not a substitute for browser/device verification.
+Requirements: Node.js 20.19+ or 22.12+, npm 10+.
 
-See the docs above before starting implementation.
+```bash
+npm install
+npm run dev
+npm run typecheck
+npm run test
+npm run build
+```
+
+## Secrets
+
+Copy `.env.example` to `.env.local` when local configuration is needed. Never commit real API keys, payment secrets, database credentials, signing keys, or private tokens. Browser-exposed environment variables are public and must never contain secrets.
+
+## Quality gates
+
+Changes must pass lint, type checking, unit tests, and production build. Relevant integration, browser/device, accessibility, security, and performance tests are mandatory before release. CI results and actual deployment/device checks will be reported separately.
+
+## Founder
+
+Subhash Yadav  
+Instagram: [@iamsubhash177](https://instagram.com/iamsubhash177)  
+Email: yahu9950@gmail.com
