@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261202-classic1">
-<script src="./app.js?v=20261202-classic1" defer></script>
+<link rel="stylesheet" href="./styles.css?v=20261202-system2">
+<script src="./app.js?v=20261202-system2" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -29,18 +29,36 @@
       <a class="nav-item" href="#home" data-feature="Projects"><span class="nav-glyph">▦</span> Projects</a>
     </nav>
   </div>
-  <div class="nav-group tools-group">
-    <div class="nav-caption">MOOL TOOLS <span>8</span></div>
-    <nav class="nav-list" aria-label="AI tools">
-      <a class="nav-item" href="#home" data-feature="Deep Research"><span class="tool-glyph research">⌕</span> Deep research <small>↗</small></a>
-      <a class="nav-item" href="#home" data-feature="Image studio"><span class="tool-glyph image">✧</span> Image studio <small>↗</small></a>
-      <a class="nav-item" href="#home" data-feature="Video studio"><span class="tool-glyph video">▣</span> Video studio <small>↗</small></a>
-      <a class="nav-item" href="#home" data-feature="Documents"><span class="tool-glyph docs">▤</span> Documents <small>↗</small></a>
-      <a class="nav-item" href="#home" data-feature="Code studio"><span class="tool-glyph code">⌘</span> Code studio <small>↗</small></a>
-      <a class="nav-item" href="#home" data-feature="Learning"><span class="tool-glyph learn">◇</span> Learning <small>↗</small></a>
-      <a class="nav-item" href="#home" data-feature="Data analysis"><span class="tool-glyph data">▥</span> Data analysis <small>↗</small></a>
-      <a class="nav-item" href="#home" data-feature="Voice"><span class="tool-glyph voice">◖</span> Voice <small>↗</small></a>
-    </nav>
+  <div class="tool-library" aria-label="MOOL feature library">
+    <div class="nav-caption library-heading">TOOL LIBRARY <span>8</span></div>
+    <details class="nav-group tool-category" open>
+      <summary class="nav-caption"><span>CREATE</span><span class="category-chevron">⌄</span></summary>
+      <nav class="nav-list" aria-label="Create tools">
+        <a class="nav-item" href="#home" data-feature="Image studio"><span class="tool-glyph image">✧</span> Image studio</a>
+        <a class="nav-item" href="#home" data-feature="Video studio"><span class="tool-glyph video">▣</span> Video studio</a>
+        <a class="nav-item" href="#home" data-feature="Documents"><span class="tool-glyph docs">▤</span> Documents</a>
+      </nav>
+    </details>
+    <details class="nav-group tool-category">
+      <summary class="nav-caption"><span>DISCOVER</span><span class="category-chevron">⌄</span></summary>
+      <nav class="nav-list" aria-label="Research tools">
+        <a class="nav-item" href="#home" data-feature="Deep Research"><span class="tool-glyph research">⌕</span> Deep research</a>
+      </nav>
+    </details>
+    <details class="nav-group tool-category">
+      <summary class="nav-caption"><span>BUILD & ANALYZE</span><span class="category-chevron">⌄</span></summary>
+      <nav class="nav-list" aria-label="Build and analysis tools">
+        <a class="nav-item" href="#home" data-feature="Code studio"><span class="tool-glyph code">⌘</span> Code studio</a>
+        <a class="nav-item" href="#home" data-feature="Data analysis"><span class="tool-glyph data">▥</span> Data analysis</a>
+      </nav>
+    </details>
+    <details class="nav-group tool-category">
+      <summary class="nav-caption"><span>LEARN & CONNECT</span><span class="category-chevron">⌄</span></summary>
+      <nav class="nav-list" aria-label="Learning and voice tools">
+        <a class="nav-item" href="#home" data-feature="Learning"><span class="tool-glyph learn">◇</span> Learning</a>
+        <a class="nav-item" href="#home" data-feature="Voice"><span class="tool-glyph voice">◖</span> Voice</a>
+      </nav>
+    </details>
   </div>
   <div class="history-block" id="history">
     <div class="nav-caption">RECENT CHATS <span id="historyCount">0</span></div>
