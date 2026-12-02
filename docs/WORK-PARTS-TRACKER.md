@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `d1fc3b1a3accfbbc614b6d8101282242e99dbdc2` (Part 02B responsive layout contract checks)
+Last inspected main head: `79cdab4367716cacb50e9570cc9f87c4bf0b3b0f` (Part 02B static-checker syntax correction)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -21,7 +21,7 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 - **Current active part:** Part 02B — responsive screen inventory and layout audit.
 - **Completed:** Parts 01A, 01B, and 01C. Part 02A source implementation and CI verification passed in quality run #238 on `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
 - **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A desktop/mobile visual QA; Parts 02B–20.
-- **Latest inspected main head:** `d1fc3b1a3accfbbc614b6d8101282242e99dbdc2`.
+- **Latest inspected main head:** `79cdab4367716cacb50e9570cc9f87c4bf0b3b0f`.
 - **CI status:** [Quality run #236](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46950761450) passed on `48249e0e7006a3cc0b6c2836bb6acf4869063012`. For the current Part 02A head, quality run #238 is queued: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46951294369.
 - **Docker:** CI build and smoke test passed in run #236; no public backend deployment was performed.
 - **Android:** Debug APK build and physical-device navigation tests not run.
@@ -210,7 +210,10 @@ Status: **In progress — source inventory completed; visual verification pendin
 - Identified responsive CSS breakpoints at 1500px, 1050px, 720px, 380px, plus short-screen mobile and reduced-motion handling.
 - Existing layout intentionally locks page-level scrolling and uses an internal recent-chat scroll region; mobile sidebar becomes an off-canvas overlay.
 - Added static/contract assertions for viewport-fit metadata, 1050/720/380px breakpoints, short-screen mobile handling, reduced-motion support, off-canvas sidebar, and composer layout. Changed files: `scripts/check-static.mjs`, `tests/repository-contract.test.mjs`. Test-only commits: `22c1a0cd`, `25208f25`, `7357f13a`, `d1fc3b1a`.
-- [ ] CI for the latest test commits has not yet appeared in the fetched push-run list; do not claim these checks passed. The assertions validate declarations, not actual rendered geometry.
+- [ ] CI for the latest test commits has not yet appeared in the fetched push-run list; do not claim these checks passed. The assertions validate declarations, not actual rendered geometry. A literal escaped-newline token before the API-config assertions was found during source inspection and removed in commit `79cdab4367716cacb50e9570cc9f87c4bf0b3b0f`; CI is still pending.
 - No CSS/layout changes made during this inventory pass; avoid speculative changes before viewport verification.
 - [ ] Verify at narrow phone (320–380px), common phone (390–430px), tablet (768px), and desktop (1280px+): topbar controls, composer wrapping, sidebar, menus, dialog, focus visibility, and no clipped/overlapping controls.
 - [ ] Decide and implement only evidence-backed responsive corrections, then add regression checks.
+
+
+| 2026-12-03 | 02B | Source review found and fixed a stray literal `\\n` token in `scripts/check-static.mjs` that would prevent the checker from parsing. No CI run is visible yet for the correction commit; responsive visual QA remains pending. | `79cdab4367716cacb50e9570cc9f87c4bf0b3b0f` |
