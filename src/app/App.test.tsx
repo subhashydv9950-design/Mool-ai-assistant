@@ -9,6 +9,18 @@ describe('MOOL AI foundation workspace', () => {
     expect(screen.getByText(/AI execution is not connected yet/i)).toBeInTheDocument()
   })
 
+  it('provides mobile navigation with valid in-page destinations', () => {
+    render(<App />)
+    const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile navigation' })
+    const links = within(mobileNavigation).getAllByRole('link')
+    expect(links).toHaveLength(4)
+    for (const link of links) {
+      const target = link.getAttribute('href')
+      expect(target).toBeTruthy()
+      expect(document.querySelector(target as string)).toBeInTheDocument()
+    }
+  })
+
   it('filters modules by category', () => {
     render(<App />)
     const categoryFilters = screen.getByRole('group', { name: /filter modules/i })
