@@ -114,3 +114,14 @@ test("local API scripts load an optional ignored .env file", () => {
   assert.match(pkg.scripts["api:start"], /--env-file-if-exists=\.env/);
   assert.match(pkg.scripts["api:dev"], /--env-file-if-exists=\.env/);
 });
+
+
+test("frontend bounds chat history to API request and message limits", () => {
+  const app = read("../app.js");
+  const html = read("../index.html");
+  assert.match(app, /function buildRequestMessages\(chat,mode\)/);
+  assert.match(app, /MAX_API_REQUEST_BYTES=28\*1024/);
+  assert.match(app, /MAX_API_MESSAGES=40/);
+  assert.match(app, /MAX_API_MESSAGE_CHARS=12000/);
+  assert.match(html, /id="promptInput"[^>]*maxlength="12000"/);
+});
