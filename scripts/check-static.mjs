@@ -26,6 +26,9 @@ assert(js.includes("function saveDraft()")&&js.includes("function restoreDraft()
 assert(js.includes("window.addEventListener(\"pagehide\",saveDraft)")&&js.includes("document.visibilityState===\"hidden\""),"Draft lifecycle save hooks missing");
 assert(js.includes("function navigateRoute(route,push=true)")&&js.includes("if(nav.overlays.length){writeNavigationState({...nav,route,overlays:[]});syncNavigationUI();return}"),"Route changes must replace the transient overlay entry with the destination route");
 assert(js.includes("restoreRouteFromHistory();restoreDraft()"),"Initial route and draft restoration missing");
+assert(js.includes("function handleNativeAndroidBack(event,appPlugin)")&&js.includes('appPlugin.addListener("backButton"'),"Capacitor Android Back adapter missing");
+assert(js.includes('capacitor?.getPlatform?.()!=="android"')&&js.includes('window.confirm("Exit MOOL AI?")'),"Native Back must be Android-only and confirm at root");
+
 assert(js.includes("tool:selectedTool")&&js.includes("selectedTool=button.dataset.tool"),"Selected tool is not persisted with messages");
 assert(js.includes("message.text.toLocaleLowerCase().includes(query)"),"History search must search message content as well as titles");
 assert(js.includes("MAX_FILE_BYTES=100*1024*1024")&&js.includes("MAX_ATTACHMENTS=10"),"Attachment size/count limits missing");
@@ -37,5 +40,5 @@ assert(js.includes('navigator.share')&&js.includes('navigator.clipboard?.writeTe
 assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.value=prompts[name]'),"Feature navigation does not activate a usable composer task");
 assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
 assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
-assert(/20261203-navigation2/.test(html),"Frontend cache version was not refreshed");
+assert(/20261203-androidback1/.test(html),"Frontend cache version was not refreshed");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
