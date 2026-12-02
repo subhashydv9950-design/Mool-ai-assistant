@@ -42,3 +42,12 @@ test("static integrity checker completes successfully", () => {
   });
   assert.match(output, /Static checks passed/);
 });
+
+test("browser navigation keeps route and transient overlay state in history", () => {
+  assert.match(app, /function getNavigationState\(\)/);
+  assert.match(app, /window\.addEventListener\("popstate"/);
+  assert.match(app, /function navigateRoute\(route,push=true\)/);
+  assert.match(app, /function setOverlay\(name,open\)/);
+  assert.match(app, /function syncNavigationUI\(\)/);
+  assert.match(app, /settingsDialog.*cancel/s);
+});
