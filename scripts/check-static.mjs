@@ -42,7 +42,14 @@ assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.v
 assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
 assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
 assert(html.includes("20261202-audit1"),"Frontend cache version was not refreshed");
-const config=readFileSync("config.js","utf8");
+
+assert(/name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/.test(html),"Responsive viewport and safe-area support missing");
+assert(/@media\(max-width:1050px\)/.test(css)&&/@media\(max-width:720px\)/.test(css)&&/@media\(max-width:380px\)/.test(css),"Required tablet, phone, and narrow-phone breakpoints missing");
+assert(/@media\(max-height:700px\) and \(max-width:720px\)/.test(css),"Short-screen mobile layout fallback missing");
+assert(/@media\(prefers-reduced-motion:reduce\)/.test(css),"Reduced-motion accessibility support missing");
+assert(/\.sidebar\.open\{transform:translateX\(0\)\}/.test(css)&&/\.sidebar-backdrop\.show/.test(css),"Mobile off-canvas navigation or backdrop missing");
+assert(/\.composer-zone\{width:100%\}/.test(css)&&/\.composer-footer\{display:flex/.test(css),"Responsive composer layout primitives missing");
+\nconst config=readFileSync("config.js","utf8");
 assert(config.includes("window.MOOL_CONFIG")&&config.includes("apiBaseUrl"),"Public API configuration file missing");
 assert(js.includes("function getApiEndpoint()")&&js.includes("function requestAssistantReply(chat,mode)"),"Frontend API client adapter missing");
 assert(js.includes("function buildRequestMessages(chat,mode)")&&js.includes("MAX_API_REQUEST_BYTES=28*1024")&&js.includes("MAX_API_MESSAGES=40")&&js.includes("MAX_API_MESSAGE_CHARS=12000"),"Frontend API payload limits missing");
