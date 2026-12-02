@@ -36,6 +36,14 @@ npm install
 npm run check
 npm test
 npm run build
+npm run mobile:prepare
+
+# Generate the native Android project once
+npm run android:add
+
+# After web changes, sync and open Android Studio
+npm run android:sync
+npm run android:open
 
 A local static preview can be started with any static file server (for example, `npx serve .`). A development server script will be added when frontend build tooling is selected.
 ```
