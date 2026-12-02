@@ -424,3 +424,16 @@ button,input,textarea,select{font-family:var(--font)}
 .tools-menu .quick-tool small{overflow:hidden;color:#a59c8d;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:720px){.tools-menu{gap:6px;padding:10px 0 12px}.tools-menu .quick-tool{min-height:55px;gap:5px;padding:7px 5px;flex-direction:column;justify-content:center;text-align:center}.tools-menu .quick-icon{width:26px;height:26px;flex-basis:26px;font-size:15px}.tools-menu .quick-tool>span:nth-child(2){gap:1px}.tools-menu .quick-tool b{font-size:10px}.tools-menu .quick-tool small{display:none}}
 @media(max-width:360px){.tools-menu{gap:4px}.tools-menu .quick-tool{padding-inline:3px}.tools-menu .quick-tool b{font-size:9px}}
+
+
+/* ATTACH PLUS — files, media and URLs in one attachment picker */
+.attach-menu{position:absolute;z-index:30;left:18px;bottom:62px;display:grid;gap:4px;min-width:225px;padding:7px;border:1px solid #665638;border-radius:13px;background:#201d17;box-shadow:0 14px 38px #0009}
+.attach-menu[hidden]{display:none!important}
+.attach-menu button{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:#eee5d4;text-align:left;font-size:12px}
+.attach-menu button:hover{background:#ffffff0c}
+.attach-menu button span{width:23px;color:#e0c38a;font-size:17px;text-align:center}
+.composer{position:relative}
+.message-file[href]{text-decoration:none}
+.tools-menu[hidden]{display:none!important}
+.quick-tools{display:none!important}
+@media(max-width:720px){.attach-menu{left:8px;bottom:58px;min-width:210px}}
