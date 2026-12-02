@@ -1,22 +1,27 @@
 import { readFileSync } from "node:fs";
-
 const html = readFileSync("index.html", "utf8");
 const css = readFileSync("styles.css", "utf8");
 const js = readFileSync("app.js", "utf8");
-const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
-const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+function assert(condition, message) { if (!condition) throw new Error(message); }
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
 const idSet = new Set(ids);
-const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((match) => match[1]);
-const missingAnchors = anchors.filter((anchor) => !idSet.has(anchor));
-const requiredIds = ["sidebar", "newChatButton", "promptInput", "sendButton", "modelSelect", "historyList", "historySearch", "conversation"];
-const missingRequired = requiredIds.filter((id) => !idSet.has(id));
-const cssOpen = (css.match(/{/g) || []).length;
-const cssClose = (css.match(/}/g) || []).length;
-
-if (duplicates.length) throw new Error(`Duplicate HTML IDs: ${duplicates.join(", ")}`);
-if (missingAnchors.length) throw new Error(`Broken in-page links: ${missingAnchors.join(", ")}`);
-if (missingRequired.length) throw new Error(`Missing required interface elements: ${missingRequired.join(", ")}`);
-if (cssOpen !== cssClose) throw new Error(`CSS brace mismatch: ${cssOpen} opening vs ${cssClose} closing braces`);
-if (!js.includes('localStorage')) throw new Error("Expected local chat history persistence was not found.");
-
-console.log(`Static interface checks passed: ${ids.length} unique IDs, ${anchors.length} valid in-page links, CSS braces balanced.`);
+const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((m) => m[1]);
+const missingAnchors = anchors.filter((id) => !idSet.has(id));
+const required = ["sidebar","newChatButton","promptInput","sendButton","modelSelect","historyList","historySearch","historyCount","conversation","welcome","suggestions","menuToggle","closeSidebar","sidebarScrim","responseMessage"];
+const missingRequired = required.filter((id) => !idSet.has(id));
+const jsIds = [...js.matchAll(/\$\(["']#([^"']+)["']\)/g)].map((m) => m[1]);
+const missingJsIds = [...new Set(jsIds)].filter((id) => !idSet.has(id));
+const opens = (css.match(/{/g) || []).length;
+const closes = (css.match(/}/g) || []).length;
+assert(!duplicates.length, "Duplicate IDs: " + duplicates.join(", "));
+assert(!missingAnchors.length, "Broken anchors: " + missingAnchors.join(", "));
+assert(!missingRequired.length, "Missing required IDs: " + missingRequired.join(", "));
+assert(!missingJsIds.length, "JS selectors without HTML IDs: " + missingJsIds.join(", "));
+assert(opens === closes, "CSS brace mismatch");
+assert(html.includes('href="./styles.css"'), "Missing stylesheet link");
+assert(html.includes('src="./app.js"'), "Missing application script");
+assert(js.includes("localStorage"), "Missing local chat storage");
+assert(!js.includes("MOOL AI's secure model service is not connected yet. Your message is saved"), "Fake assistant placeholder must not be rendered");
+assert(js.includes("event.shiftKey"), "Shift+Enter multiline behavior missing");
+console.log("Static checks passed: " + ids.length + " unique IDs, " + anchors.length + " valid anchors, " + new Set(jsIds).size + " JS selectors resolved, CSS braces balanced.");
