@@ -1,44 +1,38 @@
 # MOOL AI model catalogue
 
-## Product decision
+## Product modes
 
-MOOL AI exposes stable task-oriented modes in the interface. These are product modes, not claims that a particular third-party model is already connected.
+MOOL modes are stable product-level routing choices. The browser sends a mode key only; the server maps it to a provider model ID. Provider model IDs and credentials must never be supplied by the browser.
 
-| UI mode | Intended workload | Routing policy |
-|---|---|---|
-| MOOL Auto | General default | Select an available model using task type, user plan, latency, cost and capability |
-| MOOL Quick | Short everyday requests | Lowest-latency eligible model that meets quality requirements |
-| MOOL Balanced | General writing, learning and analysis | Balanced capability, latency and cost |
-| MOOL Deep Reasoning | Multi-step analysis and complex planning | Strongest reasoning-capable model enabled for the account |
-| MOOL Code | Programming, debugging and code review | Code-capable model with adequate context window |
-| MOOL Vision | Image and visual understanding | Vision-capable model; reject unsupported file types safely |
+| Mode | Intended workload | Server setting | Current API support |
+|---|---|---|---|
+| MOOL Auto | General default | `AI_PROVIDER_MODEL` | Text |
+| MOOL Quick | Short everyday requests | `MOOL_MODEL_QUICK` | Text |
+| MOOL Balanced | Writing, learning and analysis | `MOOL_MODEL_BALANCED` | Text |
+| MOOL Deep Reasoning | Multi-step analysis | `MOOL_MODEL_DEEP` | Text |
+| MOOL Code | Programming and code review | `MOOL_MODEL_CODE` | Text |
+| MOOL Vision | Image and visual understanding | Reserved | Not implemented |
 
-## Provider families to support
+## Provider contract
 
-The initial provider adapters should be provider-neutral and may support:
+The first gateway slice uses an OpenAI-compatible `/chat/completions` endpoint. It can be configured with a compatible provider base URL, a server-only API key, and a model ID per enabled mode. This is an adapter contract, not proof that every provider's API is compatible without additional adapter work.
 
-- OpenAI GPT family
-- Anthropic Claude family
-- Google Gemini family
+## Routing and safety rules
 
-Additional providers can be added behind the same adapter contract after security, terms, reliability and quality review.
+1. The client may request only a known MOOL mode; it cannot select a raw provider model ID.
+2. The server exposes only modes whose required provider settings are configured.
+3. Non-Auto modes do not silently fall back to Auto or another model. An unconfigured mode returns an explicit error.
+4. The upstream model ID is selected exclusively from server environment configuration.
+5. Vision mode is rejected until validated image payloads, size limits, MIME/signature checks, and a vision-capable provider adapter are implemented.
+6. Exact provider model IDs, current availability, modality support, pricing, context limits, region and provider terms must be verified before production enablement.
+7. Authentication, plan entitlements, durable quotas, credit accounting, streaming, retries and fallback routing are not yet implemented.
 
-## Version and availability policy
+## Current status
 
-1. The browser displays MOOL modes; it never contains provider API keys or private provider model IDs.
-2. Exact provider model IDs are configured on the server, not hard-coded in HTML or browser JavaScript.
-3. Before enabling a model, verify its exact API identifier, current availability, supported input/output modalities, context limits, pricing, regional availability and provider terms against that provider's official API documentation.
-4. Do not advertise an unverified or app-only model name as an available API model.
-5. Store provider model IDs and routing weights in server-side configuration so models can be upgraded without redesigning the UI.
-6. Keep a tested fallback for transient provider errors. Do not silently claim a requested model ran if fallback routing was used; disclose the actual route where appropriate.
-7. User-selected modes must respect plan entitlements, rate limits and available credits. Failed generations must not consume credits.
-
-## Current implementation status
-
-- [x] Stable MOOL mode names and user-facing descriptions defined.
-- [x] Mode selector added to the chat composer.
-- [ ] Provider credentials and server-side adapters connected.
-- [ ] Exact provider API model IDs verified and configured.
-- [ ] Routing, fallback, usage metering and model-level tests implemented.
-
-The interface currently selects a MOOL mode only. It does not yet call a model or generate AI responses.
+- [x] Stable MOOL mode names and server-side mode registry.
+- [x] Configured-mode discovery endpoint.
+- [x] Server-side model selection for Auto, Quick, Balanced, Deep and Code.
+- [x] Explicit errors for unavailable modes; no silent model substitution.
+- [ ] Provider credentials and deployment configured.
+- [ ] Exact production model IDs verified against official provider documentation.
+- [ ] Vision input adapter, auth, metering, fallback and streaming.
