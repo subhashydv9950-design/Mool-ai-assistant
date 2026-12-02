@@ -83,6 +83,7 @@ function showToast(message) {
 function renderMessage(text) {
   const message = document.createElement("div");
   message.className = "message user";
+  message.style.setProperty("--message-order", String(conversation.children.length));
   message.textContent = text;
   conversation.append(message);
 }
@@ -91,8 +92,9 @@ function renderChat(chat) {
   conversation.replaceChildren();
 
   const hasMessages = Boolean(chat && chat.messages.length);
-  welcome.hidden = hasMessages;
+   welcome.hidden = hasMessages;
   suggestions.hidden = hasMessages;
+  document.body.classList.toggle("chat-active", hasMessages);
   $("#activeChatTitle").textContent = hasMessages ? chat.title : "New chat";
 
   if (!hasMessages) {
@@ -102,6 +104,7 @@ function renderChat(chat) {
   }
 
   chat.messages.forEach((message) => renderMessage(message.text));
+  requestAnimationFrame(() => { conversation.scrollTop = conversation.scrollHeight; });
   const lastMessage = chat.messages[chat.messages.length - 1];
   if (lastMessage?.mode) $("#modelSelect").value = lastMessage.mode;
   responseMessage.textContent =
@@ -267,7 +270,10 @@ $("#historySearch").addEventListener("input", renderHistory);
 document.querySelectorAll(".sidebar .nav-link").forEach((link) => {
   link.addEventListener("click", (event) => {
     const target = link.getAttribute("href");
-    if (link.dataset.comingSoon === "settings" || target === "#projects") {
+    if (link.dataset.feature) {
+      event.preventDefault();
+      showComingSoon(link.dataset.feature);
+    } else if (link.dataset.comingSoon === "settings" || target === "#projects") {
       event.preventDefault();
       showComingSoon(link.dataset.comingSoon === "settings" ? "Settings" : "Projects");
     }
