@@ -90,3 +90,7 @@ To run it: open the repository's Actions tab, select **MOOL AI Android debug bui
 - The static-quality workflow now supports manual `workflow_dispatch`, but no Actions run or combined status is available for the current audited source head yet.
 - Do not treat the new tests or mobile asset gate as passed until CI reports success.
 - No claim is made that the latest Pages deployment, live website runtime, Android Gradle build, APK artifact, or physical-device behavior has passed.
+
+## Part-by-part execution tracking
+
+The detailed execution ledger is maintained in [WORK-PARTS-TRACKER.md](./WORK-PARTS-TRACKER.md). It records the active part, completed work, pending work, commits, verification results, and blockers. Current active work is **Part 01B — CI verification of the audited source**. Do not begin major feature expansion until the required foundation checks are run and reviewed.
