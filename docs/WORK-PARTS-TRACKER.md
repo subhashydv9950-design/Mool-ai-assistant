@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-02
 Branch: `main`
-Last inspected main head: `2d071125eb0249234b83040e6260a2dfa775602d` (tracker commit)
+Last inspected main head: updated by this Part 01C workflow commit
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -18,7 +18,7 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 
 ## Progress snapshot
 
-- **Current active part:** Part 01B — CI verification of the audited source.
+- **Current active part:** Part 01B — CI verification of the audited source; Part 01C Docker smoke test is now included in the CI workflow.
 - **Completed:** Part 01A — source-level audit fixes and verification-boundary documentation (source reviewed and fixes committed; this is not the same as passing runtime tests).
 - **Pending:** Part 01B through Part 20, as itemized below.
 - **Latest known main commit before this tracker:** `988be36d4ea7fdf3876058bdd62c9fb40d5f834c`.
@@ -49,16 +49,16 @@ Status: **In progress**
 - [ ] Inspect every job and test output; fix failures before proceeding.
 - [ ] Record run URL, head SHA, and final conclusion here.
 
-Blocker: the available GitHub connection can read Actions runs but does not expose a workflow-dispatch write action in this session. The workflow already supports manual dispatch. A repository maintainer must start the run in GitHub Actions.
+The push that updates this workflow should trigger the quality workflow automatically. The available connection can read Actions runs but does not expose a workflow-dispatch write action.
 
 ### Part 01C — Container verification
-Status: **Pending**
+Status: **CI-automated; awaiting run result**
 
-- [ ] Build the Docker image locally or in a controlled CI job.
-- [ ] Run the container with no provider credentials and verify `/health` responds.
-- [ ] Verify missing provider configuration returns the documented explicit error, not a fake answer.
-- [ ] Inspect logs and shutdown behavior; do not expose secrets.
-- [ ] Record exact commands and results.
+- [x] Added a CI step to build the Docker image.
+- [x] Added a container smoke test for `/health` readiness.
+- [x] Added an assertion that an unconfigured provider returns HTTP 503 `mode_not_configured`, not a fake answer.
+- [ ] Wait for the push-triggered CI run and inspect its result; runtime verification remains unconfirmed until the job passes.
+- [ ] Inspect shutdown behavior and logs in a successful run; do not expose secrets.
 
 ### Part 01D — Pages deployment verification
 Status: **Pending**
@@ -175,7 +175,7 @@ Status: **Pending**
 | Date | Part | Work/result | Commit / evidence |
 |---|---|---|---|
 | 2026-12-02 | 01A | Source-level audit fixes and verification boundary documented | `988be36d4ea7fdf3876058bdd62c9fb40d5f834c` |
-| 2026-12-02 | 01B | Rechecked latest main head, CI runs, Android workflow, mobile asset scripts and roadmap; corrected documentation inconsistencies. Workflow dispatch is not exposed in this session; Pages fetch attempt inconclusive. | `2d071125eb0249234b83040e6260a2dfa775602d`; no Actions run for prior audited head |
+| 2026-12-02 | 01C | Added Docker build and API container smoke-test gate to static quality workflow; awaiting push-triggered CI evidence. | Workflow commit: see `.github/workflows/static-quality.yml`; runtime result pending |
 
 ## Update template for every session
 
