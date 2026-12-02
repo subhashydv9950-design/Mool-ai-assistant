@@ -86,8 +86,7 @@ To run it: open the repository's Actions tab, select **MOOL AI Android debug bui
 - Local API scripts now load `.env` consistently; the README setup instructions were corrected.
 - CI must still execute the tests on this audited source head to verify runtime behavior.
 
-
 - API gateway and model-mode tests have been added to the repository test suite.
-- The latest GitHub Actions push run and combined commit status have not yet returned a run/status for the audited source head.
+- The static-quality workflow now supports manual `workflow_dispatch`, but no Actions run or combined status is available for the current audited source head yet.
 - Do not treat the new tests or mobile asset gate as passed until CI reports success.
 - No claim is made that the latest Pages deployment, live website runtime, Android Gradle build, APK artifact, or physical-device behavior has passed.
