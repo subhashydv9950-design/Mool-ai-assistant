@@ -2,7 +2,7 @@
 
 Last audited: 2026-12-02
 Branch: main
-Latest source changes: API request hardening and bounded in-memory rate limiting; repository-wide audit is in progress.
+Latest source changes: repository-wide audit fixes for API rate limiting, provider responses, local environment loading, and bounded frontend chat requests.
 
 ## Implemented in the repository
 
@@ -48,7 +48,7 @@ Latest source changes: API request hardening and bounded in-memory rate limiting
 ## Frontend API connection
 
 - `config.js` is a public, credential-free browser configuration file. Set `window.MOOL_CONFIG.apiBaseUrl` to the deployed API base URL (HTTPS required for remote hosts); leave it empty to keep local-only behavior.
-- The browser sends the selected MOOL mode and text conversation history to `POST /v1/chat/completions`; provider model IDs and API keys remain server-side.
+- The browser sends the selected MOOL mode and a bounded recent text history (up to 40 messages and 28 KiB) to `POST /v1/chat/completions`; individual composer messages are limited to 12,000 characters. Provider model IDs and API keys remain server-side.
 - Configure the API server `ALLOWED_ORIGINS` to include the exact published Pages origin and any local development origin. Do not use a wildcard for a production API.
 - File uploads and link-content retrieval are deliberately blocked in the composer until secure server-side upload and retrieval are implemented.
 - The adapter is non-streaming and depends on a deployed, reachable API. No production endpoint or live provider response has been verified.
@@ -57,7 +57,7 @@ Latest source changes: API request hardening and bounded in-memory rate limiting
 
 - Entry point: `server/api.mjs`.
 - Routes: `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions`.
-- Start locally with `npm run api:start`; development watch mode: `npm run api:dev`.
+- Start locally with `npm run api:start`; development watch mode: `npm run api:dev`. Both scripts load an optional local `.env` file with Node's `--env-file-if-exists` option.
 - Configure `AI_PROVIDER_BASE_URL`, `AI_PROVIDER_API_KEY`, and `AI_PROVIDER_MODEL` for Auto on the server.
 - Optional text-mode model mappings: `MOOL_MODEL_QUICK`, `MOOL_MODEL_BALANCED`, `MOOL_MODEL_DEEP`, and `MOOL_MODEL_CODE`. Each mode can override shared provider settings with its own `MOOL_*_PROVIDER_BASE_URL` and `MOOL_*_PROVIDER_API_KEY` variables.
 - Non-Auto modes do not silently fall back to Auto. Vision requests are explicitly rejected until image payload support is implemented.
@@ -81,7 +81,10 @@ To run it: open the repository's Actions tab, select **MOOL AI Android debug bui
 ## Latest verification boundary
 
 - A repository-wide source audit found and corrected a recursive rate-limiter initialization defect before treating the API as usable. The corrected implementation now owns its bucket map and is wired into the API server.
-- Provider responses are now restricted to JSON, capped at 1 MiB, and fetched without following redirects; tests cover these boundaries. CI must still execute the tests to verify runtime behavior.
+- Provider responses are restricted to exact JSON media types, capped at 1 MiB, and fetched without following redirects; regression tests cover these boundaries.
+- Frontend requests now include at most the latest 40 messages and 28 KiB of serialized content; the composer limits each message to 12,000 characters. The asset cache version was refreshed after the frontend change.
+- Local API scripts now load `.env` consistently; the README setup instructions were corrected.
+- CI must still execute the tests on this audited source head to verify runtime behavior.
 
 
 - API gateway and model-mode tests have been added to the repository test suite.
