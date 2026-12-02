@@ -202,3 +202,62 @@ test("API applies the per-client rate limit after the configured request allowan
     assert.equal((await limited.json()).error.code, "rate_limited");
   });
 });
+
+
+test("provider redirects are disabled and valid JSON responses are accepted", async () => {
+  let requestOptions;
+  await withServer({
+    env: baseEnv,
+    fetchImpl: async (_url, options) => {
+      requestOptions = options;
+      return new Response(JSON.stringify({ choices: [{ message: { content: "Safe response" } }] }), {
+        status: 200,
+        headers: { "content-type": "application/json; charset=utf-8" }
+      });
+    }
+  }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
+    });
+    assert.equal(response.status, 200);
+    assert.equal(requestOptions.redirect, "error");
+  });
+});
+
+test("oversized provider responses are rejected before JSON parsing", async () => {
+  await withServer({
+    env: baseEnv,
+    fetchImpl: async () => new Response("x".repeat(1024 * 1024 + 1), {
+      status: 200,
+      headers: { "content-type": "application/json" }
+    })
+  }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
+    });
+    assert.equal(response.status, 502);
+    assert.equal((await response.json()).error.code, "provider_response_too_large");
+  });
+});
+
+test("provider JSONP-like content types are rejected", async () => {
+  await withServer({
+    env: baseEnv,
+    fetchImpl: async () => new Response("{}", {
+      status: 200,
+      headers: { "content-type": "application/jsonp" }
+    })
+  }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
+    });
+    assert.equal(response.status, 502);
+    assert.equal((await response.json()).error.code, "invalid_provider_response");
+  });
+});
