@@ -80,8 +80,8 @@ function readBody(req) {
 }
 
 async function readProviderJson(response) {
-  const contentType = String(response.headers.get("content-type") || "").toLowerCase();
-  if (!contentType.includes("application/json")) {
+  const contentType = String(response.headers.get("content-type") || "").split(";", 1)[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
     throw Object.assign(new Error("Provider returned a non-JSON response"), { code: "invalid_provider_response" });
   }
   const reader = response.body?.getReader();
