@@ -2,7 +2,7 @@
 
 Last audited: 2026-12-02
 Branch: main
-Latest audited commit: `3ae0e98cfe266f770d086f4de277ace3e87fd17f`
+Latest source changes: mobile asset verification gate added; CI result pending for the current main head.
 
 ## Implemented in the repository
 
@@ -16,6 +16,7 @@ Latest audited commit: `3ae0e98cfe266f770d086f4de277ace3e87fd17f`
 - Unsent text, selected links, tool, and mode drafts persist in the current browser tab session and restore after reload.
 - Master feature catalogue, 20-part roadmap, Android navigation contract, and engineering status record.
 - Node.js static checks and repository contract tests.
+- Static CI prepares Capacitor web assets and verifies copied files plus the bundled native Back bridge on every main push and pull request.
 - GitHub Actions workflows for static quality and a manually triggered Android debug build.
 - Capacitor 8 dependencies, configuration, Android preparation script, and npm commands.
 - Android-only Capacitor App plugin bridge source; the preparation script bundles it into the generated `www/` assets for the Android WebView.
@@ -51,8 +52,8 @@ To run it: open the repository's Actions tab, select **MOOL AI Android debug bui
 
 ## Latest verification boundary
 
-- Latest main commit inspected: `3ae0e98cfe266f770d086f4de277ace3e87fd17f`.
+- The mobile asset verification change is committed on `main`; query GitHub Actions for the latest head before treating the new gate as passed.
 - GitHub Actions runs queried for this commit with event `push`: none returned.
 - Combined commit status queried for this commit: no status checks returned.
-- Repository contract test source and Android workflow configuration were inspected, but this audit did not execute them.
+- The mobile asset checker and CI configuration were added, but their first GitHub Actions execution is still pending.
 - No claim is made that the latest Pages deployment, live website runtime, Android Gradle build, APK artifact, or physical-device behavior has passed.
