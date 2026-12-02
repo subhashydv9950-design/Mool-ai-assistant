@@ -1,27 +1,10 @@
 import http from "node:http";
+import { getProviderEndpoint, listConfiguredModes, resolveMode } from "./model-engine.mjs";
 
 const MAX_BODY_BYTES = 32 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 20;
-const TEXT_MODES = ["auto", "quick", "balanced", "deep", "code"];
-const MODE_ENV = {
-  auto: "AI_PROVIDER_MODEL",
-  quick: "MOOL_MODEL_QUICK",
-  balanced: "MOOL_MODEL_BALANCED",
-  deep: "MOOL_MODEL_DEEP",
-  code: "MOOL_MODEL_CODE"
-};
-
-function getConfiguredModes(env) {
-  return TEXT_MODES
-    .filter((mode) => Boolean(env.AI_PROVIDER_BASE_URL && env.AI_PROVIDER_API_KEY && env[MODE_ENV[mode]]))
-    .map((mode) => ({ id: `mool-${mode}`, object: "model", owned_by: "mool-ai" }));
-}
-
-function resolveModeModel(mode, env) {
-  const key = MODE_ENV[mode];
-  return key && env[key] ? env[key] : null;
-}
+const MAX_RATE_BUCKETS = 5_000;
 
 function json(res, status, payload, extraHeaders = {}) {
   res.writeHead(status, {
@@ -37,23 +20,28 @@ function readBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
+    let settled = false;
     req.on("data", (chunk) => {
       size += chunk.length;
-      if (size > MAX_BODY_BYTES) {
+      if (size > MAX_BODY_BYTES && !settled) {
+        settled = true;
         reject(Object.assign(new Error("Request body too large"), { status: 413 }));
-        req.destroy();
+        req.resume();
         return;
       }
-      chunks.push(chunk);
+      if (!settled) chunks.push(chunk);
     });
     req.on("end", () => {
+      if (settled) return;
       try {
         resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
       } catch {
         reject(Object.assign(new Error("Request body must be valid JSON"), { status: 400 }));
       }
     });
-    req.on("error", reject);
+    req.on("error", (error) => {
+      if (!settled) reject(error);
+    });
   });
 }
 
@@ -62,20 +50,12 @@ function validMessages(messages) {
     && messages.length > 0
     && messages.length <= 40
     && messages.every((item) =>
-      item && typeof item === "object"
+      item && typeof item === "object" && !Array.isArray(item)
       && ["system", "user", "assistant"].includes(item.role)
       && typeof item.content === "string"
-      && item.content.length > 0
+      && item.content.trim().length > 0
       && item.content.length <= 12_000
     );
-}
-
-function providerEndpoint(baseUrl) {
-  const base = new URL(baseUrl);
-  if (base.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(base.hostname)) {
-    throw new Error("Provider URL must use HTTPS");
-  }
-  return new URL("chat/completions", base.href.endsWith("/") ? base : base.href + "/").href;
 }
 
 export function createApiServer({
@@ -111,13 +91,13 @@ export function createApiServer({
       json(res, 200, {
         status: "ok",
         service: "mool-ai-api",
-        aiProviderConfigured: Boolean(env.AI_PROVIDER_BASE_URL && env.AI_PROVIDER_API_KEY && env.AI_PROVIDER_MODEL),\n        configuredModes: getConfiguredModes(env).map((model) => model.id)
+        configuredModes: listConfiguredModes(env).map((item) => item.id)
       }, cors);
       return;
     }
 
     if (req.method === "GET" && url.pathname === "/v1/models") {
-      json(res, 200, { data: getConfiguredModes(env) }, cors);
+      json(res, 200, { object: "list", data: listConfiguredModes(env) }, cors);
       return;
     }
 
@@ -126,16 +106,23 @@ export function createApiServer({
       return;
     }
 
-    const key = req.socket.remoteAddress || "unknown";
     const now = clock();
-    const bucket = buckets.get(key);
+    const key = req.socket.remoteAddress || "unknown";
+    let bucket = buckets.get(key);
     if (!bucket || now - bucket.startedAt >= WINDOW_MS) {
-      buckets.set(key, { startedAt: now, count: 1 });
-    } else if (bucket.count >= MAX_REQUESTS_PER_WINDOW) {
+      bucket = { startedAt: now, count: 0 };
+      buckets.set(key, bucket);
+    }
+    bucket.count += 1;
+    if (bucket.count > MAX_REQUESTS_PER_WINDOW) {
       json(res, 429, { error: { code: "rate_limited", message: "Too many requests; try again shortly" } }, cors);
       return;
-    } else {
-      bucket.count += 1;
+    }
+    if (buckets.size > MAX_RATE_BUCKETS) {
+      for (const [address, item] of buckets) {
+        if (now - item.startedAt >= WINDOW_MS) buckets.delete(address);
+        if (buckets.size <= MAX_RATE_BUCKETS) break;
+      }
     }
 
     let body;
@@ -153,25 +140,28 @@ export function createApiServer({
       return;
     }
 
-    const mode = typeof body.mode === "string" ? body.mode : "auto";
+    const mode = body.mode === undefined ? "auto" : body.mode;
     if (mode === "vision") {
-      json(res, 501, { error: { code: "vision_not_implemented", message: "Vision requests require image-input support, which is not available yet" } }, cors);
+      json(res, 501, { error: { code: "vision_not_implemented", message: "Vision mode requires image input support and is not available yet" } }, cors);
       return;
     }
-    if (!TEXT_MODES.includes(mode)) {
-      json(res, 400, { error: { code: "unsupported_mode", message: "Choose a supported MOOL text mode" } }, cors);
-      return;
-    }
-
-    const providerModel = resolveModeModel(mode, env);
-    if (!env.AI_PROVIDER_BASE_URL || !env.AI_PROVIDER_API_KEY || !providerModel) {
-      json(res, 503, { error: { code: "mode_not_configured", message: `The ${mode} mode is not configured on the server yet` } }, cors);
+    const selection = resolveMode(mode, env);
+    if (!selection.ok) {
+      const status = selection.code === "unsupported_mode" ? 400 : 503;
+      json(res, status, {
+        error: {
+          code: selection.code,
+          message: selection.code === "unsupported_mode"
+            ? "Choose a supported MOOL text mode"
+            : `The ${mode} mode is not configured on the server yet`
+        }
+      }, cors);
       return;
     }
 
     let endpoint;
     try {
-      endpoint = providerEndpoint(env.AI_PROVIDER_BASE_URL);
+      endpoint = getProviderEndpoint(selection.config.baseUrl);
     } catch {
       json(res, 500, { error: { code: "provider_configuration_error", message: "AI provider configuration is invalid" } }, cors);
       return;
@@ -184,10 +174,10 @@ export function createApiServer({
         method: "POST",
         headers: {
           "content-type": "application/json",
-          authorization: `Bearer ${env.AI_PROVIDER_API_KEY}`
+          authorization: `Bearer ${selection.config.apiKey}`
         },
         body: JSON.stringify({
-          model: providerModel,
+          model: selection.config.model,
           messages: body.messages,
           stream: false
         }),
@@ -206,7 +196,7 @@ export function createApiServer({
       json(res, 200, {
         id: typeof result.id === "string" ? result.id : "mool-response",
         object: "chat.completion",
-        model: `mool-${mode}`,
+        model: selection.config.id,
         choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }]
       }, cors);
     } catch (error) {
