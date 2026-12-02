@@ -40,5 +40,5 @@ assert(js.includes('navigator.share')&&js.includes('navigator.clipboard?.writeTe
 assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.value=prompts[name]'),"Feature navigation does not activate a usable composer task");
 assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
 assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
-assert(/20261203-androidback1/.test(html),"Frontend cache version was not refreshed");
+assert(/20261203-capnative2/.test(html),"Frontend cache version was not refreshed");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
