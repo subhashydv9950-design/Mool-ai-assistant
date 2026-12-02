@@ -1,66 +1,58 @@
 # MOOL AI — Current Engineering Status
+
 Last audited: 2026-12-02
 Branch: main
+Latest audited commit: `be44ce199266c36088208f19c64123f9e0e21e57`
 
-## Implemented or partially implemented
-- Static web shell: index.html, styles.css, app.js, favicon.svg.
+## Implemented in the repository
+
+- Static web shell: `index.html`, `styles.css`, `app.js`, and `favicon.svg`.
 - Dark premium visual foundation and responsive layout baseline.
-- Local chat interaction and browser localStorage history.
-- New chat, history search and chat selection.
+- Browser-local chat interaction, history, search, and chat selection.
 - Feature navigation selects a relevant prompt/tool; it does not execute the corresponding AI capability.
-- Settings dialog, clear-local-history flow and share/copy fallback.
-- Attachment picker and URL selection UI; no secure upload or file processing backend.
-- Browser history navigation for Home/chat routes, Back/Forward restoration and history-aware transient overlays.
-- Unsent text, selected links, tool and mode drafts persist in the current browser tab session and restore after reload.
-- Master feature catalogue, 20-part roadmap, Android navigation contract and current-status record.
-- package.json with zero-dependency check, test and build scripts.
-- .gitignore and .env.example templates.
-- Node.js repository contract tests.
-- GitHub Actions quality workflow runs static checks, contract tests and static build verification.
+- Settings dialog, clear-local-history flow, and share/copy fallback.
+- Attachment picker and URL selection UI; no secure upload or file-processing backend.
+- Browser history navigation for Home/chat routes, Back/Forward restoration, and history-aware transient overlays.
+- Unsent text, selected links, tool, and mode drafts persist in the current browser tab session and restore after reload.
+- Master feature catalogue, 20-part roadmap, Android navigation contract, and engineering status record.
+- Node.js static checks and repository contract tests.
+- GitHub Actions workflows for static quality and a manually triggered Android debug build.
+- Capacitor 8 dependencies, configuration, Android preparation script, and npm commands.
+- Android-only Capacitor App plugin bridge source; the preparation script bundles it into the generated `www/` assets for the Android WebView.
+- Android Back plugin automatic handler is disabled so the app's custom Back handler can own the event.
 
 ## Not implemented or not verified
-- Real AI backend and provider gateway.
-- User authentication, cloud chat sync and database.
+
+- Real AI backend, provider gateway, and live model responses.
+- User authentication, cloud chat sync, and database.
 - Secure file storage and document processing.
-- Live web research, image generation, video generation, voice services and other provider-backed tools.
-- Capacitor 8 package/configuration groundwork is being added; the generated Android shell and native runtime integration are not yet created or device-tested.
-- Android native package, signing and release.
-- Subscription, UPI payment verification and credit ledger.
-- Admin, marketplace, agents and production observability.
-- Full browser E2E, accessibility audit and physical Android device testing.
-- Live-site HTTP/runtime verification and deployed asset-to-commit identity remain unverified.
+- Live web research, image generation, video generation, voice services, and other provider-backed tools.
+- Generated native `android/` project, successful Gradle APK build, signing, and release.
+- Physical Android device validation of Back, Home, Recents, gesture navigation, and three-button navigation.
+- Subscription, payment verification, and credit ledger.
+- Admin, marketplace, agents, and production observability.
+- Full browser end-to-end testing and accessibility audit.
+- Live-site HTTP/runtime verification and deployed asset-to-commit identity.
 
-## Navigation limitations
-- A provisional guarded Back adapter exists in the client. Its plugin bridge must be wired through the Capacitor runtime module and verified in the generated Android shell before it is considered functional.
+## Navigation contract
+
+- Back priority: close the topmost transient overlay first; otherwise navigate one route back; at the root, show a safe exit confirmation before invoking native exit.
 - Android Home and Recent Apps remain OS-controlled and must not be intercepted.
-- Browser security does not allow restoring file picker selections after reload; selected local files must be reselected.
-- Draft text, selected links, tool and mode are stored in sessionStorage for the current tab session only; they are not cloud-synced.
+- Browser Back/Forward is synchronized with app route and transient overlay state.
+- Draft text, selected links, tool, and mode use per-tab `sessionStorage`; they are not cloud-synced.
+- Browser security prevents restoring file-picker selections after reload; users must reselect local files.
+- Native Back integration is implemented as source/configuration groundwork but still requires a generated Android build and physical-device verification.
 
-## Verification boundary
-The last fully verified source commit before the current native Back adapter update was `2f45f0fda8698adaf9a43061e96668da9ad3f8b8`.
-- Quality workflow: success — [run 46931794760](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46931794760).
-- Pages deployment: success — [run 46931791955](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46931791955).
-- Live website rendering: unverified; deployment success is not treated as proof of runtime rendering.
+## Android build workflow
 
-## Part 03 follow-up implementation
-- Route changes from an open transient overlay now replace that overlay history entry with the destination route, so Back returns to the previous route rather than reopening the overlay.
-- Initial load restores the route and synchronizes visible overlay state.
-- If a saved chat route refers to a chat that no longer exists, navigation safely falls back to Home.
-- Unsent text, selected links, selected tool and mode are saved in per-tab session storage and restored after reload or page lifecycle changes.
-- Browser E2E and physical Android validation remain pending.
+The manual workflow is `.github/workflows/android-debug.yml`. It installs dependencies, runs repository tests and static checks, prepares web assets, generates the Android project with Capacitor, syncs plugins, builds a debug APK, and uploads the APK as a seven-day artifact.
 
-\n## Native Android Back adapter (integration preparation)\n- Added an Android-runtime-only adapter for the Capacitor App plugin `backButton` event.\n- Back priority: close the topmost overlay; otherwise navigate one route back; at the root, ask for confirmation before calling the native exit method.\n- The adapter does not register in ordinary browsers and does not intercept Android Home or Recent Apps.\n- This is not yet a runnable Android app: Capacitor packages, `capacitor.config.*`, generated `android/` project and physical-device validation remain pending.\n
-## Capacitor Android setup groundwork
-- Added Capacitor 8 core, Android and App plugin dependencies plus the Capacitor CLI.
-- Added `capacitor.config.json` with app ID `com.moolai.assistant`, app name `MOOL AI` and generated `www/` web directory.
-- Added a deterministic preparation script and npm commands for Android platform add, sync and open.
-- Generated `android/` and `www/` directories are ignored; Android source is generated locally by the Capacitor CLI.
-- The official Capacitor App plugin bridge is loaded through a dedicated module and bundled with esbuild for the Android WebView; the ordinary GitHub Pages source uses a guarded dynamic import so it does not request native packages in a standard browser. Android project generation, Gradle build and physical-device Back/Home/Recents tests remain pending.
+To run it: open the repository's Actions tab, select **MOOL AI Android debug build**, choose **Run workflow**, and wait for the job and artifact to finish. A configured workflow is not proof that an APK has been built; no successful run or APK artifact is verified for the latest audited commit yet.
 
-## Native Capacitor plugin bridge
-- Replaced the legacy global `Capacitor.Plugins.App` lookup with the official `@capacitor/core` and `@capacitor/app` module imports in `native-back.js`.
-- The module registers only on Android and delegates Back events to the existing navigation handler; normal browser execution does not load the plugin imports.
-- The native module is included in the generated `www/` bundle.
-- A manual GitHub Actions Android debug-build workflow is available; it must pass before an APK is considered built.
+## Latest verification boundary
 
-- Android Back plugin configuration disables the plugin's automatic default handler so MOOL's navigation contract can own Back behavior.
+- Latest main commit inspected: `be44ce199266c36088208f19c64123f9e0e21e57`.
+- GitHub Actions runs queried for this commit with event `push`: none returned.
+- Combined commit status queried for this commit: no status checks returned.
+- Repository contract test source and Android workflow configuration were inspected, but this audit did not execute them.
+- No claim is made that the latest Pages deployment, live website runtime, Android Gradle build, APK artifact, or physical-device behavior has passed.
