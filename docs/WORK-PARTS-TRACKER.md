@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `1a3a00f5f2b127f709b3588031273dfefa315bac` (static-check correction)
+Last inspected main head: `b07d97617815d1d8592b693ba2fea06d76a85503` (latest verified before this tracker update)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -44,14 +44,14 @@ Acceptance boundary: source changes are committed; automated execution is still 
 ### Part 01B — Run CI on the current source head
 Status: **In progress**
 
-- [ ] Trigger `MOOL AI Static Quality` using the Actions tab → workflow → Run workflow (or wait for a push-triggered run).
+- [ ] Trigger `MOOL AI quality gates` using the Actions tab → workflow → Run workflow (or wait for a push-triggered run).
 - [ ] Confirm the workflow ran against the current `main` head.
 - [ ] Inspect every job and test output; fix failures before proceeding.
 - [ ] Record run URL, head SHA, and final conclusion here.
 
-Latest evidence: [run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980) on `548288174a1877483b409e05ee6bdb5f73575c5e` failed in `npm run check`. Retrieved job logs and identified the exact stale assertion: the checker expected `appPlugin.addListener` in `app.js`, although the plugin listener lives in `native-back.js`; it also checked platform gating in the wrong file. Updated `scripts/check-static.mjs` to verify the app-side handler and the native bridge separately. Correction commit: `1a3a00f5f2b127f709b3588031273dfefa315bac`. A manually dispatched run must confirm the fix; the connector does not expose the dispatch write action.
+Latest evidence: [run 46937767980](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46937767980) on `548288174a1877483b409e05ee6bdb5f73575c5e` failed in `npm run check`. Retrieved job logs and identified the exact stale assertion: the checker expected `appPlugin.addListener` in `app.js`, although the plugin listener lives in `native-back.js`; it also checked platform gating in the wrong file. Updated `scripts/check-static.mjs` to verify the app-side handler and the native bridge separately. Correction commit: `1a3a00f5f2b127f709b3588031273dfefa315bac`. A manually dispatched run must confirm the fix; the user reported starting it on 2026-12-03, but no run is currently visible for the latest main head.
 
-The available GitHub connection can read Actions runs and update repository files, but it does not expose a workflow-dispatch write action. The connector-created correction commits have not produced a visible push-triggered run, so manually start the workflow from Actions → `MOOL AI quality gates` → Run workflow. Workflow page: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/workflows/static-quality.yml
+The available GitHub connection can read Actions runs and update repository files, but it does not expose a workflow-dispatch write action. The user reported starting the workflow, but GitHub currently returns no `workflow_dispatch` or `push` run for the latest main head. The workflow definition itself includes `workflow_dispatch`; the remaining blocker is triggering/observing a run, not a source-code change. Workflow page: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/workflows/static-quality.yml
 
 ### Part 01C — Container verification
 Status: **CI-automated; awaiting run result**
