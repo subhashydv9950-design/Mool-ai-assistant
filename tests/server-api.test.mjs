@@ -145,3 +145,13 @@ test("chat endpoint rejects non-JSON content types", async () => {
     assert.equal((await response.json()).error.code, "unsupported_media_type");
   });
 });
+
+
+test("HTTP server applies bounded header, request and keep-alive timeouts", () => {
+  const server = createApiServer({ env: {} });
+  assert.equal(server.headersTimeout, 10_000);
+  assert.equal(server.requestTimeout, 15_000);
+  assert.equal(server.keepAliveTimeout, 5_000);
+  assert.equal(server.maxHeadersCount, 100);
+  server.close();
+});
