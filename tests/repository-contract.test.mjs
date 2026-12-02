@@ -69,13 +69,13 @@ test("route changes clear transient overlays without leaving a stale overlay ent
   assert.match(app, /if\(nav\.overlays\.length\)\{writeNavigationState\(\{\.\.\.nav,route,overlays:\[\]\}\);syncNavigationUI\(\);return\}/);
 });
 
-test("native Android Back is wired through the official Capacitor App plugin module", () => {
+test("native Android Back uses the official bundled Capacitor plugin bridge", () => {
   const bridge = read("../native-back.js");
   assert.match(app, /window\.MOOLNativeBack=\{handle:handleNativeAndroidBack\}/);
   assert.match(app, /function handleNativeAndroidBack\(event,appPlugin\)/);
   assert.match(app, /appPlugin\.exitApp/);
-  assert.match(bridge, /from ["']@capacitor\/core["']/);
-  assert.match(bridge, /from ["']@capacitor\/app["']/);
+  assert.match(bridge, /import\(["']@capacitor\/core["']\)/);
+  assert.match(bridge, /import\(["']@capacitor\/app["']\)/);
   assert.match(bridge, /Capacitor\.getPlatform\(\)\s*===\s*["']android["']/);
   assert.match(bridge, /App\.addListener\(["']backButton["']/);
   assert.match(bridge, /handler\(event, App\)/);
@@ -88,12 +88,11 @@ test("Capacitor Android project setup is reproducible and keeps generated output
   const ignore = readFileSync(new URL("../.gitignore", import.meta.url), "utf8");
   assert.equal(cap.appId, "com.moolai.assistant");
   assert.equal(cap.appName, "MOOL AI");
-  assert.equal(cap.webDir, "www");
+  assert.equal(cap.webDir, "www");\n  assert.equal(cap.plugins.App.disableBackButtonHandler, true);
   assert.match(pkg.dependencies["@capacitor/android"], /^\^8\./);
   assert.match(pkg.dependencies["@capacitor/app"], /^\^8\./);
   assert.match(pkg.devDependencies["@capacitor/cli"], /^\^8\./);
   assert.match(pkg.scripts["android:add"], /mobile:prepare.*cap add android/);
-  assert.match(prep, /index\.html.*app\.js.*styles\.css.*favicon\.svg.*native-back\.js/);
-  assert.match(ignore, /android\//);
+  assert.match(prep, /bundle:\\s*true/);\n  assert.match(prep, /native-back\\.js/);\n  assert.match(ignore, /android\//);
   assert.match(ignore, /www\//);
 });
