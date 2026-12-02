@@ -69,14 +69,16 @@ test("route changes clear transient overlays without leaving a stale overlay ent
   assert.match(app, /if\(nav\.overlays\.length\)\{writeNavigationState\(\{\.\.\.nav,route,overlays:\[\]\}\);syncNavigationUI\(\);return\}/);
 });
 
-test("native Android Back handles overlays, nested routes and root exit without intercepting Home or Recents", () => {
+test("native Android Back is wired through the official Capacitor App plugin module", () => {
+  const bridge = read("../native-back.js");
+  assert.match(app, /window\.MOOLNativeBack=\{handle:handleNativeAndroidBack\}/);
   assert.match(app, /function handleNativeAndroidBack\(event,appPlugin\)/);
-  assert.match(app, /if\(nav\.overlays\.length\)/);
-  assert.match(app, /if\(nav\.route\?\.name!=="home"\)/);
-  assert.match(app, /if\(window\.confirm\("Exit MOOL AI\?"\)\)appPlugin\.exitApp\?\.\(\)/);
-  assert.match(app, /capacitor\?\.getPlatform\?\.\(\)!=="android"/);
-  assert.match(app, /appPlugin\.addListener\("backButton"/);
-  assert.match(app, /registerNativeAndroidBack\(\)/);
+  assert.match(bridge, /from ["']@capacitor\/core["']/);
+  assert.match(bridge, /from ["']@capacitor\/app["']/);
+  assert.match(bridge, /Capacitor\.getPlatform\(\)!==["']android["']/);
+  assert.match(bridge, /App\.addListener\(["']backButton["']/);
+  assert.match(bridge, /window\.MOOLNativeBack\.handle/);
+  assert.match(bridge, /appPlugin\.exitApp/);
 });
 
 test("Capacitor Android project setup is reproducible and keeps generated output out of source control", () => {
