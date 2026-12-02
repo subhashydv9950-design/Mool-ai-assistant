@@ -1,0 +1,13 @@
+{
+  "appId": "com.moolai.assistant",
+  "appName": "MOOL AI",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "App": {
+      "disableBackButtonHandler": false
+    }
+  }
+}
