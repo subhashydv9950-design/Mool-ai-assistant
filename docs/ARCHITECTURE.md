@@ -1,22 +1,23 @@
 # MOOL AI — Architecture Baseline
-Version: 1.0
+Version: 1.1
 Last updated: 2026-12-02
 Status: Initial architecture decision; implementation is incremental.
 
 ## 1. Current repository reality
-The deployed entry point is currently a static web application:
-- index.html — page structure and accessible controls.
-- styles.css — visual system and responsive layout.
-- app.js — browser interactions and localStorage chat history.
-- favicon.svg — site icon.
-- scripts/check-static.mjs — static source integrity checks.
-- tests/ — Node.js repository contract tests.
-- .github/workflows/ — CI quality gates.
-- docs/ — product scope and engineering decisions.
 
-The current site does not contain a production API, database, AI provider gateway, authentication service, cloud file storage or native Android project. Those are future implementation targets, not existing capabilities.
+The deployed entry point is currently a static web application:
+- `index.html` — page structure and accessible controls.
+- `styles.css` — visual system and responsive layout.
+- `app.js` — browser interactions and localStorage chat history.
+- `favicon.svg` — site icon.
+- `server/api.mjs` — initial Node.js HTTP API.
+- `server/model-engine.mjs` — server-side MOOL mode registry and provider resolution.
+- `scripts/`, `tests/`, `.github/workflows/`, and `docs/` — quality gates and project records.
+
+The current website is still a static frontend. A backend source foundation exists in the repository, but no public backend deployment, authentication service, database, cloud file storage or native Android project is verified.
 
 ## 2. Architecture principles
+
 1. Preserve the working web entry point while introducing tested boundaries.
 2. Prefer incremental migration over a risky all-at-once rewrite.
 3. Keep provider credentials and payment secrets on trusted server infrastructure only.
@@ -27,6 +28,7 @@ The current site does not contain a production API, database, AI provider gatewa
 8. Make feature status visible and truthful.
 
 ## 3. Target logical architecture
+
 ```text
 MOOL AI
 ├── Client applications
@@ -61,18 +63,34 @@ MOOL AI
 This is a logical target, not a claim that these services currently exist.
 
 ## 4. Technology direction
+
 - Existing frontend: vanilla HTML, CSS and JavaScript until a migration decision is justified.
 - Candidate future web stack: React + TypeScript + Vite.
 - Candidate Android packaging: Capacitor.
-- Candidate API: Node.js + Fastify.
+- Candidate API: Node.js HTTP foundation; Fastify remains a candidate if service complexity warrants it.
 - Candidate relational database: PostgreSQL; pgvector only for justified retrieval workloads.
 - Candidate cache/queue: Redis and BullMQ.
 - Testing direction: Node test runner for current repository contracts; browser E2E and Android device tests when those runtimes are introduced.
 
 Technology choices remain subject to compatibility, cost, operational simplicity and security review. Do not add large frameworks before a working vertical slice needs them.
 
-## 5. First API implementation slice\nThe initial backend entry point is `server/api.mjs`, implemented with Node's built-in HTTP server to avoid adding a framework before deployment requirements are settled. It provides health/model discovery routes and an OpenAI-compatible non-streaming chat route. Provider credentials and the model identifier are read only from server environment variables. The endpoint validates message roles/content, limits request size and per-IP request frequency, applies an origin allowlist, uses an upstream timeout, and returns sanitized errors. Without all provider settings, chat responds with an explicit 503 instead of a mock completion.\n\nThis API is a development foundation. It is not yet production-ready: authentication, distributed rate limiting, persistent usage metering, provider-specific adapters, model-mode routing, streaming, request tracing, deployment hardening, and load testing remain required. Do not expose this server directly to public traffic until those controls and a deployment review are complete.\n\n## 6. Proposed repository evolution
+## 5. Backend API and model engine
+
+The initial backend entry point is `server/api.mjs`, implemented with Node's built-in HTTP server. It provides:
+- `GET /health` — service health and configured MOOL mode names only.
+- `GET /v1/models` — public MOOL mode identifiers, not provider model IDs.
+- `POST /v1/chat/completions` — validated non-streaming chat requests.
+
+The model registry in `server/model-engine.mjs` resolves Auto, Quick, Balanced, Deep and Code to server-side provider settings. Each mode can use an independent OpenAI-compatible provider URL and API key, or inherit shared provider connection settings. Model IDs remain server-side. Unsupported modes and unconfigured modes fail explicitly; no silent model substitution occurs. Vision is not enabled until image input validation and a vision adapter exist.
+
+Initial controls include an origin allowlist, request size/message validation, in-memory per-IP throttling, upstream timeout, provider URL validation, and sanitized upstream errors. These are development safeguards, not a production security certification.
+
+Production work still required: authentication, distributed rate limiting, persistent usage metering, provider-specific adapters, model capability checks, mode entitlement enforcement, streaming, retries/fallback policy, request tracing, deployment hardening, and load testing. Do not expose this server directly to public traffic until those controls and a deployment review are complete.
+
+## 6. Proposed repository evolution
+
 Add these directories only as their corresponding implementation begins:
+
 ```text
 apps/
   web/
@@ -97,6 +115,7 @@ tests/
 Avoid moving the current root web files until the hosting/deployment path has been migrated and verified. GitHub Pages currently expects a static entry point; a directory move can break the live site if Pages configuration is not updated.
 
 ## 7. Security boundaries
+
 - Browser code contains public configuration only.
 - Provider API keys, database credentials, payment secrets and signing keys are server-side secrets.
 - Authenticate and authorize every private resource on the server.
@@ -108,12 +127,14 @@ Avoid moving the current root web files until the hosting/deployment path has be
 - Do not trust a client-side credit balance; maintain a server-side append-only ledger.
 
 ## 8. Environments
+
 - Local: developer machine with non-production data and placeholder environment variables.
 - CI: ephemeral test environment; no production secrets by default.
 - Preview: isolated deployment for review where supported.
 - Production: protected secrets, monitoring, backups and controlled releases.
 
 ## 9. Release gates
+
 A release requires:
 - reproducible install/build;
 - static and unit tests;
@@ -125,10 +146,11 @@ A release requires:
 - rollback plan and release notes.
 
 ## 10. Open architecture decisions
+
 - Final web framework and migration timing.
 - Hosting target for backend services.
 - Authentication and OTP provider.
-- Primary AI providers and model allowlist.
+- Primary AI providers and exact production model allowlist.
 - Database and private object storage vendor.
 - Queue and background worker deployment.
 - Android application ID, signing and release channel.
