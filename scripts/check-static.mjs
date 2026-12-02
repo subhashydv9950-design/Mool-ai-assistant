@@ -45,6 +45,16 @@ assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.v
 assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
 assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
 assert(html.includes("20261202-audit1"),"Frontend cache version was not refreshed");
+assert(js.includes('$("#newChatButton").addEventListener("click",startNewChat)')&&js.includes('$("#topNewChatButton").addEventListener("click",startNewChat)'),"Both New chat controls must be actionable");
+for(const [id,handler] of [["sendButton","submitPrompt"],["menuToggle","openSidebar"],["closeSidebar","closeSidebar"],["profileMenuButton","openSettings"],["closeSettingsButton","closeSettings"],["clearHistoryButton","clearHistory"],["shareButton","navigator.share"],["modelSelect","change"],["toolsButton","toggleMenu"],["attachButton","toggleMenu"],["chooseFilesButton","fileInput.click()"],["addLinkButton","window.prompt"]]){
+ const escaped=id.replace(/[.*+?^${}()|[\]\\]/g,"\\assert(html.includes("20261202-audit1"),"Frontend cache version was not refreshed");");
+ assert(html.includes('id="'+id+'"')&&js.includes(handler),"Visible control #"+id+" is missing its expected action");
+}
+assert(js.includes('remove.addEventListener("click",()=>{chats=chats.filter')&&js.includes('open.addEventListener("click",()=>{navigateRoute'),"Dynamic chat history open/delete buttons must be actionable");
+assert(js.includes('remove.addEventListener("click",()=>{selectedFiles.splice(index,1);renderAttachmentTray()})')&&js.includes('remove.addEventListener("click",()=>{selectedLinks.splice(index,1);saveDraft();renderAttachmentTray()})'),"Dynamic attachment remove buttons must update the draft");
+assert(js.includes('button.addEventListener("click",()=>{selectedTool=button.dataset.tool')&&js.includes('link.addEventListener("click",event=>{event.preventDefault();activateFeature'),"Tool menu and feature library items must be actionable");
+assert(html.includes("<summary>CREATE")&&html.includes("<summary>DISCOVER")&&html.includes("<summary>BUILD & ANALYZE")&&html.includes("<summary>LEARN & CONNECT"),"Native expandable tool categories are missing");
+
 
 assert(/name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/.test(html),"Responsive viewport and safe-area support missing");
 assert(/@media\(max-width:1050px\)/.test(css)&&/@media\(max-width:720px\)/.test(css)&&/@media\(max-width:380px\)/.test(css),"Required tablet, phone, and narrow-phone breakpoints missing");
