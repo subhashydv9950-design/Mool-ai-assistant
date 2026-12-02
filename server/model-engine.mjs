@@ -50,7 +50,7 @@ export function getProviderEndpoint(baseUrl) {
   if (base.username || base.password || base.search || base.hash) {
     throw new Error("Provider URL must not contain credentials, query parameters or fragments");
   }
-  if (base.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(base.hostname)) {
+  if (base.protocol !== "https:" && !(base.protocol === "http:" && ["localhost", "127.0.0.1"].includes(base.hostname))) {
     throw new Error("Provider URL must use HTTPS");
   }
   if (!base.pathname.endsWith("/")) base.pathname += "/";
