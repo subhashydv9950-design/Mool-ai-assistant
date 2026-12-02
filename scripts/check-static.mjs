@@ -47,7 +47,6 @@ assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool i
 assert(html.includes("20261202-audit1"),"Frontend cache version was not refreshed");
 assert(js.includes('$("#newChatButton").addEventListener("click",startNewChat)')&&js.includes('$("#topNewChatButton").addEventListener("click",startNewChat)'),"Both New chat controls must be actionable");
 for(const [id,handler] of [["sendButton","submitPrompt"],["menuToggle","openSidebar"],["closeSidebar","closeSidebar"],["profileMenuButton","openSettings"],["closeSettingsButton","closeSettings"],["clearHistoryButton","clearHistory"],["shareButton","navigator.share"],["modelSelect","change"],["toolsButton","toggleMenu"],["attachButton","toggleMenu"],["chooseFilesButton","fileInput.click()"],["addLinkButton","window.prompt"]]){
- const escaped=id.replace(/[.*+?^${}()|[\]\\]/g,"\\assert(html.includes("20261202-audit1"),"Frontend cache version was not refreshed");");
  assert(html.includes('id="'+id+'"')&&js.includes(handler),"Visible control #"+id+" is missing its expected action");
 }
 assert(js.includes('remove.addEventListener("click",()=>{chats=chats.filter')&&js.includes('open.addEventListener("click",()=>{navigateRoute'),"Dynamic chat history open/delete buttons must be actionable");
