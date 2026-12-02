@@ -21,7 +21,8 @@ Latest source changes: API request hardening and bounded in-memory rate limiting
 - Capacitor 8 dependencies, configuration, Android preparation script, and npm commands.
 - Android-only Capacitor App plugin bridge source; the preparation script bundles it into generated `www/` assets for the Android WebView.
 - Android Back plugin automatic handler is disabled so the app's custom Back handler can own the event.
-- Initial Node.js HTTP API with health, model discovery, and OpenAI-compatible chat-completions routes; direct API requests now enforce JSON content type and the server validates PORT, supports container health checks, and handles SIGTERM/SIGINT shutdown.\n- Minimal Node 22 Docker image definition using the unprivileged Node user; no deployment has been performed.
+- Initial Node.js HTTP API with health, model discovery, and OpenAI-compatible chat-completions routes; direct API requests now enforce JSON content type and the server validates PORT, supports container health checks, and handles SIGTERM/SIGINT shutdown.
+- Minimal Node 22 Docker image definition using the unprivileged Node user; no deployment has been performed.
 - Server-side MOOL model registry for Auto, Quick, Balanced, Deep and Code; only configured modes are discoverable.\n- Each text mode can route to its own OpenAI-compatible provider endpoint and server-side API key, or use shared provider credentials.
 - API validates messages, applies origin allowlisting, request-size limits, bounded HTTP header/request/keep-alive timeouts, strict JSON media-type validation, bounded in-memory per-IP rate-limit bucket storage, upstream timeout, and sanitized provider errors.
 - Provider URLs, API keys and model IDs are server-side environment settings; client-supplied raw model IDs are ignored. Provider URLs are validated and remote endpoints require HTTPS.
@@ -78,6 +79,9 @@ The manual workflow is `.github/workflows/android-debug.yml`. It installs depend
 To run it: open the repository's Actions tab, select **MOOL AI Android debug build**, choose **Run workflow**, and wait for the job and artifact to finish. A configured workflow is not proof that an APK has been built; no successful run or APK artifact is verified for the latest audited commit yet.
 
 ## Latest verification boundary
+
+- A repository-wide source audit found and corrected a recursive rate-limiter initialization defect before treating the API as usable. The corrected implementation now owns its bucket map and is wired into the API server; CI must still execute the tests to verify runtime behavior.
+
 
 - API gateway and model-mode tests have been added to the repository test suite.
 - The latest GitHub Actions push run and combined commit status have not yet returned a run/status for the audited source head.
