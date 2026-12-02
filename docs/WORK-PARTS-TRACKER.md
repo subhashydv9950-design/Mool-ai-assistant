@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `3d226c63f163b6db136feb2bc20858fd7592c5c2` (Part 02B responsive layout and safe-area audit)
+Last inspected main head: `96beba75522f67b79dca1dc4279b9aac4c1b78fc` (Part 03 navigation matrix documentation)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -21,7 +21,7 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 - **Current active part:** Part 02B — responsive screen inventory and layout audit.
 - **Completed:** Parts 01A, 01B, and 01C. Part 02A source implementation and CI verification passed in quality run #238 on `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
 - **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A desktop/mobile visual QA; Parts 02B–20.
-- **Latest inspected main head:** `3d226c63f163b6db136feb2bc20858fd7592c5c2`.
+- **Latest inspected main head:** `96beba75522f67b79dca1dc4279b9aac4c1b78fc`.
 - **CI status:** Latest Part 02B source and regression assertions passed all quality jobs in [run 46952643694](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46952643694) on `3d226c63f163b6db136feb2bc20858fd7592c5c2`. This does not replace browser/device visual QA.
 - **Docker:** CI build and smoke test passed in run #236; no public backend deployment was performed.
 - **Android:** Debug APK build and physical-device navigation tests not run.
@@ -92,7 +92,8 @@ Status: **Source and CI verified; visual QA pending**
 - [ ] Desktop/mobile browser visual QA remains outstanding; keep this sub-part open until checked at target breakpoints.
 
 ### Part 03 — Navigation and Android system behavior
-Status: **Pending**
+Status: **Pending — source audit matrix documented; execution not yet verified**
+- Added `docs/NAVIGATION-VERIFICATION-MATRIX.md` with 12 browser and 6 Android scenarios and explicit pass criteria.
 - Verify browser Back/Forward, route history, overlay priority, drafts, and deep-link refresh.
 - Generate/sync Android shell and verify Capacitor App bridge.
 - Test Android Back one-step behavior, root exit confirmation, Home/Recents OS behavior, gesture and three-button navigation.
@@ -224,3 +225,6 @@ Status: **In progress — source inventory completed; visual verification pendin
 
 
 | 2026-12-03 | 02B | Verified GitHub Actions quality run 46952643694 on `3d226c63f163b6db136feb2bc20858fd7592c5c2`; all 12 job steps completed successfully, including static checks, contract tests, mobile asset verification, production static build, and Docker/API smoke test. Browser/device visual QA remains pending. | https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46952643694 |
+
+
+| 2026-12-03 | 03A (preparation) | Inspected browser history/overlay state, session draft restore, and Capacitor Android Back bridge. Added a 18-case verification matrix. No browser/device test is claimed; execution remains pending. | `docs/NAVIGATION-VERIFICATION-MATRIX.md` — `96beba75522f67b79dca1dc4279b9aac4c1b78fc` |
