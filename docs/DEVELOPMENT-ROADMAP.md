@@ -8,15 +8,16 @@ Primary branch: main
 Build in 20 main parts. Each part is divided into small independently testable modules. The 24 feature categories in MASTER-FEATURE-CATALOGUE.md are all in scope; no category is silently dropped. A part may span multiple releases. Avoid arbitrary completion percentages.
 
 ## Current verified baseline (2026-12-02)
-- Existing static web foundation: index.html, styles.css, app.js, favicon.svg.
-- Local chat/history interactions and several UI actions exist.
-- Settings dialog, clear local history, share/copy fallback and feature prompt selection were added.
-- scripts/check-static.mjs contains static regression checks.
-- .github/workflows/static-quality.yml defines Node-based static quality checks.
-- Android native app, native Android Back integration, backend, database, real AI gateway, cloud authentication and billing are not implemented/verified.
-- Recent source inspection found no duplicate HTML IDs, broken internal anchors or obvious missing selector targets. This is source inspection, not full browser/device QA.
-- Latest known main commit at baseline: 5e3f05c2193a08bf4a5fca6e40a5a8a3e9a21088.
-- Live GitHub Pages deployment of that commit was not verified at baseline.
+
+- Static chat-first web shell remains the published frontend foundation.
+- Browser-local chat history, navigation, settings, attachments UI and feature prompt selection are present.
+- Initial Node HTTP API and server-side Auto, Quick, Balanced, Deep and Code mode routing are implemented in source.
+- Browser adapter sends text-only conversation history and the selected MOOL mode to a configured API base URL; public `config.js` contains no credentials.
+- File uploads and link retrieval are not connected; the browser blocks attachment submission instead of implying they were processed.
+- Capacitor preparation now copies the public API config into Android web assets; native build/device behavior still requires verification.
+- GitHub Actions workflow and static/API tests exist, but no successful run/status was returned for the latest source head at this audit.
+- Live GitHub Pages runtime, deployed API, provider responses, Android APK and physical-device behavior are not verified.
+- Latest known main commit at this baseline update: 2ea49fd298d8f206f6cd9e3e6a09146a688c390f.
 
 ## Part 01 — Repository and engineering foundation
 Modules:
