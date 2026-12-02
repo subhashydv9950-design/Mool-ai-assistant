@@ -183,3 +183,22 @@ test("chat endpoint rejects JSONP-like media types", async () => {
     assert.equal(response.status, 415);
   });
 });
+
+
+test("API applies the per-client rate limit after the configured request allowance", async () => {
+  await withServer({ env: {} }, async (base) => {
+    const request = () => fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
+    });
+    for (let index = 0; index < 20; index += 1) {
+      const response = await request();
+      assert.equal(response.status, 503);
+      await response.arrayBuffer();
+    }
+    const limited = await request();
+    assert.equal(limited.status, 429);
+    assert.equal((await limited.json()).error.code, "rate_limited");
+  });
+});
