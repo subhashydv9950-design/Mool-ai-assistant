@@ -8,6 +8,37 @@ const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 20;
 const MAX_RATE_BUCKETS = 5_000;
 
+export function createRateLimiter({ clock = () => Date.now(), windowMs = WINDOW_MS, maxRequests = MAX_REQUESTS_PER_WINDOW, maxBuckets = MAX_RATE_BUCKETS } = {}) {
+  const rateLimiter = createRateLimiter({ clock });
+  return {
+    consume(key) {
+      const now = clock();
+      let bucket = buckets.get(key);
+      if (bucket && now - bucket.startedAt >= windowMs) {
+        buckets.delete(key);
+        bucket = undefined;
+      }
+      if (!bucket) {
+        for (const [address, item] of buckets) {
+          if (now - item.startedAt >= windowMs) buckets.delete(address);
+        }
+        if (buckets.size >= maxBuckets) {
+          const oldestKey = buckets.keys().next().value;
+          if (oldestKey !== undefined) buckets.delete(oldestKey);
+        }
+        bucket = { startedAt: now, count: 0 };
+        buckets.set(key, bucket);
+      }
+      if (bucket.count >= maxRequests) return true;
+      bucket.count += 1;
+      return false;
+    },
+    get size() {
+      return buckets.size;
+    }
+  };
+}
+
 function json(res, status, payload, extraHeaders = {}) {
   res.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
@@ -108,28 +139,15 @@ export function createApiServer({
       return;
     }
 
-    if (!String(req.headers["content-type"] || "").toLowerCase().startsWith("application/json")) {
+    if (String(req.headers["content-type"] || "").split(";", 1)[0].trim().toLowerCase() !== "application/json") {
       json(res, 415, { error: { code: "unsupported_media_type", message: "Content-Type must be application/json" } }, cors);
       return;
     }
 
-    const now = clock();
     const key = req.socket.remoteAddress || "unknown";
-    let bucket = buckets.get(key);
-    if (!bucket || now - bucket.startedAt >= WINDOW_MS) {
-      bucket = { startedAt: now, count: 0 };
-      buckets.set(key, bucket);
-    }
-    if (bucket.count >= MAX_REQUESTS_PER_WINDOW) {
+    if (rateLimiter.consume(key)) {
       json(res, 429, { error: { code: "rate_limited", message: "Too many requests; try again shortly" } }, cors);
       return;
-    }
-    bucket.count += 1;
-    if (buckets.size > MAX_RATE_BUCKETS) {
-      for (const [address, item] of buckets) {
-        if (now - item.startedAt >= WINDOW_MS) buckets.delete(address);
-        if (buckets.size <= MAX_RATE_BUCKETS) break;
-      }
     }
 
     let body;
