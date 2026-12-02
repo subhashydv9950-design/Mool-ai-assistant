@@ -24,4 +24,11 @@ assert(js.includes("tool:selectedTool")&&js.includes("selectedTool=button.datase
 assert(js.includes("message.text.toLocaleLowerCase().includes(query)"),"History search must search message content as well as titles");
 assert(js.includes("MAX_FILE_BYTES=100*1024*1024")&&js.includes("MAX_ATTACHMENTS=10"),"Attachment size/count limits missing");
 assert(js.includes("item=item&&typeof item===\"object\"?item:{}"),"Malformed saved attachment records are not handled safely");
+assert(html.includes('id="settingsDialog"')&&html.includes('id="clearHistoryButton"'),"Workspace settings controls missing");
+assert(js.includes('$("#settingsDialog").showModal()')&&js.includes('$("#settingsDialog").close()'),"Settings open/close actions missing");
+assert(js.includes('navigator.share')&&js.includes('navigator.clipboard?.writeText'),"Conversation share action has no working share/copy path");
+assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.value=prompts[name]'),"Feature navigation does not activate a usable composer task");
+assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
+assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
+assert(/20261202-interactions2/.test(html),"Frontend cache version was not refreshed");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
