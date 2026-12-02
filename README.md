@@ -52,3 +52,14 @@ Changes must pass lint, type checking, unit tests, and production build. Relevan
 Subhash Yadav  
 Instagram: [@iamsubhash177](https://instagram.com/iamsubhash177)  
 Email: yahu9950@gmail.com
+
+
+## Chat-first interface
+
+The web entry screen is intentionally chat-first and minimal: a clear conversation area, one composer, a visible MOOL mode selector, lightweight navigation, and a small set of discovery shortcuts. The interface uses neutral dark surfaces and restrained accent colors rather than a dashboard full of competing cards.
+
+## MOOL model modes
+
+The first user-facing modes are MOOL Auto, MOOL Quick, MOOL Balanced, MOOL Deep Reasoning, MOOL Code, and MOOL Vision. Their routing intent and the rules for selecting exact provider model versions are documented in [docs/MODEL_CATALOG.md](./docs/MODEL_CATALOG.md).
+
+These modes are currently interface selections only. No provider API is connected, and the app does not yet return generated AI answers. Exact provider API model identifiers must be verified against official provider documentation and configured server-side before a model is marked available.
