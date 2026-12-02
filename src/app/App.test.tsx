@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 import App from './App'
+
+afterEach(() => cleanup())
 
 describe('MOOL AI foundation workspace', () => {
   it('renders the command center and makes no claim that AI execution is live', () => {
@@ -11,7 +13,8 @@ describe('MOOL AI foundation workspace', () => {
 
   it('filters modules by category', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'Create' }))
+    const categoryFilters = screen.getByRole('group', { name: /filter modules/i })
+    fireEvent.click(within(categoryFilters).getByRole('button', { name: 'Create' }))
     expect(screen.getByRole('heading', { name: 'Image Studio' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Learning Hub' })).not.toBeInTheDocument()
   })
@@ -21,6 +24,6 @@ describe('MOOL AI foundation workspace', () => {
     fireEvent.change(screen.getByRole('textbox', { name: /find an available module/i }), { target: { value: 'robotics' } })
     expect(screen.getByRole('heading', { name: /no matching modules/i })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /clear filters/i }))
-    expect(screen.getByRole('heading', { name: 'AI Chat' })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { name: 'AI Chat' })).toHaveLength(1)
   })
 })
