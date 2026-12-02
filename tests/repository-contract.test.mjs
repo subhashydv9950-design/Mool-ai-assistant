@@ -99,3 +99,11 @@ test("Capacitor Android project setup is reproducible and keeps generated output
   assert.match(ignore, /android\//);
   assert.match(ignore, /www\//);
 });
+
+
+test("mobile asset verification is part of the standard repository scripts", () => {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const workflow = read("../.github/workflows/static-quality.yml");
+  assert.match(pkg.scripts["check:mobile"], /check-mobile-build\.mjs/);
+  assert.match(workflow, /npm run mobile:prepare && npm run check:mobile/);
+});
