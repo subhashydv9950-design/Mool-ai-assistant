@@ -1,4 +1,6 @@
 import http from "node:http";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { getProviderEndpoint, listConfiguredModes, resolveMode } from "./model-engine.mjs";
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -140,6 +142,11 @@ export function createApiServer({
       return;
     }
 
+    if (!String(req.headers["content-type"] || "").toLowerCase().startsWith("application/json")) {
+      json(res, 415, { error: { code: "unsupported_media_type", message: "Content-Type must be application/json" } }, cors);
+      return;
+    }
+
     const mode = body.mode === undefined ? "auto" : body.mode;
     if (mode === "vision") {
       json(res, 501, { error: { code: "vision_not_implemented", message: "Vision mode requires image input support and is not available yet" } }, cors);
@@ -212,10 +219,17 @@ export function createApiServer({
   });
 }
 
-if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const port = Number(process.env.PORT || 3000);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    process.stderr.write("PORT must be an integer between 1 and 65535\\n");
+    process.exit(1);
+  }
   const server = createApiServer();
   server.listen(port, "0.0.0.0", () => {
     process.stdout.write(`MOOL AI API listening on port ${port}\\n`);
   });
+  const shutdown = () => server.close(() => process.exit(0));
+  process.on("SIGTERM", shutdown);
+  process.on("SIGINT", shutdown);
 }
