@@ -35,7 +35,11 @@ document.querySelectorAll(".sidebar [data-coming-soon]").forEach(link=>link.addE
 document.querySelectorAll(".quick-tool").forEach(button=>button.addEventListener("click",()=>{promptInput.value=button.dataset.prompt||"";promptInput.focus();resizeComposer()}));
 $("#attachButton").addEventListener("click",()=>$("#fileInput").click());
 $("#fileInput").addEventListener("change",e=>{const incoming=Array.from(e.target.files||[]);let added=0;for(const file of incoming){if(selectedFiles.length>=MAX_FILES){showToast("एक बार में अधिकतम 10 फाइलें चुन सकते हैं।");break}if(file.size>MAX_FILE_BYTES){showToast(file.name+" 25 MB से बड़ी है; इसे अभी नहीं जोड़ा गया।");continue}if(selectedFiles.some(item=>item.name===file.name&&item.size===file.size&&item.lastModified===file.lastModified))continue;selectedFiles.push(file);added++}renderAttachmentTray();if(added)responseMessage.textContent=added+" file(s) selected. अभी फाइलें केवल इस ब्राउज़र में चुनी/दिखाई जा रही हैं; AI upload और document reading backend जुड़ने के बाद चालू होंगे।";e.target.value="";});
-$("#toolsButton").addEventListener("click",()=>planned("Tool integrations"));
+const toolsButton=$("#toolsButton"),toolsMenu=$("#toolsMenu");
+toolsButton.addEventListener("click",()=>{const opening=toolsMenu.hidden;toolsMenu.hidden=!opening;toolsButton.setAttribute("aria-expanded",String(opening));if(opening)toolsMenu.querySelector(".quick-tool")?.focus()});
+toolsMenu.querySelectorAll(".quick-tool").forEach(button=>button.addEventListener("click",()=>{promptInput.value=button.dataset.prompt||"";promptInput.focus();resizeComposer();toolsMenu.hidden=true;toolsButton.setAttribute("aria-expanded","false")}));
+document.addEventListener("click",e=>{if(!toolsMenu.hidden&&!toolsMenu.contains(e.target)&&!toolsButton.contains(e.target)){toolsMenu.hidden=true;toolsButton.setAttribute("aria-expanded","false")}});
+
 $("#shareButton").addEventListener("click",()=>planned("Secure chat sharing"));
 $("#modelSelect").addEventListener("change",e=>{const labels={auto:"Auto",quick:"Quick",balanced:"Balanced",deep:"Deep reasoning",code:"Code",vision:"Vision"};$("#modeLabel").textContent=labels[e.target.value]||"Auto";responseMessage.textContent="Mode selected: "+(labels[e.target.value]||"Auto")+". Provider model routing is not connected yet."});
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();startNewChat()}if(e.key==="Escape")closeSidebar()});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();startNewChat()}if(e.key==="Escape"){closeSidebar();toolsMenu.hidden=true;toolsButton.setAttribute("aria-expanded","false")}});
