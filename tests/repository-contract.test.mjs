@@ -78,3 +78,20 @@ test("native Android Back handles overlays, nested routes and root exit without 
   assert.match(app, /appPlugin\.addListener\("backButton"/);
   assert.match(app, /registerNativeAndroidBack\(\)/);
 });
+
+test("Capacitor Android project setup is reproducible and keeps generated output out of source control", () => {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const cap = JSON.parse(readFileSync(new URL("../capacitor.config.json", import.meta.url), "utf8"));
+  const prep = readFileSync(new URL("../scripts/prepare-mobile.mjs", import.meta.url), "utf8");
+  const ignore = readFileSync(new URL("../.gitignore", import.meta.url), "utf8");
+  assert.equal(cap.appId, "com.moolai.assistant");
+  assert.equal(cap.appName, "MOOL AI");
+  assert.equal(cap.webDir, "www");
+  assert.match(pkg.dependencies["@capacitor/android"], /^\^8\./);
+  assert.match(pkg.dependencies["@capacitor/app"], /^\^8\./);
+  assert.match(pkg.devDependencies["@capacitor/cli"], /^\^8\./);
+  assert.match(pkg.scripts["android:add"], /mobile:prepare.*cap add android/);
+  assert.match(prep, /index\.html.*app\.js.*styles\.css.*favicon\.svg/);
+  assert.match(ignore, /android\//);
+  assert.match(ignore, /www\//);
+});
