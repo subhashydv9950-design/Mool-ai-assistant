@@ -17,7 +17,7 @@ Each non-Auto mode can use its own compatible provider URL and API key. If those
 
 ## Provider contract
 
-The first adapter contract uses an OpenAI-compatible `/chat/completions` endpoint. This enables compatible providers to be configured independently per MOOL mode. It does not imply that every provider is compatible without provider-specific adapter work. Remote provider URLs must use HTTPS; credentials, query parameters and fragments are rejected in provider base URLs.
+The first adapter contract uses an OpenAI-compatible `/chat/completions` endpoint. This enables compatible providers to be configured independently per MOOL mode. It does not imply that every provider is compatible without provider-specific adapter work. Remote provider URLs must use HTTPS; credentials, query parameters and fragments are rejected in provider base URLs. Provider HTTP redirects are not followed, provider responses must be JSON, and response bodies are capped at 1 MiB.
 
 ## Routing and safety rules
 
