@@ -3,6 +3,25 @@ import http from "node:http";
 const MAX_BODY_BYTES = 32 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 20;
+const TEXT_MODES = ["auto", "quick", "balanced", "deep", "code"];
+const MODE_ENV = {
+  auto: "AI_PROVIDER_MODEL",
+  quick: "MOOL_MODEL_QUICK",
+  balanced: "MOOL_MODEL_BALANCED",
+  deep: "MOOL_MODEL_DEEP",
+  code: "MOOL_MODEL_CODE"
+};
+
+function getConfiguredModes(env) {
+  return TEXT_MODES
+    .filter((mode) => Boolean(env.AI_PROVIDER_BASE_URL && env.AI_PROVIDER_API_KEY && env[MODE_ENV[mode]]))
+    .map((mode) => ({ id: `mool-${mode}`, object: "model", owned_by: "mool-ai" }));
+}
+
+function resolveModeModel(mode, env) {
+  const key = MODE_ENV[mode];
+  return key && env[key] ? env[key] : null;
+}
 
 function json(res, status, payload, extraHeaders = {}) {
   res.writeHead(status, {
@@ -92,17 +111,13 @@ export function createApiServer({
       json(res, 200, {
         status: "ok",
         service: "mool-ai-api",
-        aiProviderConfigured: Boolean(env.AI_PROVIDER_BASE_URL && env.AI_PROVIDER_API_KEY && env.AI_PROVIDER_MODEL)
+        aiProviderConfigured: Boolean(env.AI_PROVIDER_BASE_URL && env.AI_PROVIDER_API_KEY && env.AI_PROVIDER_MODEL),\n        configuredModes: getConfiguredModes(env).map((model) => model.id)
       }, cors);
       return;
     }
 
     if (req.method === "GET" && url.pathname === "/v1/models") {
-      json(res, 200, {
-        data: env.AI_PROVIDER_MODEL
-          ? [{ id: "mool-auto", object: "model", owned_by: "mool-ai" }]
-          : []
-      }, cors);
+      json(res, 200, { data: getConfiguredModes(env) }, cors);
       return;
     }
 
@@ -138,8 +153,19 @@ export function createApiServer({
       return;
     }
 
-    if (!env.AI_PROVIDER_BASE_URL || !env.AI_PROVIDER_API_KEY || !env.AI_PROVIDER_MODEL) {
-      json(res, 503, { error: { code: "provider_not_configured", message: "AI provider is not configured on the server yet" } }, cors);
+    const mode = typeof body.mode === "string" ? body.mode : "auto";
+    if (mode === "vision") {
+      json(res, 501, { error: { code: "vision_not_implemented", message: "Vision requests require image-input support, which is not available yet" } }, cors);
+      return;
+    }
+    if (!TEXT_MODES.includes(mode)) {
+      json(res, 400, { error: { code: "unsupported_mode", message: "Choose a supported MOOL text mode" } }, cors);
+      return;
+    }
+
+    const providerModel = resolveModeModel(mode, env);
+    if (!env.AI_PROVIDER_BASE_URL || !env.AI_PROVIDER_API_KEY || !providerModel) {
+      json(res, 503, { error: { code: "mode_not_configured", message: `The ${mode} mode is not configured on the server yet` } }, cors);
       return;
     }
 
@@ -161,7 +187,7 @@ export function createApiServer({
           authorization: `Bearer ${env.AI_PROVIDER_API_KEY}`
         },
         body: JSON.stringify({
-          model: env.AI_PROVIDER_MODEL,
+          model: providerModel,
           messages: body.messages,
           stream: false
         }),
@@ -180,7 +206,7 @@ export function createApiServer({
       json(res, 200, {
         id: typeof result.id === "string" ? result.id : "mool-response",
         object: "chat.completion",
-        model: "mool-auto",
+        model: `mool-${mode}`,
         choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }]
       }, cors);
     } catch (error) {
