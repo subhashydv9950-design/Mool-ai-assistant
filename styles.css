@@ -143,3 +143,16 @@ a{color:inherit;text-decoration:none}
 @media(max-width:380px){.mobile-brand{font-size:20px}.mobile-brand .brand-symbol{width:28px;height:28px}.top-new-chat{padding:0 7px}.top-new-chat b{font-size:9px}.model-badge select{max-width:64px}.chat-layout{padding-inline:10px}.composer-action{padding-inline:5px}.composer-left{gap:2px}}
 @media(max-height:700px) and (max-width:720px){.welcome{margin-bottom:10px}.welcome-emblem{width:48px;height:48px;margin-bottom:7px}.emblem-core{width:36px;height:36px;font-size:21px}.welcome h1{font-size:43px;margin:7px 0}.welcome-copy{font-size:11px}.composer textarea{min-height:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Functional workspace settings dialog */
+.settings-dialog{width:min(92vw,440px);max-width:440px;padding:22px;border:1px solid #806b46;border-radius:18px;background:linear-gradient(145deg,#28241c,#191814);color:#eee5d4;box-shadow:0 25px 90px #000b}
+.settings-dialog::backdrop{background:#050505b8;backdrop-filter:blur(4px)}
+.settings-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.settings-kicker{color:#c9ac76;font-size:9px;font-weight:700;letter-spacing:1.8px}
+.settings-dialog h2{margin:5px 0 0;font-family:var(--display);font-size:31px;font-weight:600}
+.settings-description{margin:13px 0 18px;color:#b8ad99;font-size:12px;line-height:1.6}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18}
+.settings-row>span{display:grid;gap:5px}.settings-row b{font-size:12px}.settings-row small,.settings-footnote{color:#a69b88;font-size:10px;line-height:1.5}
+.settings-danger{padding:9px 11px;border:1px solid #8a5548;border-radius:9px;background:#492b25;color:#f3d4c9;font-size:10px}
+.settings-danger:hover{background:#60352d;border-color:#c17c68}
+.settings-footnote{margin:14px 0 0}
