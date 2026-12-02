@@ -73,12 +73,12 @@ test("native Android Back is wired through the official Capacitor App plugin mod
   const bridge = read("../native-back.js");
   assert.match(app, /window\.MOOLNativeBack=\{handle:handleNativeAndroidBack\}/);
   assert.match(app, /function handleNativeAndroidBack\(event,appPlugin\)/);
+  assert.match(app, /appPlugin\.exitApp/);
   assert.match(bridge, /from ["']@capacitor\/core["']/);
   assert.match(bridge, /from ["']@capacitor\/app["']/);
-  assert.match(bridge, /Capacitor\.getPlatform\(\)!==["']android["']/);
+  assert.match(bridge, /Capacitor\.getPlatform\(\)\s*===\s*["']android["']/);
   assert.match(bridge, /App\.addListener\(["']backButton["']/);
-  assert.match(bridge, /window\.MOOLNativeBack\.handle/);
-  assert.match(bridge, /appPlugin\.exitApp/);
+  assert.match(bridge, /handler\(event, App\)/);
 });
 
 test("Capacitor Android project setup is reproducible and keeps generated output out of source control", () => {
@@ -93,7 +93,6 @@ test("Capacitor Android project setup is reproducible and keeps generated output
   assert.match(pkg.dependencies["@capacitor/app"], /^\^8\./);
   assert.match(pkg.devDependencies["@capacitor/cli"], /^\^8\./);
   assert.match(pkg.scripts["android:add"], /mobile:prepare.*cap add android/);
-  assert.match(prep, /index\.html.*app\.js.*styles\.css.*favicon\.svg/);
-  assert.match(ignore, /android\//);
+  assert.match(prep, /index\\.html.*app\\.js.*styles\\.css.*favicon\\.svg.*native-back\\.js/);\n  assert.match(ignore, /android\//);
   assert.match(ignore, /www\//);
 });
