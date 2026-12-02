@@ -51,8 +51,8 @@ function App() {
         <a className="nav-link" href="#activity"><span>◷</span> Recent activity</a>
         <div className="sidebar-bottom">
           <div className="plan-card"><span className="plan-dot" /> FOUNDATION PREVIEW<p>Account plans and credits will be connected after secure authentication and billing are implemented.</p></div>
-          <a className="nav-link" href="#settings"><span>⚙</span> Settings</a>
-          <a className="profile-link" href="#profile"><span className="avatar">S</span><span>Workspace owner<small>Local preview</small></span><span className="profile-more">···</span></a>
+          <a className="nav-link" href="#workspace-settings"><span>⚙</span> Settings</a>
+          <a className="profile-link" href="#workspace-settings"><span className="avatar">S</span><span>Workspace owner<small>Local preview</small></span><span className="profile-more">···</span></a>
         </div>
       </aside>
 
