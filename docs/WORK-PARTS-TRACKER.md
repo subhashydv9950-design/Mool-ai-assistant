@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `79cdab4367716cacb50e9570cc9f87c4bf0b3b0f` (Part 02B static-checker syntax correction)
+Last inspected main head: `6c7b41d24cd993ab9569cd3a0582eb5d1de72d07` (Part 02B mobile safe-area layout correction)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -211,9 +211,13 @@ Status: **In progress — source inventory completed; visual verification pendin
 - Existing layout intentionally locks page-level scrolling and uses an internal recent-chat scroll region; mobile sidebar becomes an off-canvas overlay.
 - Added static/contract assertions for viewport-fit metadata, 1050/720/380px breakpoints, short-screen mobile handling, reduced-motion support, off-canvas sidebar, and composer layout. Changed files: `scripts/check-static.mjs`, `tests/repository-contract.test.mjs`. Test-only commits: `22c1a0cd`, `25208f25`, `7357f13a`, `d1fc3b1a`.
 - [ ] CI for the latest test commits has not yet appeared in the fetched push-run list; do not claim these checks passed. The assertions validate declarations, not actual rendered geometry. A literal escaped-newline token before the API-config assertions was found during source inspection and removed in commit `79cdab4367716cacb50e9570cc9f87c4bf0b3b0f`; CI is still pending.
-- No CSS/layout changes made during this inventory pass; avoid speculative changes before viewport verification.
+- Evidence-backed CSS correction: mobile topbar, chat content, off-canvas sidebar, and toast now account for device safe-area insets; settings dialog is constrained to dynamic viewport height and can scroll internally. Stylesheet cache key refreshed to `20261203-safearea1`.
+- Added static assertions for all four safe-area insets and bounded/scrollable settings dialog. This is source-level regression coverage only; actual device/browser geometry still requires visual QA.
 - [ ] Verify at narrow phone (320–380px), common phone (390–430px), tablet (768px), and desktop (1280px+): topbar controls, composer wrapping, sidebar, menus, dialog, focus visibility, and no clipped/overlapping controls.
-- [ ] Decide and implement only evidence-backed responsive corrections, then add regression checks.
+- [x] Implement source-level safe-area and dialog-height corrections with static regression assertions.
+- [ ] Verify at 320–380px, 390–430px, 768px, and 1280px+; assertions are not a substitute for rendered visual QA.
 
 
 | 2026-12-03 | 02B | Source review found and fixed a stray literal `\\n` token in `scripts/check-static.mjs` that would prevent the checker from parsing. No CI run is visible yet for the correction commit; responsive visual QA remains pending. | `79cdab4367716cacb50e9570cc9f87c4bf0b3b0f` |
+
+| 2026-12-03 | 02B | Added safe-area padding for mobile edge controls, bounded settings dialog height with internal scrolling, refreshed CSS cache key, and added static regression assertions. Commits: CSS `466635ac`, HTML `6c7b41d`, checker commit recorded below. Visual QA and CI still pending. | `466635ace8af73818b2809cff564b2a66db25cfa` / `6c7b41d24cd993ab9569cd3a0582eb5d1de72d07` |
