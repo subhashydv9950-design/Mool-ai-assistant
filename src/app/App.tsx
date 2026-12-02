@@ -80,7 +80,7 @@ function App() {
 
         <section className="modules-section" id="modules">
           <div className="section-heading"><div><div className="eyebrow">THE MOOL AI ECOSYSTEM</div><h2>Explore your workspace</h2><p>Specialist tools, connected through one command center.</p></div><span className="module-count">{visibleModules.length} MODULES</span></div>
-          <div className="category-list" aria-label="Filter modules">
+          <div className="category-list" role="group" aria-label="Filter modules">
             {categories.map((item) => <button type="button" key={item} className={category === item ? 'category-chip selected' : 'category-chip'} onClick={() => setCategory(item)}>{item}</button>)}
           </div>
           <div className="module-grid">
