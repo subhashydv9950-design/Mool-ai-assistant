@@ -395,3 +395,19 @@ button,input,textarea,select{font-family:var(--font)}
  .quick-tools{margin-top:9px}
 }
 @media(prefers-reduced-motion:reduce){.category-chevron{transition:none}}
+
+
+/* FILE ATTACHMENTS — selection tray and conversation file cards */
+.attachment-tray{display:flex;flex-wrap:wrap;gap:8px;padding:2px 4px 12px;max-height:150px;overflow:auto}
+.attachment-tray[hidden]{display:none}
+.attachment-chip{min-width:0;max-width:min(260px,100%);display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #6b5a3d;border-radius:12px;background:#302a20}
+.attachment-file-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:8px;background:#51432b;color:#e6cd99}
+.attachment-file-info{min-width:0;display:grid;gap:2px}
+.attachment-file-info b{max-width:170px;overflow:hidden;color:#f1e8d6;font-size:11px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.attachment-file-info small{color:#b9aa8d;font-size:10px}
+.attachment-remove{width:25px;height:25px;flex:0 0 25px;border:0;border-radius:7px;background:#ffffff0b;color:#e8d7b7;font-size:18px}
+.attachment-remove:hover{background:#ffffff18}
+.message-attachments{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.message-file{max-width:100%;display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #796747;border-radius:9px;background:#ffffff08;color:#e6d5b5;font-size:11px}
+.message-file span:last-child{overflow-wrap:anywhere}
+@media(max-width:720px){.attachment-tray{max-height:115px;padding-bottom:9px}.attachment-chip{max-width:100%;padding:7px 8px}.attachment-file-info b{max-width:145px}.message-file{font-size:10px}}
