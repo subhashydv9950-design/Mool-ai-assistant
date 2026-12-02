@@ -55,4 +55,10 @@ The last fully verified source commit before the current native Back adapter upd
 - Added `capacitor.config.json` with app ID `com.moolai.assistant`, app name `MOOL AI` and generated `www/` web directory.
 - Added a deterministic preparation script and npm commands for Android platform add, sync and open.
 - Generated `android/` and `www/` directories are ignored; Android source is generated locally by the Capacitor CLI.
-- The native plugin bridge, Android project generation, Gradle build and physical-device Back/Home/Recents tests remain pending.
+- The official Capacitor App plugin bridge is now wired through a dedicated native-only ES module. Android project generation, Gradle build and physical-device Back/Home/Recents tests remain pending.
+
+## Native Capacitor plugin bridge
+- Replaced the legacy global `Capacitor.Plugins.App` lookup with the official `@capacitor/core` and `@capacitor/app` module imports in `native-back.js`.
+- The module registers only on Android and delegates Back events to the existing navigation handler; normal browser execution does not load the plugin imports.
+- The native module is included in the generated `www/` bundle.
+- A manual GitHub Actions Android debug-build workflow is being added; it must pass before an APK is considered built.
