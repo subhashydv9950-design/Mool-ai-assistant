@@ -55,3 +55,16 @@ test("browser navigation keeps route and transient overlay state in history", ()
 test("opening Settings from the sidebar does not queue a competing Back event", () => {
   assert.match(app, /data-coming-soon.*event\.preventDefault\(\);openSettings\(\)/);
 });
+
+test("unsent text, links, tool and mode are restored from per-tab session storage", () => {
+  assert.match(app, /const DRAFT_KEY="mool-ai-draft-v1"/);
+  assert.match(app, /function saveDraft\(\)/);
+  assert.match(app, /function restoreDraft\(\)/);
+  assert.match(app, /sessionStorage\.setItem\(DRAFT_KEY/);
+  assert.match(app, /window\.addEventListener\("pagehide",saveDraft\)/);
+  assert.match(app, /restoreRouteFromHistory\(\);restoreDraft\(\)/);
+});
+
+test("route changes clear transient overlays without leaving a stale overlay entry", () => {
+  assert.match(app, /if\(nav\.overlays\.length\)\{nav=\{\.\.\.nav,overlays:\[\]\};writeNavigationState\(nav\);syncNavigationUI\(\)\}/);
+});
