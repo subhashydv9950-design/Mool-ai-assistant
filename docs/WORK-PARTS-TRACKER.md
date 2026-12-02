@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `3053e8d58224b67c8bccff6c5f6b6003fbb10c08` (CI evidence tracker update)
+Last inspected main head: `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11` (latest main; CI and Pages deployment successful)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -18,14 +18,14 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 
 ## Progress snapshot
 
-- **Current active part:** Part 01D — GitHub Pages deployment verification.
-- **Completed:** Parts 01A, 01B, and 01C. Part 01B passed on CI run #233; Part 01C Docker build and smoke checks were included in the same successful workflow.
-- **Pending:** Part 01D and Parts 02–20, as itemized below.
-- **Latest inspected main head:** `3053e8d58224b67c8bccff6c5f6b6003fbb10c08`.
-- **CI status:** [MOOL AI quality gates run #233](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46949924401) completed successfully on source commit `9b72e03939315ebdd0dd967d3015859a5fa20989`. It validates the corrected repository contract tests, the full npm test suite, mobile preparation/checks, production build, Docker image build, `/health` smoke check, and expected 503 response when no provider is configured.
-- **Docker:** CI build and smoke test passed in run #233; no public deployment was performed.
+- **Current active part:** Part 01D — GitHub Pages live endpoint and deployed-asset smoke verification.
+- **Completed:** Parts 01A, 01B, and 01C. Latest quality run #234 passed on current main `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`; Pages deployment run #268 also succeeded on that exact commit.
+- **Pending:** Remaining Part 01D live HTTPS/asset smoke verification, then Parts 02–20.
+- **Latest inspected main head:** `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`.
+- **CI status:** [MOOL AI quality gates run #234](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46950151366) completed successfully on current main. It validates static checks, npm tests, mobile preparation/checks, production build, Docker image build, `/health` smoke check, and expected 503 response when no provider is configured.
+- **Docker:** CI build and smoke test passed; no public backend deployment was performed.
 - **Android:** Debug APK build and physical-device navigation tests not run.
-- **Pages:** Live deployment/runtime and deployed-asset-to-commit identity not verified.
+- **Pages:** [Deployment run #268](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46950149055) completed successfully on the exact current main SHA `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`; build, report, and deploy jobs all succeeded. The deployed HTTPS page and live asset cache/version could not be independently fetched from this environment (network DNS unavailable), so browser smoke checks remain pending.
 - **AI:** No production API endpoint/provider credentials configured; no live AI response verified.
 
 ## Part 01 — Repository and engineering foundation
@@ -64,11 +64,11 @@ Status: **Complete (CI verified)**
 ### Part 01D — Pages deployment verification
 Status: **In progress**
 
-- [ ] Inspect Pages source/build configuration and deployment workflow.
-- [ ] Confirm the deployed website responds over HTTPS.
-- [ ] Verify deployed asset version/commit matches `main`.
-- [ ] Smoke-test desktop and mobile entry points.
-- [ ] Record limitations; do not claim a deployment is current without evidence.
+- [x] Inspected the repository's Pages workflow run and confirmed the deploy job succeeded.
+- [x] Confirmed Pages deployment run #268 targets the exact current `main` SHA `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`.
+- [ ] Independently fetch the deployed HTTPS page and verify live asset/cache versions; web and container network requests were unavailable in this session.
+- [ ] Smoke-test desktop and mobile entry points against the live site.
+- [x] Recorded the network limitation; deployment success is verified, live runtime is not.
 
 ## Remaining development parts
 
