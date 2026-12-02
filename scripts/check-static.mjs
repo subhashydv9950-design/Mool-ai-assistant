@@ -49,6 +49,9 @@ assert(/@media\(max-height:700px\) and \(max-width:720px\)/.test(css),"Short-scr
 assert(/@media\(prefers-reduced-motion:reduce\)/.test(css),"Reduced-motion accessibility support missing");
 assert(/\.sidebar\.open\{transform:translateX\(0\)\}/.test(css)&&/\.sidebar-backdrop\.show/.test(css),"Mobile off-canvas navigation or backdrop missing");
 assert(/\.composer-zone\{width:100%\}/.test(css)&&/\.composer-footer\{display:flex/.test(css),"Responsive composer layout primitives missing");
+assert(css.includes("env(safe-area-inset-top)")&&css.includes("env(safe-area-inset-bottom)")&&css.includes("env(safe-area-inset-left)")&&css.includes("env(safe-area-inset-right)"),"Mobile safe-area insets must be applied to edge-aligned UI");
+assert(/\.settings-dialog\{[^}]*max-height:calc\(100dvh/.test(css)&&/\.settings-dialog\{[^}]*overflow:auto/.test(css),"Settings dialog must remain scrollable within short viewports");
+assert(/styles\.css\?v=20261203-safearea1/.test(html),"Responsive safe-area stylesheet cache key missing");
 
 const config=readFileSync("config.js","utf8");
 assert(config.includes("window.MOOL_CONFIG")&&config.includes("apiBaseUrl"),"Public API configuration file missing");
