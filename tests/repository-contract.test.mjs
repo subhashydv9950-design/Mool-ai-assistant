@@ -107,3 +107,10 @@ test("mobile asset verification is part of the standard repository scripts", () 
   assert.match(pkg.scripts["check:mobile"], /check-mobile-build\.mjs/);
   assert.match(workflow, /npm run mobile:prepare && npm run check:mobile/);
 });
+
+
+test("local API scripts load an optional ignored .env file", () => {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.match(pkg.scripts["api:start"], /--env-file-if-exists=\.env/);
+  assert.match(pkg.scripts["api:dev"], /--env-file-if-exists=\.env/);
+});
