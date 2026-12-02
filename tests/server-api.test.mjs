@@ -87,3 +87,88 @@ test("unapproved browser origins are rejected", async () => {
     assert.equal(response.status, 403);
   });
 });
+
+test("model discovery lists only server-configured MOOL modes", async () => {
+  await withServer({
+    env: {
+      AI_PROVIDER_BASE_URL: "https://api.example.test/v1",
+      AI_PROVIDER_API_KEY: "server-key",
+      AI_PROVIDER_MODEL: "auto-model",
+      MOOL_MODEL_CODE: "code-model"
+    }
+  }, async (base) => {
+    const response = await fetch(base + "/v1/models");
+    const body = await response.json();
+    assert.deepEqual(body.data.map((item) => item.id), ["mool-auto", "mool-code"]);
+  });
+});
+
+test("requested MOOL mode selects only its server-side configured model", async () => {
+  let upstreamBody;
+  await withServer({
+    env: {
+      AI_PROVIDER_BASE_URL: "https://api.example.test/v1",
+      AI_PROVIDER_API_KEY: "server-key",
+      AI_PROVIDER_MODEL: "general-model",
+      MOOL_MODEL_CODE: "code-specialist-model"
+    },
+    fetchImpl: async (_url, options) => {
+      upstreamBody = JSON.parse(options.body);
+      return new Response(JSON.stringify({
+        choices: [{ message: { content: "Code mode response" } }]
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+  }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        mode: "code",
+        model: "untrusted-client-model",
+        messages: [{ role: "user", content: "Review this code" }]
+      })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(upstreamBody.model, "code-specialist-model");
+    assert.equal(body.model, "mool-code");
+  });
+});
+
+test("unconfigured MOOL modes fail explicitly instead of silently using another model", async () => {
+  await withServer({
+    env: {
+      AI_PROVIDER_BASE_URL: "https://api.example.test/v1",
+      AI_PROVIDER_API_KEY: "server-key",
+      AI_PROVIDER_MODEL: "general-model"
+    }
+  }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        mode: "deep",
+        messages: [{ role: "user", content: "Think carefully" }]
+      })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 503);
+    assert.equal(body.error.code, "mode_not_configured");
+  });
+});
+
+test("vision mode is not falsely treated as a text-only request", async () => {
+  await withServer({ env: {} }, async (base) => {
+    const response = await fetch(base + "/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        mode: "vision",
+        messages: [{ role: "user", content: "Describe this image" }]
+      })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 501);
+    assert.equal(body.error.code, "vision_not_implemented");
+  });
+});
