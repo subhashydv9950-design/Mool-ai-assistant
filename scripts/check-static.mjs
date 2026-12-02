@@ -21,7 +21,7 @@ assert(/type="file" multiple/.test(html),"Multiple file selection missing");
 assert(js.includes("selectedLinks")&&js.includes("fileInput.click()"),"Attachment and link handlers missing");
 assert(js.includes("function safeHttpUrl")&&js.includes('["http:","https:"]'),"Unsafe attachment URL filtering missing");
 assert(js.includes("function getNavigationState()")&&js.includes("window.addEventListener(\"popstate\"")&&js.includes("function navigateRoute(route,push=true)"),"Browser Back/Forward navigation controller missing");
-assert(js.includes("function setOverlay(name,open)")&&js.includes("function syncNavigationUI()"),"Back-priority overlay history handling missing");
+assert(js.includes("function setOverlay(name,open)")&&js.includes("function syncNavigationUI()"),"Back-priority overlay history handling missing");\nassert(js.includes("function saveDraft()")&&js.includes("function restoreDraft()")&&js.includes("sessionStorage.setItem(DRAFT_KEY"),"Unsent text/link draft persistence missing");\nassert(js.includes("window.addEventListener(\"pagehide\",saveDraft)")&&js.includes("document.visibilityState===\"hidden\""),"Draft lifecycle save hooks missing");\nassert(js.includes("function navigateRoute(route,push=true)")&&js.includes("if(nav.overlays.length){nav={...nav,overlays:[]}"),"Route changes must clear transient overlays before pushing a route");\nassert(js.includes("restoreRouteFromHistory();restoreDraft()"),"Initial route and draft restoration missing");
 assert(js.includes("tool:selectedTool")&&js.includes("selectedTool=button.dataset.tool"),"Selected tool is not persisted with messages");
 assert(js.includes("message.text.toLocaleLowerCase().includes(query)"),"History search must search message content as well as titles");
 assert(js.includes("MAX_FILE_BYTES=100*1024*1024")&&js.includes("MAX_ATTACHMENTS=10"),"Attachment size/count limits missing");
@@ -33,5 +33,5 @@ assert(js.includes('navigator.share')&&js.includes('navigator.clipboard?.writeTe
 assert(js.includes('function activateFeature(name)')&&js.includes('promptInput.value=prompts[name]'),"Feature navigation does not activate a usable composer task");
 assert(js.includes('if(!window.confirm("Delete all chat history saved in this browser? This cannot be undone."))return'),"Clear history confirmation missing");
 assert(js.includes('tool:typeof m.tool==="string"?m.tool:null'),"Selected tool is not restored from saved chat history");
-assert(/20261202-navigation1/.test(html),"Frontend cache version was not refreshed");
+assert(/20261203-navigation2/.test(html),"Frontend cache version was not refreshed");
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
