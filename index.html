@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="MOOL AI — your universal AI command center.">
+  <title>MOOL AI — Universal AI Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="MOOL AI home"><span class="brand-mark">M</span><span>MOOL<span class="brand-accent"> AI</span></span></a>
+      <button class="new-chat" id="newChatButton" type="button"><span>＋</span> New chat</button>
+      <p class="nav-heading">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#home"><span>⌂</span> Home</a>
+        <a class="nav-item" href="#explore"><span>▦</span> Explore AI tools</a>
+        <a class="nav-item" href="#history"><span>◷</span> History</a>
+        <a class="nav-item" href="#saved"><span>◇</span> Saved</a>
+      </nav>
+      <p class="nav-heading nav-gap">YOUR SPACE</p>
+      <a class="nav-item" href="#projects"><span>▣</span> Projects</a>
+      <a class="nav-item" href="#settings"><span>⚙</span> Settings</a>
+      <div class="sidebar-bottom"><div class="plan-chip"><span class="status-dot"></span><span><b>Free workspace</b><small>Plan and credits</small></span><span class="chevron">›</span></div><div class="profile-row"><span class="avatar">S</span><span><b>My workspace</b><small>Personal account</small></span></div></div>
+    </aside>
+    <main class="main-content" id="home">
+      <header class="topbar"><button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <b>Command Center</b></div><div class="top-actions"><button class="icon-button" aria-label="Notifications">♧</button><button class="avatar small-avatar" aria-label="Profile">S</button></div></header>
+      <section class="hero">
+        <div class="hero-kicker"><span class="sparkle">✦</span> YOUR UNIVERSAL AI WORKSPACE</div>
+        <h1>One place. <span>Every possibility.</span></h1>
+        <p>Ask anything, create anything, or get work done. MOOL AI helps route your task to the right tools.</p>
+        <div class="command-card">
+          <label class="sr-only" for="promptInput">What would you like to do?</label>
+          <textarea id="promptInput" rows="2" placeholder="Ask MOOL AI anything…"></textarea>
+          <div class="command-tools"><div class="tool-actions"><button type="button" class="subtle-button" id="attachButton">＋ Attach</button><span class="mode-label">✦ Auto mode</span></div><button type="button" class="send-button" id="sendButton" aria-label="Send prompt">↑</button></div>
+        </div>
+        <p class="helper-text" id="responseMessage">AI services are not connected yet. This workspace UI is the starting point.</p>
+      </section>
+      <section class="section-block" id="explore"><div class="section-heading"><div><p class="eyebrow">GET STARTED</p><h2>Explore your AI workspace</h2></div><a href="#all-tools">View all tools <span>→</span></a></div>
+        <div class="tool-grid" id="all-tools">
+          <a class="tool-card" href="#chat"><span class="tool-icon violet">✧</span><b>AI Chat</b><small>Ask questions and solve problems</small></a>
+          <a class="tool-card" href="#research"><span class="tool-icon blue">⌕</span><b>Deep Research</b><small>Explore topics and compare sources</small></a>
+          <a class="tool-card" href="#writing"><span class="tool-icon pink">✎</span><b>Writing Studio</b><small>Draft, rewrite and improve content</small></a>
+          <a class="tool-card" href="#images"><span class="tool-icon orange">▧</span><b>Image Studio</b><small>Create and edit visual concepts</small></a>
+          <a class="tool-card" href="#documents"><span class="tool-icon green">▤</span><b>Document Studio</b><small>Work with PDFs and documents</small></a>
+          <a class="tool-card" href="#coding"><span class="tool-icon cyan">⌘</span><b>Developer Studio</b><small>Build, debug and understand code</small></a>
+          <a class="tool-card" href="#learning"><span class="tool-icon yellow">⌂</span><b>Learning Studio</b><small>Study, practise and learn skills</small></a>
+          <a class="tool-card" href="#data"><span class="tool-icon purple">▥</span><b>Data Studio</b><small>Analyse tables and discover insights</small></a>
+        </div>
+      </section>
+      <section class="section-block lower-section" id="history"><div class="section-heading"><div><p class="eyebrow">YOUR WORK</p><h2>Recent activity</h2></div></div><div class="empty-state"><span>◷</span><b>Your workspace is ready</b><p>Your chats, projects and saved work will appear here when storage is connected.</p></div></section>
+      <footer class="footer">MOOL AI <span>·</span> Built as a modular AI workspace <span>·</span> <a href="#settings">Settings</a></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><a class="active" href="#home"><span>⌂</span><small>Home</small></a><a href="#explore"><span>▦</span><small>Explore</small></a><a href="#promptInput"><span>✦</span><small>Ask AI</small></a><a href="#history"><span>◷</span><small>History</small></a></nav>
+</body>
+</html>
