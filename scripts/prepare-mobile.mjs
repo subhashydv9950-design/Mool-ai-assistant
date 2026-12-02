@@ -4,7 +4,7 @@ import { build } from "esbuild";
 
 const root = process.cwd();
 const output = resolve(root, "www");
-const required = ["index.html", "app.js", "styles.css", "favicon.svg"];
+const required = ["index.html", "app.js", "config.js", "styles.css", "favicon.svg"];
 
 for (const file of required) await access(resolve(root, file));
 await mkdir(output, { recursive: true });
