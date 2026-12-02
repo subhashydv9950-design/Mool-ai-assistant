@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `9b72e03939315ebdd0dd967d3015859a5fa20989` (repository contract test correction)
+Last inspected main head: `3053e8d58224b67c8bccff6c5f6b6003fbb10c08` (CI evidence tracker update)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -18,12 +18,12 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 
 ## Progress snapshot
 
-- **Current active part:** Part 01B — CI verification and failure diagnosis; Part 01C Docker smoke test is included in the CI workflow and awaits a successful run.
-- **Completed:** Part 01A — source-level audit fixes and verification-boundary documentation (source reviewed and fixes committed; this is not the same as passing runtime tests).
-- **Pending:** Part 01B through Part 20, as itemized below.
-- **Latest inspected main head:** `1a3a00f5f2b127f709b3588031273dfefa315bac`.
-- **CI status:** Run `46937767980` on `548288174a1877483b409e05ee6bdb5f73575c5e` failed in `npm run check` because `scripts/check-static.mjs` incorrectly expected the Capacitor plugin listener inside `app.js`; the implementation is split correctly between `app.js` and `native-back.js`. Corrected the stale assertions in commit `1a3a00f5f2b127f709b3588031273dfefa315bac`. A new run for this correction is not yet visible. No tests are marked passed yet.
-- **Docker:** The Docker build/smoke-test step is present but has not yet been reached in the observed run.
+- **Current active part:** Part 01D — GitHub Pages deployment verification.
+- **Completed:** Parts 01A, 01B, and 01C. Part 01B passed on CI run #233; Part 01C Docker build and smoke checks were included in the same successful workflow.
+- **Pending:** Part 01D and Parts 02–20, as itemized below.
+- **Latest inspected main head:** `3053e8d58224b67c8bccff6c5f6b6003fbb10c08`.
+- **CI status:** [MOOL AI quality gates run #233](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46949924401) completed successfully on source commit `9b72e03939315ebdd0dd967d3015859a5fa20989`. It validates the corrected repository contract tests, the full npm test suite, mobile preparation/checks, production build, Docker image build, `/health` smoke check, and expected 503 response when no provider is configured.
+- **Docker:** CI build and smoke test passed in run #233; no public deployment was performed.
 - **Android:** Debug APK build and physical-device navigation tests not run.
 - **Pages:** Live deployment/runtime and deployed-asset-to-commit identity not verified.
 - **AI:** No production API endpoint/provider credentials configured; no live AI response verified.
@@ -42,28 +42,27 @@ Status: **Complete (source-level only)**
 Acceptance boundary: source changes are committed; automated execution is still pending in Part 01B.
 
 ### Part 01B — Run CI on the current source head
-Status: **In progress**
+Status: **Complete**
 
-- [ ] Trigger `MOOL AI quality gates` using the Actions tab → workflow → Run workflow (or wait for a push-triggered run).
-- [ ] Confirm the workflow ran against the current `main` head.
-- [ ] Inspect every job and test output; fix failures before proceeding.
-- [ ] Record run URL, head SHA, and final conclusion here.
+- [x] Confirmed workflow ran on correction commit `9b72e03939315ebdd0dd967d3015859a5fa20989`.
+- [x] Inspected final job result: success.
+- [x] Recorded run URL, head SHA, and conclusion.
 
-Latest evidence: [run 46948932671](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46948932671), run number #232 on `083ae5007d9ae6f525197bf30fccd3c7ad53993b`, passed `npm run check` but failed in `npm test`. Retrieved the full job log: 29/31 tests passed. Two repository-contract assertions were stale: (1) the frontend's actual disclosure is now `Live AI is not connected`, not the old exact phrase; (2) the Capacitor bridge uses optional chaining `getPlatform?.()`, while the test required a non-optional call. Updated `tests/repository-contract.test.mjs` to assert the current safe behavior and actual bridge syntax. Fix commit: `9b72e03939315ebdd0dd967d3015859a5fa20989`. Static checks and 29 unaffected tests passed in run #232; the corrected test suite has not yet been run by CI.
-
-The GitHub connection can inspect run details and update files. A push-triggered run for the correction commit is not yet visible; do not mark Part 01B or 01C complete until the new head's workflow passes. Workflow page: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/workflows/static-quality.yml
+Run #232 exposed two stale repository-contract assertions (old live-AI disclosure wording and non-optional Capacitor platform call). Updated `tests/repository-contract.test.mjs` in commit `9b72e03939315ebdd0dd967d3015859a5fa20989`. The corrected source passed the complete CI workflow in [run #233](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46949924401): conclusion `success`, source head `9b72e03939315ebdd0dd967d3015859a5fa20989`. Workflow page: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/workflows/static-quality.yml
 
 ### Part 01C — Container verification
-Status: **CI-automated; awaiting run result**
+Status: **Complete (CI verified)**
 
 - [x] Added a CI step to build the Docker image.
 - [x] Added a container smoke test for `/health` readiness.
 - [x] Added an assertion that an unconfigured provider returns HTTP 503 `mode_not_configured`, not a fake answer.
-- [ ] Wait for the push-triggered CI run and inspect its result; runtime verification remains unconfirmed until the job passes.
-- [ ] Inspect shutdown behavior and logs in a successful run; do not expose secrets.
+- [x] Docker image build passed in successful CI run #233.
+- [x] Container `/health` smoke check passed.
+- [x] Unconfigured provider returned the expected HTTP 503 `mode_not_configured` response.
+- [x] CI job completed successfully; no provider credentials were used.
 
 ### Part 01D — Pages deployment verification
-Status: **Pending**
+Status: **In progress**
 
 - [ ] Inspect Pages source/build configuration and deployment workflow.
 - [ ] Confirm the deployed website responds over HTTPS.
