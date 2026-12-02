@@ -49,9 +49,6 @@ function App() {
         <a className="nav-link active" href="#home"><span>⌂</span> Command Center</a>
         <a className="nav-link" href="#modules"><span>▦</span> All modules</a>
         <a className="nav-link" href="#activity"><span>◷</span> Recent activity</a>
-        <div className="nav-label nav-label-spaced">YOUR SPACE</div>
-        <a className="nav-link" href="#projects"><span>▣</span> Projects</a>
-        <a className="nav-link" href="#saved"><span>◇</span> Saved items</a>
         <div className="sidebar-bottom">
           <div className="plan-card"><span className="plan-dot" /> FOUNDATION PREVIEW<p>Account plans and credits will be connected after secure authentication and billing are implemented.</p></div>
           <a className="nav-link" href="#settings"><span>⚙</span> Settings</a>
@@ -69,7 +66,7 @@ function App() {
           <div className="eyebrow"><span /> YOUR UNIVERSAL AI COMMAND CENTER</div>
           <h1>One place.<br /><span>Every possibility.</span></h1>
           <p className="hero-copy">Bring ideas, questions, research and work into one intelligent workspace. MOOL AI is being built module by module, with reliability and trust at its core.</p>
-          <div className="command-box">
+          <div className="command-box" id="command">
             <div className="command-top"><span className="command-spark">✦</span><span>What would you like to work on?</span><span className="command-mode">Universal mode <span>⌄</span></span></div>
             <label className="sr-only" htmlFor="command-search">Find an available module</label>
             <input id="command-search" value={query} onChange={(event) => { setQuery(event.target.value); setCategory('All modules') }} placeholder="Search modules, e.g. research, image, coding..." />
@@ -92,8 +89,10 @@ function App() {
           {visibleModules.length === 0 && <div className="empty-state"><span>⌕</span><h3>No matching modules</h3><p>Try another search term or choose a different category.</p><button type="button" onClick={() => { setQuery(''); setCategory('All modules') }}>Clear filters</button></div>}
         </section>
 
-        <footer className="app-footer"><span>MOOL AI <span className="footer-dot">·</span> Built for thoughtful work</span><span>Founder &amp; Developer: Subhash Yadav</span></footer>
+        <section className="activity-section" id="activity" aria-labelledby="activity-title"><div className="eyebrow">WORKSPACE HISTORY</div><h2 id="activity-title">Recent activity</h2><p>Your recent chats, files and projects will appear here after workspace storage is connected.</p></section>
+        <footer className="app-footer" id="workspace-settings"><span>MOOL AI <span className="footer-dot">·</span> Built for thoughtful work</span><span>Founder &amp; Developer: Subhash Yadav</span></footer>
       </main>
+      <nav className="mobile-nav" aria-label="Mobile navigation"><a href="#home" className="mobile-nav-link active"><span>⌂</span><small>Home</small></a><a href="#modules" className="mobile-nav-link"><span>▦</span><small>Modules</small></a><a href="#command" className="mobile-nav-link"><span>✦</span><small>Search</small></a><a href="#activity" className="mobile-nav-link"><span>◷</span><small>Activity</small></a></nav>
     </div>
   )
 }
