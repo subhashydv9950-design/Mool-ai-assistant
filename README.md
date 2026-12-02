@@ -33,10 +33,11 @@ Requirements: Node.js 20.19+ or 22.12+, npm 10+.
 
 ```bash
 npm install
-npm run dev
-npm run typecheck
-npm run test
+npm run check
+npm test
 npm run build
+
+A local static preview can be started with any static file server (for example, `npx serve .`). A development server script will be added when frontend build tooling is selected.
 ```
 
 ## Secrets
