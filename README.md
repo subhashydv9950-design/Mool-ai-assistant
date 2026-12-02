@@ -80,7 +80,7 @@ The API has initial origin, request-size, message-validation, per-IP rate-limit,
 
 ## Secrets
 
-Copy `.env.example` to `.env.local` when local configuration is needed. Never commit real API keys, payment secrets, database credentials, signing keys, or private tokens. Browser-exposed configuration is public and must never contain secrets.
+Copy `.env.example` to `.env` for local API configuration. The `api:start` and `api:dev` scripts load that file through Node's `--env-file-if-exists` option; the Docker command loads it with `--env-file .env`. Never commit real API keys, payment secrets, database credentials, signing keys, or private tokens. Browser-exposed configuration is public and must never contain secrets.
 
 ## Quality gates
 
