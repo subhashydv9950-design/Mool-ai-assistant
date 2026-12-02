@@ -1,32 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101014">
-<meta name="description" content="MOOL AI — your intelligent workspace for thinking, creating, researching and building."><title>MOOL AI — Your AI workspace</title>
-<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="MOOL AI — one intelligent workspace to think, research, create and build.">
+<title>MOOL AI — Think. Create. Build.</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css"><script src="./app.js" defer></script>
+<link rel="stylesheet" href="./styles.css?v=20261202-ui3">
+<script src="./app.js?v=20261202-ui3" defer></script>
 </head>
 <body>
 <div class="app-shell">
-<aside class="sidebar" id="sidebar" aria-label="Main sidebar">
-<div class="sidebar-top"><a class="brand" href="#home" aria-label="MOOL AI home"><span class="brand-mark"><span>m</span></span><span class="brand-name">mool<span>.ai</span></span></a><button class="icon-btn collapse-btn" id="closeSidebar" type="button" aria-label="Close sidebar">×</button></div>
-<button class="new-chat" id="newChatButton" type="button"><span class="new-chat-icon">＋</span><span>New conversation</span><kbd>⌘ K</kbd></button>
-<nav class="main-nav" aria-label="Workspace">
-<a class="nav-link active" href="#home"><span class="nav-icon">⌂</span><span>Home</span></a><a class="nav-link" href="#home" data-feature="Explore"><span class="nav-icon">✳</span><span>Explore tools</span><span class="nav-trail">↗</span></a><a class="nav-link" href="#history"><span class="nav-icon">◷</span><span>History</span></a><a class="nav-link" href="#home" data-feature="Research"><span class="nav-icon">⌕</span><span>Research</span></a><a class="nav-link" href="#home" data-feature="Create"><span class="nav-icon">✧</span><span>Create</span></a><a class="nav-link" href="#home" data-feature="Documents"><span class="nav-icon">▤</span><span>Documents</span></a><a class="nav-link" href="#home" data-feature="Developer studio"><span class="nav-icon">⌘</span><span>Developer studio</span></a>
-</nav>
-<div class="sidebar-section history-section" id="history"><div class="sidebar-label">RECENT CONVERSATIONS <span class="history-count" id="historyCount">0</span></div><label class="history-search"><span aria-hidden="true">⌕</span><input id="historySearch" type="search" placeholder="Search conversations" aria-label="Search conversations"></label><div class="history-list" id="historyList"><p class="sidebar-empty">Your conversations will appear here.</p></div></div>
-<div class="sidebar-section projects-section"><div class="sidebar-label">YOUR PROJECTS <button class="tiny-icon" id="addProjectButton" type="button" aria-label="Add project">＋</button></div><div class="sidebar-empty" id="projects">Your work, organised in one place.</div></div>
-<div class="sidebar-bottom"><a class="nav-link" href="#home" data-coming-soon="settings"><span class="nav-icon">⚙</span><span>Settings</span></a><div class="account-card"><span class="avatar">S</span><span class="account-copy"><b>My workspace</b><small>Free workspace</small></span><span class="account-more">•••</span></div></div>
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar-head">
+    <a class="brand" href="#home" aria-label="MOOL AI home"><span class="brand-symbol">m<span>✦</span></span><span>mool<span class="brand-ai">.ai</span></span></a>
+    <button class="icon-button close-sidebar" id="closeSidebar" type="button" aria-label="Close sidebar">×</button>
+  </div>
+  <button class="new-chat" id="newChatButton" type="button"><span class="plus">＋</span> New chat <kbd>Ctrl K</kbd></button>
+  <div class="nav-group">
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="nav-list" aria-label="Workspace">
+      <a class="nav-item selected" href="#home"><span class="nav-glyph">⌂</span> Chat <span class="nav-indicator"></span></a>
+      <a class="nav-item" href="#history"><span class="nav-glyph">◷</span> History</a>
+      <a class="nav-item" href="#projects"><span class="nav-glyph">▦</span> Projects</a>
+    </nav>
+  </div>
+  <div class="nav-group tools-group">
+    <div class="nav-caption">MOOL TOOLS <span>8</span></div>
+    <nav class="nav-list" aria-label="AI tools">
+      <a class="nav-item" href="#home" data-feature="Deep Research"><span class="tool-glyph research">⌕</span> Deep research <small>↗</small></a>
+      <a class="nav-item" href="#home" data-feature="Image studio"><span class="tool-glyph image">✧</span> Image studio <small>↗</small></a>
+      <a class="nav-item" href="#home" data-feature="Video studio"><span class="tool-glyph video">▣</span> Video studio <small>↗</small></a>
+      <a class="nav-item" href="#home" data-feature="Documents"><span class="tool-glyph docs">▤</span> Documents <small>↗</small></a>
+      <a class="nav-item" href="#home" data-feature="Code studio"><span class="tool-glyph code">⌘</span> Code studio <small>↗</small></a>
+      <a class="nav-item" href="#home" data-feature="Learning"><span class="tool-glyph learn">◇</span> Learning <small>↗</small></a>
+      <a class="nav-item" href="#home" data-feature="Data analysis"><span class="tool-glyph data">▥</span> Data analysis <small>↗</small></a>
+      <a class="nav-item" href="#home" data-feature="Voice"><span class="tool-glyph voice">◖</span> Voice <small>↗</small></a>
+    </nav>
+  </div>
+  <div class="history-block" id="history">
+    <div class="nav-caption">RECENT CHATS <span id="historyCount">0</span></div>
+    <label class="history-search"><span>⌕</span><input id="historySearch" type="search" placeholder="Search chats" aria-label="Search chats"></label>
+    <div class="history-list" id="historyList"><p class="history-empty">Your chats will appear here.</p></div>
+  </div>
+  <div class="sidebar-bottom">
+    <a class="nav-item settings-link" href="#home" data-coming-soon="settings"><span class="nav-glyph">⚙</span> Settings</a>
+    <div class="profile-row"><span class="profile-avatar">S</span><span class="profile-text"><b>My workspace</b><small>Free plan</small></span><span class="profile-menu">•••</span></div>
+  </div>
 </aside>
-<div class="sidebar-scrim" id="sidebarScrim"></div>
+<div class="sidebar-backdrop" id="sidebarScrim"></div>
 <main class="main-panel" id="home">
-<header class="topbar"><div class="topbar-left"><button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">☰</button><div class="mobile-brand"><span class="brand-mark"><span>m</span></span><span>mool<span>.ai</span></span></div><div class="desktop-context"><span class="context-dot"></span> Personal workspace <span class="context-slash">/</span> <span id="activeChatTitle">New conversation</span></div></div><div class="topbar-actions"><button class="quiet-btn" id="shareButton" type="button"><span>↗</span> Share</button><button class="avatar mini-avatar" type="button" aria-label="Workspace profile">S</button></div></header>
-<section class="chat-stage" aria-label="AI conversation">
-<div class="welcome" id="welcome"><div class="welcome-orbit" aria-hidden="true"><div class="welcome-mark"><span>✳</span></div><i class="orbit orbit-one"></i><i class="orbit orbit-two"></i></div><p class="overline">A NEW WAY TO GET THINGS DONE</p><h1>Ideas start here<span>.</span></h1><p class="welcome-subtitle">Think clearly. Create freely. Make your next move with MOOL.</p></div>
-<div class="conversation" id="conversation" aria-live="polite"></div>
-<div class="composer-wrap"><div class="composer" id="composer"><textarea id="promptInput" rows="1" aria-label="Message MOOL AI" placeholder="Ask anything, or describe what you want to create…"></textarea><div class="composer-bottom"><div class="composer-tools"><button class="tool-control attach-control" id="attachButton" type="button" aria-label="Choose a file"><span class="control-symbol">＋</span><span>Attach</span></button><input id="fileInput" type="file" hidden><button class="tool-control" id="toolsButton" type="button" aria-label="Explore tools"><span class="control-symbol">✧</span><span>Tools</span></button><div class="model-picker"><span class="model-spark">✦</span><select id="modelSelect" aria-label="Choose AI mode"><option value="auto">Auto</option><option value="quick">Quick</option><option value="balanced">Balanced</option><option value="deep">Deep reasoning</option><option value="code">Code</option><option value="vision">Vision</option></select><span class="select-caret">⌄</span></div></div><button class="send-btn" id="sendButton" type="button" aria-label="Save message locally"><span>↑</span></button></div></div><div class="composer-note" id="responseMessage">MOOL is ready for your ideas. AI replies will be enabled when the secure backend is connected.</div></div>
-<div class="suggestions" id="suggestions" aria-label="Suggested prompts"><button class="suggestion" data-prompt="Explain a difficult topic in simple steps"><span class="suggestion-icon">◈</span><span>Learn something</span></button><button class="suggestion" data-prompt="Help me research and compare reliable sources"><span class="suggestion-icon">⌕</span><span>Research deeply</span></button><button class="suggestion" data-prompt="Help me write a clear, polished draft"><span class="suggestion-icon">✎</span><span>Write with me</span></button><button class="suggestion" data-prompt="Help me plan and build an app"><span class="suggestion-icon">⌘</span><span>Build a project</span></button></div>
-</section>
-</main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body></html>
+  <header class="topbar">
+    <div class="topbar-start">
+      <button class="icon-button menu-button" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="mobile-brand"><span class="brand-symbol">m<span>✦</span></span><b>mool<span>.ai</span></b></div>
+      <div class="workspace-path"><span class="status-pulse"></span><span>Personal workspace</span><i>/</i><b id="activeChatTitle">New chat</b></div>
+    </div>
+    <div class="topbar-end">
+      <div class="model-badge"><span>✦</span><select id="modelSelect" aria-label="Choose AI mode"><option value="auto">MOOL Auto</option><option value="quick">Quick</option><option value="balanced">Balanced</option><option value="deep">Deep reasoning</option><option value="code">Code</option><option value="vision">Vision</option></select><span class="chevron">⌄</span></div>
+      <button class="share-button" id="shareButton" type="button"><span>↗</span> Share</button>
+      <button class="profile-avatar small-avatar" type="button" aria-label="Workspace profile">S</button>
+    </div>
+  </header>
+  <section class="chat-layout" aria-label="MOOL AI conversation">
+    <div class="welcome" id="welcome">
+      <div class="welcome-emblem"><div class="emblem-core">✳</div><i class="ring ring-a"></i><i class="ring ring-b"></i><i class="emblem-star star-a">✦</i><i class="emblem-star star-b">·</i></div>
+      <div class="eyebrow"><span></span> YOUR UNIVERSAL AI WORKSPACE <span></span></div>
+      <h1>What can I help<br class="mobile-break"> you <em>create</em> today?</h1>
+      <p class="welcome-copy">One place to explore ideas, solve hard problems and turn your plans into reality.</p>
+    </div>
+    <div class="conversation" id="conversation" aria-live="polite"></div>
+    <div class="composer-zone">
+      <div class="composer" id="composer">
+        <textarea id="promptInput" rows="1" aria-label="Message MOOL AI" placeholder="Message MOOL AI…"></textarea>
+        <div class="composer-footer">
+          <div class="composer-left">
+            <button class="composer-action attach-action" id="attachButton" type="button" aria-label="Attach a file"><span>＋</span><b>Attach</b></button>
+            <input id="fileInput" type="file" hidden>
+            <button class="composer-action" id="toolsButton" type="button" aria-label="Open tools"><span>✧</span><b>Tools</b></button>
+            <span class="composer-divider"></span>
+            <span class="mode-label">MODE</span>
+            <span class="mode-value" id="modeLabel">Auto</span>
+          </div>
+          <div class="composer-right"><span class="enter-hint">↵ to send</span><button class="send-button" id="sendButton" type="button" aria-label="Save message locally">↑</button></div>
+        </div>
+      </div>
+      <p class="composer-status" id="responseMessage">MOOL is ready. Connect the secure AI engine to start live conversations.</p>
+    </div>
+    <div class="quick-tools" id="suggestions" aria-label="Start with a tool">
+      <button class="quick-tool" data-prompt="Research this topic and compare reliable sources"><span class="quick-icon research-icon">⌕</span><span><b>Research</b><small>Find trusted answers</small></span><i>↗</i></button>
+      <button class="quick-tool" data-prompt="Help me create a beautiful visual concept"><span class="quick-icon create-icon">✧</span><span><b>Create</b><small>Images and ideas</small></span><i>↗</i></button>
+      <button class="quick-tool" data-prompt="Help me write and improve a document"><span class="quick-icon write-icon">▤</span><span><b>Write</b><small>Docs and content</small></span><i>↗</i></button>
+      <button class="quick-tool" data-prompt="Help me plan and build a software project"><span class="quick-icon code-icon">⌘</span><span><b>Build</b><small>Code and apps</small></span><i>↗</i></button>
+    </div>
+    <div class="bottom-note">MOOL AI can make mistakes. Check important information.</div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
