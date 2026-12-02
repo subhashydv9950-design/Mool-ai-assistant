@@ -51,3 +51,7 @@ test("browser navigation keeps route and transient overlay state in history", ()
   assert.match(app, /function syncNavigationUI\(\)/);
   assert.match(app, /settingsDialog.*cancel/s);
 });
+
+test("opening Settings from the sidebar does not queue a competing Back event", () => {
+  assert.match(app, /data-coming-soon.*event\.preventDefault\(\);openSettings\(\)/);
+});
