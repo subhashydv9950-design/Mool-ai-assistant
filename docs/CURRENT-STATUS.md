@@ -2,7 +2,7 @@
 
 Last audited: 2026-12-02
 Branch: main
-Latest source changes: browser text-chat adapter added for the configured MOOL API; CI result pending verification.
+Latest source changes: API request hardening and bounded in-memory rate limiting; repository-wide audit is in progress.
 
 ## Implemented in the repository
 
@@ -23,7 +23,7 @@ Latest source changes: browser text-chat adapter added for the configured MOOL A
 - Android Back plugin automatic handler is disabled so the app's custom Back handler can own the event.
 - Initial Node.js HTTP API with health, model discovery, and OpenAI-compatible chat-completions routes; direct API requests now enforce JSON content type and the server validates PORT, supports container health checks, and handles SIGTERM/SIGINT shutdown.\n- Minimal Node 22 Docker image definition using the unprivileged Node user; no deployment has been performed.
 - Server-side MOOL model registry for Auto, Quick, Balanced, Deep and Code; only configured modes are discoverable.\n- Each text mode can route to its own OpenAI-compatible provider endpoint and server-side API key, or use shared provider credentials.
-- API validates messages, applies origin allowlisting, request-size limits, bounded HTTP header/request/keep-alive timeouts, strict JSON media-type validation, bounded per-IP rate-limit bucket storage, upstream timeout, and sanitized provider errors.
+- API validates messages, applies origin allowlisting, request-size limits, bounded HTTP header/request/keep-alive timeouts, strict JSON media-type validation, bounded in-memory per-IP rate-limit bucket storage, upstream timeout, and sanitized provider errors.
 - Provider URLs, API keys and model IDs are server-side environment settings; client-supplied raw model IDs are ignored. Provider URLs are validated and remote endpoints require HTTPS.
 - Explicit error responses are used when provider/mode configuration is missing; no fake AI answers are generated.
 
