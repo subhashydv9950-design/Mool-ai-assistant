@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 const root = process.cwd();
 const output = resolve(root, "www");
-const required = ["index.html", "app.js", "styles.css", "favicon.svg"];
+const required = ["index.html", "app.js", "styles.css", "favicon.svg", "native-back.js"];
 
 for (const file of required) {
   await access(resolve(root, file));
