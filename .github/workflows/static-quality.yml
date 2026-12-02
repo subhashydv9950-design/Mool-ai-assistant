@@ -1,4 +1,4 @@
-name: MOOL AI static quality
+name: MOOL AI quality gates
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  static-quality:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -19,7 +19,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check JavaScript syntax
-        run: node --check app.js
-      - name: Check HTML and CSS integrity
-        run: node scripts/check-static.mjs
+      - name: Install project dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Check JavaScript syntax and static integrity
+        run: npm run check
+      - name: Run repository contract tests
+        run: npm test
+      - name: Verify production static build
+        run: npm run build
