@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-03
 Branch: `main`
-Last inspected main head: `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11` (latest main; CI and Pages deployment successful)
+Last inspected main head: `b380e975b0542c5cb5b332bd9ef0f4a280a3758e` (Part 02A accessibility and design-token changes)
 
 This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATALOGUE.md` and `docs/DEVELOPMENT-ROADMAP.md`. It does not replace, shorten, or remove either document. Work is performed one numbered part at a time. A user message of **Next** means continue the next unfinished sub-part.
 
@@ -18,14 +18,14 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 
 ## Progress snapshot
 
-- **Current active part:** Part 01D — GitHub Pages live endpoint and deployed-asset smoke verification.
-- **Completed:** Parts 01A, 01B, and 01C. Latest quality run #234 passed on current main `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`; Pages deployment run #268 also succeeded on that exact commit.
-- **Pending:** Remaining Part 01D live HTTPS/asset smoke verification, then Parts 02–20.
-- **Latest inspected main head:** `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`.
-- **CI status:** [MOOL AI quality gates run #234](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46950151366) completed successfully on current main. It validates static checks, npm tests, mobile preparation/checks, production build, Docker image build, `/health` smoke check, and expected 503 response when no provider is configured.
-- **Docker:** CI build and smoke test passed; no public backend deployment was performed.
+- **Current active part:** Part 02A — design tokens and keyboard-accessibility foundations.
+- **Completed:** Parts 01A, 01B, and 01C. Quality run #236 passed on commit `48249e0e7006a3cc0b6c2836bb6acf4869063012`. Pages deployment run #268 succeeded on `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`; run #269 has completed its build/deploy jobs but the run-level status still reports in progress.
+- **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A CI verification; Parts 02B–20.
+- **Latest inspected main head:** `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
+- **CI status:** [Quality run #236](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46950761450) passed on `48249e0e7006a3cc0b6c2836bb6acf4869063012`. For the current Part 02A head, quality run #238 is queued: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46951294369.
+- **Docker:** CI build and smoke test passed in run #236; no public backend deployment was performed.
 - **Android:** Debug APK build and physical-device navigation tests not run.
-- **Pages:** [Deployment run #268](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46950149055) completed successfully on the exact current main SHA `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`; build, report, and deploy jobs all succeeded. The deployed HTTPS page and live asset cache/version could not be independently fetched from this environment (network DNS unavailable), so browser smoke checks remain pending.
+- **Pages:** Deployment run #268 succeeded on `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`. Run #269 is still marked in progress, although its build/deploy/report jobs show completed successfully. Current-head Pages run #273 is queued: https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46951292576. The live HTTPS page cannot be independently fetched by available web/network access, so browser smoke checks remain pending.
 - **AI:** No production API endpoint/provider credentials configured; no live AI response verified.
 
 ## Part 01 — Repository and engineering foundation
@@ -62,22 +62,33 @@ Status: **Complete (CI verified)**
 - [x] CI job completed successfully; no provider credentials were used.
 
 ### Part 01D — Pages deployment verification
-Status: **In progress**
+Status: **Deployment jobs verified; live-site checks blocked by network access**
 
-- [x] Inspected the repository's Pages workflow run and confirmed the deploy job succeeded.
-- [x] Confirmed Pages deployment run #268 targets the exact current `main` SHA `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`.
-- [ ] Independently fetch the deployed HTTPS page and verify live asset/cache versions; web and container network requests were unavailable in this session.
+- [x] Inspected Pages workflow build, report, and deploy jobs; run #268 succeeded.
+- [x] Confirmed run #268 targets the then-current main SHA `eb71c993b9e81b0b257e2f2bd41da61cbd3fbe11`.
+- [x] Run #269's build, deploy, and report jobs all show completed successfully for `48249e0e7006a3cc0b6c2836bb6acf4869063012`; run-level status remains in progress.
+- [ ] Independently fetch deployed HTTPS page and verify live asset/cache versions; available web/network access cannot retrieve the Pages URL.
 - [ ] Smoke-test desktop and mobile entry points against the live site.
-- [x] Recorded the network limitation; deployment success is verified, live runtime is not.
+- [x] Recorded the limitation; GitHub deployment success is verified, live runtime is not.
 
 ## Remaining development parts
 
 ### Part 02 — Design system and responsive UI
-Status: **Pending**
+Status: **In progress — Part 02A**
 - Audit existing UI before changing it.
 - Establish reusable Obsidian Black + Champagne Gold tokens and components.
 - Inventory all screens and routes; check mobile, tablet, desktop, contrast, focus, spacing, and overflow.
 - Acceptance: visual QA at target breakpoints with no clipping, overlap, or unintended scrolling.
+
+#### Part 02A — Shared tokens and keyboard-accessibility foundation
+Status: **Implemented in source; CI verification pending**
+- Added reusable spacing, radius, focus-ring, panel-shadow, and motion tokens to `styles.css`.
+- Added a consistent `:focus-visible` treatment for links, buttons, fields, selects, summaries, and focusable elements.
+- Added a keyboard skip link to the main workspace and refreshed the stylesheet cache key.
+- Added repository contract tests and static integrity assertions for these accessibility foundations.
+- Changed files: `styles.css`, `index.html`, `tests/repository-contract.test.mjs`, `scripts/check-static.mjs`.
+- Implementation commits: `204a600d9da7150fa20f44f486de1888047e1a47`, `a8f099d939ed128a137307cf8f76f1907820fc9f`, `370cdf0ba0bf0a8ed2625cb560e0d28ec75c4407`, `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
+- Current-head CI run #238 is queued; do not mark Part 02A complete until it passes. Visual browser QA remains outstanding.
 
 ### Part 03 — Navigation and Android system behavior
 Status: **Pending**
