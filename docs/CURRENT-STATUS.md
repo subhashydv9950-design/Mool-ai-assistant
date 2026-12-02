@@ -23,7 +23,7 @@ Branch: main
 - User authentication, cloud chat sync and database.
 - Secure file storage and document processing.
 - Live web research, image generation, video generation, voice services and other provider-backed tools.
-- Android native Back event handling and Capacitor shell.
+- Capacitor Android shell, native dependency setup and physical-device integration are not yet configured. A guarded Android-only Back event adapter is now present in the web client; it activates only if the Capacitor App plugin is exposed at runtime.
 - Android native package, signing and release.
 - Subscription, UPI payment verification and credit ledger.
 - Admin, marketplace, agents and production observability.
@@ -31,13 +31,13 @@ Branch: main
 - Live-site HTTP/runtime verification and deployed asset-to-commit identity remain unverified.
 
 ## Navigation limitations
-- Native Android Back must be implemented with the Capacitor App plugin and tested on a physical device.
+- The client now contains a guarded Capacitor App-plugin Back adapter: it closes the topmost overlay, steps back from nested routes, and asks before exiting at the root. It is inactive in ordinary browsers and requires a generated Capacitor Android shell/plugin to run.
 - Android Home and Recent Apps remain OS-controlled and must not be intercepted.
 - Browser security does not allow restoring file picker selections after reload; selected local files must be reselected.
 - Draft text, selected links, tool and mode are stored in sessionStorage for the current tab session only; they are not cloud-synced.
 
 ## Verification boundary
-The latest previously verified source commit was `9fcf6d8f86b519075b860d1603afafcb10defdeb`.
+The last fully verified source commit before the current native Back adapter update was `2f45f0fda8698adaf9a43061e96668da9ad3f8b8`.
 - Quality workflow: success — [run 46931794760](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46931794760).
 - Pages deployment: success — [run 46931791955](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46931791955).
 - Live website rendering: unverified; deployment success is not treated as proof of runtime rendering.
@@ -48,3 +48,5 @@ The latest previously verified source commit was `9fcf6d8f86b519075b860d1603afaf
 - If a saved chat route refers to a chat that no longer exists, navigation safely falls back to Home.
 - Unsent text, selected links, selected tool and mode are saved in per-tab session storage and restored after reload or page lifecycle changes.
 - Browser E2E and physical Android validation remain pending.
+
+\n## Native Android Back adapter (integration preparation)\n- Added an Android-runtime-only adapter for the Capacitor App plugin `backButton` event.\n- Back priority: close the topmost overlay; otherwise navigate one route back; at the root, ask for confirmation before calling the native exit method.\n- The adapter does not register in ordinary browsers and does not intercept Android Home or Recent Apps.\n- This is not yet a runnable Android app: Capacitor packages, `capacitor.config.*`, generated `android/` project and physical-device validation remain pending.\n
