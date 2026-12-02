@@ -15,7 +15,9 @@
     "android:add": "npm run mobile:prepare && cap add android",
     "android:sync": "npm run mobile:prepare && cap sync android",
     "android:open": "cap open android",
-    "check:mobile": "node scripts/check-mobile-build.mjs"
+    "check:mobile": "node scripts/check-mobile-build.mjs",
+    "api:start": "node server/api.mjs",
+    "api:dev": "node --watch server/api.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
