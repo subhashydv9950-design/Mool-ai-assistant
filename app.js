@@ -37,7 +37,7 @@ function handleNativeAndroidBack(event,appPlugin){
   else{writeNavigationState({route:{name:"home",chatId:null},overlays:[]});activeChatId=null;renderChat(null);renderHistory()}
   return;
  }
- if(window.confirm("Exit MOOL AI?"))appPlugin.exitApp?.();
+ if(window.confirm("Exit MOOL AI?"))appPlugin?.exitApp?.();
 }
 window.MOOLNativeBack={handle:handleNativeAndroidBack};
 if(!history.state?.[NAV_KEY])writeNavigationState({route:{name:"home",chatId:null},overlays:[]});
