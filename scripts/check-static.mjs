@@ -13,6 +13,7 @@ assert(!missing.length,"Missing required IDs: "+missing.join(", "));
 assert(!missingJs.length,"JS selectors without HTML IDs: "+missingJs.join(", "));
 assert((css.match(/{/g)||[]).length===(css.match(/}/g)||[]).length,"CSS brace mismatch");
 assert(/href="\.\/styles\.css\?v=/.test(html)&&/src="\.\/app\.js\?v=/.test(html),"Versioned assets missing");
+assert(/<script src="\.\/config\.js\?v=/.test(html)&&/<script defer src="\.\/app\.js\?v=/.test(html)&&html.indexOf('config.js')<html.indexOf('app.js'),"App JavaScript must run after HTML parsing, with public config loaded first.");
 assert(html.indexOf('id="toolsMenu"')<html.indexOf('id="toolsButton"'),"Tools panel should be in composer, before controls");
 assert((html.match(/data-tool="/g)||[]).length===4,"Expected exactly four tools");
 assert(!html.includes('class="quick-tools"'),"Legacy external quick-tools section still exists");
