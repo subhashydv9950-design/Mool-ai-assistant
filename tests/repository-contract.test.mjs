@@ -66,5 +66,5 @@ test("unsent text, links, tool and mode are restored from per-tab session storag
 });
 
 test("route changes clear transient overlays without leaving a stale overlay entry", () => {
-  assert.match(app, /if\(nav\.overlays\.length\)\{nav=\{\.\.\.nav,overlays:\[\]\};writeNavigationState\(nav\);syncNavigationUI\(\)\}/);
+  assert.match(app, /if\(nav\.overlays\.length\)\{writeNavigationState\(\{\.\.\.nav,route,overlays:\[\]\}\);syncNavigationUI\(\);return\}/);
 });
