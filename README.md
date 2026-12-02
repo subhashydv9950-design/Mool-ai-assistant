@@ -52,6 +52,26 @@ The browser never stores provider credentials. After deploying the API, set `api
 
 The browser sends the selected MOOL mode and text conversation history to `POST /v1/chat/completions`. Provider model IDs and API keys remain server-side. File uploads and link-content retrieval are not connected and are blocked from submission rather than silently ignored.
 
+## Container deployment preparation
+
+The API can be built as a small Node 22 container from the repository root:
+
+```bash
+docker build -t mool-ai-api .
+docker run --rm -p 3000:3000 --env-file .env mool-ai-api
+```
+
+Before exposing it publicly:
+
+1. Use a trusted container host with HTTPS termination and a private environment-variable store.
+2. Set `PORT` only if required by the host; the server listens on `0.0.0.0`.
+3. Set `ALLOWED_ORIGINS` to the exact browser origin(s), including `https://subhashydv9950-design.github.io` for the published frontend. Do not use `*`.
+4. Add provider base URL, API key and model ID as server-side secrets/environment variables. Never put them in `config.js`, GitHub Pages, Docker build arguments or image layers.
+5. Configure request/egress limits, HTTPS, logs without prompt/secret leakage, spend limits at the provider, and an external rate limiter/authentication gateway before public use.
+6. Confirm `GET /health` and a real provider request from an allowed origin before setting the public `config.js` API URL.
+
+The current in-process IP throttle is per-instance and resets on restart. This container is a deployment artifact, not a production-readiness certification. Authentication, durable quotas, distributed throttling, abuse monitoring, and load/security testing remain required. Do not deploy publicly until those controls and expected operating costs have been reviewed.
+
 ## API foundation
 
 The server entry point is `server/api.mjs`. It exposes `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions`. Configure server-only `AI_PROVIDER_BASE_URL`, `AI_PROVIDER_API_KEY`, and `AI_PROVIDER_MODEL` settings for Auto. Optional Quick, Balanced, Deep and Code modes use their own model mappings and can override shared provider settings. With no provider configured, the API returns an explicit error; it never generates placeholder answers.
