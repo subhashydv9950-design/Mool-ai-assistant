@@ -125,3 +125,13 @@ test("frontend bounds chat history to API request and message limits", () => {
   assert.match(app, /MAX_API_MESSAGE_CHARS=12000/);
   assert.match(html, /id="promptInput"[^>]*maxlength="12000"/);
 });
+
+
+test("keyboard users can skip navigation and see focus on controls", () => {
+  const html = read("../index.html");
+  const css = read("../styles.css");
+  assert.match(html, /class="skip-link" href="#home"/);
+  assert.match(css, /:where\(a,button,input,textarea,select,summary,\[tabindex\]\):focus-visible/);
+  assert.match(css, /\.skip-link:focus\{transform:translateY\(0\)\}/);
+  assert.match(css, /--focus-ring:/);
+});
