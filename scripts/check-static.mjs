@@ -29,6 +29,9 @@ assert(js.includes("function navigateRoute(route,push=true)")&&js.includes("if(n
 assert(js.includes("restoreRouteFromHistory();restoreDraft()"),"Initial route and draft restoration missing");
 const nativeBack=readFileSync("native-back.js","utf8");
 assert(js.includes("function handleNativeAndroidBack(event,appPlugin)")&&js.includes("window.MOOLNativeBack={handle:handleNativeAndroidBack}")&&js.includes('window.confirm("Exit MOOL AI?")'),"App-side Android Back handler or safe root confirmation missing");
+assert(js.indexOf("if(nav.overlays.length){")<js.indexOf('if(nav.route?.name!=="home")')&&js.indexOf('if(nav.route?.name!=="home")')<js.indexOf('if(window.confirm("Exit MOOL AI?"))'),"Android Back priority must close overlays, then return from routes, then confirm app exit");
+assert(js.includes("if(event?.canGoBack)history.back()")&&js.includes("writeNavigationState({...nav,overlays:[]});syncNavigationUI()"),"Android Back must handle browser history and safely clear overlays when no history entry exists");
+assert(js.includes("appPlugin?.exitApp?.()"),"Android root exit must safely handle a missing App plugin handle");
 assert(nativeBack.includes('window.Capacitor?.getPlatform?.() === "android"')&&nativeBack.includes('import("@capacitor/core")')&&nativeBack.includes('import("@capacitor/app")')&&nativeBack.includes('App.addListener("backButton"')&&nativeBack.includes("handler(event, App)"),"Capacitor Android Back plugin bridge missing");
 
 assert(js.includes("tool:selectedTool")&&js.includes("selectedTool=button.dataset.tool"),"Selected tool is not persisted with messages");
