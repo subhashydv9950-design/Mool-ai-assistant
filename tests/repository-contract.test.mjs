@@ -93,6 +93,7 @@ test("Capacitor Android project setup is reproducible and keeps generated output
   assert.match(pkg.dependencies["@capacitor/app"], /^\^8\./);
   assert.match(pkg.devDependencies["@capacitor/cli"], /^\^8\./);
   assert.match(pkg.scripts["android:add"], /mobile:prepare.*cap add android/);
-  assert.match(prep, /index\\.html.*app\\.js.*styles\\.css.*favicon\\.svg.*native-back\\.js/);\n  assert.match(ignore, /android\//);
+  assert.match(prep, /index\.html.*app\.js.*styles\.css.*favicon\.svg.*native-back\.js/);
+  assert.match(ignore, /android\//);
   assert.match(ignore, /www\//);
 });
