@@ -63,3 +63,19 @@ The web entry screen is intentionally chat-first and minimal: a clear conversati
 The first user-facing modes are MOOL Auto, MOOL Quick, MOOL Balanced, MOOL Deep Reasoning, MOOL Code, and MOOL Vision. Their routing intent and the rules for selecting exact provider model versions are documented in [docs/MODEL_CATALOG.md](./docs/MODEL_CATALOG.md).
 
 These modes are currently interface selections only. No provider API is connected, and the app does not yet return generated AI answers. Exact provider API model identifiers must be verified against official provider documentation and configured server-side before a model is marked available.
+
+
+## Current chat interface slice
+
+The default screen is a chat-first workspace with a responsive sidebar, message composer, task-mode selector, suggested prompts, and a recent-chat list. Recent prompts can be restored, searched by title, and deleted in the same browser using local storage. This is local browser storage only; it is not account sync or encrypted cloud history. Avoid storing sensitive information in this prototype.
+
+The composer currently records the user's prompt and clearly states that the live AI backend is not connected. It must not be represented as a working AI chat until the server-side gateway and provider adapters are implemented.
+
+## Static quality checks
+
+The repository includes a GitHub Actions workflow at `.github/workflows/static-quality.yml` that checks JavaScript syntax and verifies HTML IDs, in-page links, required interface elements, and CSS brace balance. Run locally with:
+
+```bash
+node --check app.js
+node scripts/check-static.mjs
+```
