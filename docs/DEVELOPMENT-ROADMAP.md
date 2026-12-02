@@ -136,9 +136,9 @@ Acceptance: production readiness review signed off; web and Android releases ind
 2. Inspect full current frontend behavior and establish a route/screen inventory.
 3. Add navigation architecture without breaking the existing UI.
 4. Implement and test web Back/Forward semantics.
-5. Set up Capacitor and implement Android native Back handling; preserve native Home/Recent Apps.
-6. Add browser E2E tests and Android device test checklist.
-7. Continue Part 02 and Part 04 only after navigation contracts are stable.
+5. Establish Capacitor 8 dependencies/configuration and a reproducible web asset preparation step.\n6. Generate the Android shell, wire the packaged App plugin bridge, then implement and physically test native Back handling; preserve native Home/Recent Apps.
+7. Add browser E2E tests and Android device test checklist.
+8. Continue Part 02 and Part 04 only after navigation contracts are stable.
 
 ## Change control
 - This roadmap and the feature catalogue are the baseline.
