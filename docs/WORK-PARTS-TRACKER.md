@@ -18,9 +18,9 @@ This tracker is the execution ledger for the existing `docs/MASTER-FEATURE-CATAL
 
 ## Progress snapshot
 
-- **Current active part:** Part 02B — responsive screen inventory and layout audit.
+- **Current active part:** Part 03A — navigation, share behavior, and end-to-end interaction verification.
 - **Completed:** Parts 01A, 01B, and 01C. Part 02A source implementation and CI verification passed in quality run #238 on `b380e975b0542c5cb5b332bd9ef0f4a280a3758e`.
-- **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A desktop/mobile visual QA; Parts 02B–20.
+- **Pending:** Part 01D independent live HTTPS/asset smoke verification; Part 02A/02B desktop/mobile visual QA; Part 03A browser and physical Android interaction verification; Parts 03B–20.
 - **Latest inspected main head:** `ff986dafbb5723d29c086b0a8c47387349d48f01`.
 - **CI status:** Part 02B passed all quality jobs in [run 46952643694](https://github.com/subhashydv9950-design/Mool-ai-assistant/actions/runs/46952643694) on `3d226c63f163b6db136feb2bc20858fd7592c5c2`. Part 03A source fixes at `ff986dafbb5723d29c086b0a8c47387349d48f01` are awaiting a matching push workflow run; the earlier quality run does not verify these new changes.
 - **Docker:** CI build and smoke test passed in run #236; no public backend deployment was performed.
@@ -94,6 +94,7 @@ Status: **Source and CI verified; visual QA pending**
 ### Part 03 — Navigation and Android system behavior
 Status: **Pending — source audit matrix documented; execution not yet verified**
 - Added `docs/NAVIGATION-VERIFICATION-MATRIX.md` with 12 browser and 6 Android scenarios and explicit pass criteria.
+- Source-only audit also identified and fixed share text line separators; matching CI is pending.
 - Fixed conversation sharing to use real newline characters (rather than literal backslash-n text); added a static regression assertion and refreshed the app script cache key. Commits: `65f25f126c16700f91e9f1169be630ab12f58f40`, `3db223c9289f0d44e72742a8cf897e6362bbd631`, `ff986dafbb5723d29c086b0a8c47387349d48f01`. Latest matching CI run not yet available.
 - Verify browser Back/Forward, route history, overlay priority, drafts, and deep-link refresh.
 - Generate/sync Android shell and verify Capacitor App bridge.
