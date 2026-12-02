@@ -25,5 +25,7 @@ jobs:
         run: npm run check
       - name: Run repository contract tests
         run: npm test
+      - name: Verify generated Capacitor web assets
+        run: npm run mobile:prepare && npm run check:mobile
       - name: Verify production static build
         run: npm run build
