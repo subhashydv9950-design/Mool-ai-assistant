@@ -49,7 +49,8 @@ assert(/@media\(max-height:700px\) and \(max-width:720px\)/.test(css),"Short-scr
 assert(/@media\(prefers-reduced-motion:reduce\)/.test(css),"Reduced-motion accessibility support missing");
 assert(/\.sidebar\.open\{transform:translateX\(0\)\}/.test(css)&&/\.sidebar-backdrop\.show/.test(css),"Mobile off-canvas navigation or backdrop missing");
 assert(/\.composer-zone\{width:100%\}/.test(css)&&/\.composer-footer\{display:flex/.test(css),"Responsive composer layout primitives missing");
-\nconst config=readFileSync("config.js","utf8");
+
+const config=readFileSync("config.js","utf8");
 assert(config.includes("window.MOOL_CONFIG")&&config.includes("apiBaseUrl"),"Public API configuration file missing");
 assert(js.includes("function getApiEndpoint()")&&js.includes("function requestAssistantReply(chat,mode)"),"Frontend API client adapter missing");
 assert(js.includes("function buildRequestMessages(chat,mode)")&&js.includes("MAX_API_REQUEST_BYTES=28*1024")&&js.includes("MAX_API_MESSAGES=40")&&js.includes("MAX_API_MESSAGE_CHARS=12000"),"Frontend API payload limits missing");
