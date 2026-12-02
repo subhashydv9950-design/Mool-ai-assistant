@@ -186,9 +186,9 @@ $("#historySearch").addEventListener("input", renderHistory);
 document.querySelectorAll(".sidebar .nav-link").forEach((link) => {
   link.addEventListener("click", (event) => {
     const target = link.getAttribute("href");
-    if (target === "#settings" || target === "#projects") {
+    if (link.dataset.comingSoon === "settings" || target === "#projects") {
       event.preventDefault();
-      showToast(target === "#settings" ? "Account settings will be added in the account phase." : "Project workspaces are planned for a later phase.");
+      showToast(link.dataset.comingSoon === "settings" ? "Account settings will be added in the account phase." : "Project workspaces are planned for a later phase.");
     }
     closeSidebar();
   });
