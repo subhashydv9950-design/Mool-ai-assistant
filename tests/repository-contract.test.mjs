@@ -73,7 +73,7 @@ test("native Android Back uses the official bundled Capacitor plugin bridge", ()
   const bridge = read("../native-back.js");
   assert.match(app, /window\.MOOLNativeBack=\{handle:handleNativeAndroidBack\}/);
   assert.match(app, /function handleNativeAndroidBack\(event,appPlugin\)/);
-  assert.match(app, /appPlugin\.exitApp/);
+  assert.match(app, /appPlugin\?\.exitApp\?\.\(\)/);
   assert.match(bridge, /import\(["']@capacitor\/core["']\)/);
   assert.match(bridge, /import\(["']@capacitor\/app["']\)/);
   assert.match(bridge, /getPlatform\?\.\(\)\s*===\s*["']android["']/);
