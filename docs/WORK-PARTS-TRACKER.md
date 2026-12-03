@@ -235,14 +235,3 @@ Status: **In progress — source inventory completed; visual verification pendin
 
 
 | 2026-12-03 | 03A | Source audit found a share-text formatting defect: conversations were joined with literal `\\n` text. Corrected to real line breaks, added a static regression guard, and refreshed `app.js` cache version. Latest commit `ff986dafbb5723d29c086b0a8c47387349d48f01`; matching CI run not yet visible. | `app.js`, `scripts/check-static.mjs`, `index.html` |
-
-
-## YouTube Autopilot workstream (added 2026-12-04)
-
-- **Active sub-part:** YT-01 — continuous YouTube Autopilot architecture and operating contract.
-- **User-approved profile:** AI chooses topics from research; Hinglish; faceless AI videos; 3 Shorts/day; 1 long-form video every 3 days; Asia/Kolkata schedule; continuous operation until STOP.
-- **Committed:** `docs/YOUTUBE-AUTOPILOT-PLAN.md` in commit `2f7829bf3055b83213b9b9cbf303a21406b52641`.
-- **YT-01 scope documented:** agent topology, durable artifact contracts, schedule/idempotency rules, START/PAUSE/RESUME/STOP/STATUS commands, OAuth/security requirements, review gates, policy checks, and implementation phases YT-02 through YT-09.
-- **Verification:** documentation commit confirmed by GitHub. No application code, scheduler, channel connection, media generation, or upload has been implemented or tested yet.
-- **Blockers before live operation:** YouTube channel URL/identity; owner-authorized OAuth; backend hosting, database and durable queue; configured research/LLM/TTS/video/image providers; storage, budget limits and publication windows.
-- **Next:** YT-02 — implement authenticated channel workspace, durable configuration model, and secure YouTube OAuth connection flow. Do not store tokens in frontend or Git. Initial publishing remains review-before-publish until the owner explicitly enables unattended publishing after testing.
