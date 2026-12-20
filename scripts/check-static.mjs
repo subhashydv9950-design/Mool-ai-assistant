@@ -90,4 +90,13 @@ assert(css.includes(".nav-item{min-height:44px}")&&css.includes(".tool-category>
 assert(css.includes("overscroll-behavior:contain"),"Scrollable mobile panels must contain overscroll");
 assert(html.includes("styles.css?v=20261220-mobile3c1"),"Mobile ergonomics stylesheet cache key missing");
 
+
+assert(html.includes('aria-current="page"'),"Current navigation page must be exposed to assistive technology");
+assert(/id="conversation" role="log" aria-label="Conversation messages" aria-live="polite" aria-relevant="additions" aria-atomic="false"/.test(html),"Conversation updates need a named, non-atomic live log");
+assert(/id="settingsDialog" aria-labelledby="settingsTitle" aria-describedby="settingsDescription"/.test(html)&&html.includes('id="settingsDescription"'),"Settings dialog needs an accessible title and description");
+assert(js.includes('node.setAttribute("aria-label",message.role==="assistant"?"Assistant message":"Your message")'),"Conversation entries need announced speaker context");
+assert(css.includes("outline:3px solid var(--gold)")&&css.includes("@media(forced-colors:active)"),"Visible focus and forced-colors accessibility styles missing");
+assert(css.includes(".profile-menu:focus-visible{outline:2px solid var(--gold)"),"Profile menu focus indicator must use a valid outline color");
+assert(html.includes("app.js?v=20261220-a11y3d1")&&html.includes("styles.css?v=20261220-a11y3d1"),"Accessibility asset cache keys missing");
+
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
