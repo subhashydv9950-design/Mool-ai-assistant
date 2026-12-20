@@ -162,3 +162,34 @@ a{color:inherit;text-decoration:none}
 .settings-danger{padding:9px 11px;border:1px solid #8a5548;border-radius:9px;background:#492b25;color:#f3d4c9;font-size:10px}
 .settings-danger:hover{background:#60352d;border-color:#c17c68}
 .settings-footnote{margin:14px 0 0}
+
+
+/* Part 03C — mobile ergonomics, narrow-header fit and viewport safety */
+.app-shell{height:100vh;height:100dvh;max-width:100%;min-width:0}
+.main-panel,.chat-layout,.composer-zone,.composer,.composer-footer{min-width:0}
+.conversation,.history-list,.settings-dialog{overscroll-behavior:contain}
+@media(max-width:720px){
+  .icon-button,.menu-button,.close-sidebar{width:44px;height:44px;min-width:44px;min-height:44px}
+  .nav-item{min-height:44px}
+  .tool-category>summary{min-height:44px}
+  .history-delete{width:40px;height:40px;min-width:40px;min-height:40px}
+  .composer-action{height:44px;min-height:44px;padding-inline:9px}
+  .send-button{width:44px;height:44px;min-width:44px;min-height:44px}
+  .top-new-chat,.model-badge{min-height:40px}
+  .attachment-remove{width:32px;height:32px;min-width:32px;min-height:32px}
+  .tools-menu,.attach-menu{max-width:calc(100vw - 26px)}
+}
+@media(max-width:380px){
+  .top-new-chat{display:none}
+  .model-badge{max-width:116px;min-width:0}
+  .model-badge select{max-width:78px;min-width:0}
+  .mobile-brand{min-width:0}
+  .topbar-start,.topbar-end{min-width:0}
+  .chat-layout{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .composer-left{flex-wrap:wrap}
+  .composer-footer{align-items:flex-end}
+}
+@media(max-height:700px) and (max-width:720px){
+  .sidebar{overflow-y:auto;overscroll-behavior:contain}
+  .settings-dialog{max-height:calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
