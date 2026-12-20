@@ -81,4 +81,12 @@ assert(readFileSync("scripts/check-mobile-build.mjs","utf8").includes('"config.j
 assert(css.includes(".message.assistant"),"Assistant replies need a distinct message style");
 assert(html.includes('class="skip-link" href="#home"')&&css.includes(":where(a,button,input,textarea,select,summary,[tabindex]):focus-visible"),"Keyboard skip link and visible focus styles missing");
 assert(css.includes("--space-1:4px")&&css.includes("--radius-xl:20px")&&css.includes("--focus-ring:"),"Shared design tokens missing");
+
+assert(/height:100vh;height:100dvh/.test(css)&&/max-width:100%;min-width:0/.test(css),"Viewport fallback and horizontal sizing guard missing");
+assert(/@media\\(max-width:380px\\)\\{[^}]*\\.top-new-chat\\{display:none\\}/.test(css),"Narrow phones must avoid a crowded top bar while retaining sidebar New chat");
+assert(/@media\\(max-width:720px\\)\\{[^}]*\\.composer-action\\{height:44px;min-height:44px/.test(css)&&/\\.send-button\\{width:44px;height:44px/.test(css),"Mobile composer touch targets must be at least 44px");
+assert(/\\.nav-item\\{min-height:44px\\}/.test(css)&&/\\.tool-category>summary\\{min-height:44px\\}/.test(css),"Mobile navigation touch targets must be at least 44px");
+assert(/overscroll-behavior:contain/.test(css),"Scrollable mobile panels must contain overscroll");
+assert(/styles\\.css\\?v=20261220-mobile3c1/.test(html),"Mobile ergonomics stylesheet cache key missing");
+
 console.log("Static checks passed: "+ids.length+" unique IDs, "+anchors.length+" valid anchors, "+new Set(jsIds).size+" JS selectors resolved, 4 tools only in Tools menu, topbar New chat present, attachment picker and link flow present.");
